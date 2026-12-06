@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waterfall Troops: Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field order from the war council: direct, numbered by purpose, no fluff.
+   IDEA: a campaign map pinned in a desert command tent; the 7-week campaign is the map.
+   PICTURE: a large week-by-week campaign board (gantt of unlocks, events and our objectives).
+   COLOUR and TYPE: desert ochre band, ink brown-black, faience turquoise for our moves, crimson for threats; Big Shoulders Display + Archivo.
+   LAYOUT: ochre header band with title, board fills first screen, then section bands with tables and checklists. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf8,#15110d);--ink:light-dark(#1d1712,#f3e9d7);--mute:light-dark(#6b5c4a,#bfae95);
+--sand:light-dark(#d99a2b,#8f5d14);--sand2:light-dark(#f6e7c6,#2a2017);--line:light-dark(#e6d6b5,#3b2e21);
+--tq:light-dark(#0b7f7a,#3cc7bf);--tqbg:light-dark(#dff3f1,#123533);--red:light-dark(#b3261e,#ff7b6e);--redbg:light-dark(#fbe3e0,#3a1a17);
+--card:light-dark(#fff,#1d1813)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,56px);font-weight:800}h2{font-size:clamp(30px,4vw,40px);font-weight:800}h3{font-size:22px;font-weight:700}
+p{max-width:70ch;margin:.4em 0 .9em}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--sand);color:#1d1712;padding-bottom:28px}
+:root[data-theme=dark] .hero{color:#f3e9d7}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{color:#f3e9d7}}
+.hero p{font-size:17px}.meta{font-size:14px;opacity:.85}
+.fig{position:relative;min-height:340px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:76px}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--sand2);border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--line);outline:none}
+nav.scroll{position:sticky;top:0;z-index:20;box-shadow:0 6px 14px -10px #0006;scrollbar-width:none}nav.scroll::-webkit-scrollbar{display:none}
+nav a.on{background:var(--ink);color:var(--bg)}
+/* campaign board */
+.board{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:22px;box-shadow:0 10px 30px -18px #0006}
+.gantt{display:grid;grid-template-columns:150px repeat(7,minmax(0,1fr));gap:6px;align-items:stretch}
+.gantt .wk{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:20px;text-align:center;padding:4px 0;border-bottom:2px solid var(--sand)}
+.gantt .lab{font-size:13px;font-weight:700;color:var(--mute);align-self:center}
+.bar{border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.3;background:var(--sand2);border:1px solid var(--line)}
+.bar b{display:block;font-size:14px}
+.bar.us{background:var(--tqbg);border-color:var(--tq)}.bar.us b{color:var(--tq)}
+.bar.war{background:var(--redbg);border-color:var(--red)}.bar.war b{color:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:12px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line);background:var(--sand2)}
+.key .u{background:var(--tqbg);border-color:var(--tq)}.key .w{background:var(--redbg);border-color:var(--red)}
+@media(max-width:820px){.gantt{grid-template-columns:minmax(0,1fr)}.gantt .bar{grid-column:auto!important;order:var(--o)}.gantt .wk,.gantt .lab{display:none}
+.bar[data-w]::before{content:attr(data-w);display:block;font-size:12px;font-weight:700;color:var(--mute)}}
+/* content */
+.sect{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+@media(max-width:900px){.sect{grid-template-columns:minmax(0,1fr)}}
+.mini{position:relative;width:100%;aspect-ratio:400/550;max-height:72vh;margin:0 auto;background:var(--sand2);border-radius:10px;overflow:hidden}
+.t{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(9px,1.4vw,12px);line-height:1.1;border:1px solid var(--bg);background:light-dark(#ead7ae,#3a2c1d);color:var(--ink);text-align:center}
+.t.c{border-radius:50%;background:light-dark(#fff6e3,#2b2218);z-index:2;border:1px solid var(--line)}
+.t.r{background:var(--tqbg);border-color:var(--tq);color:var(--tq);font-weight:700}
+.t.x{background:var(--redbg);color:var(--red)}
+.t s{text-decoration:none;font-size:.85em;opacity:.75}
+.t em{font-style:normal;position:absolute;top:2px;left:3px;font-size:.95em;font-weight:800;background:var(--tq);color:var(--bg);border-radius:99px;padding:0 4px}
+.alt{background:var(--sand2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h3{margin-bottom:.3em}.card ul{margin:.3em 0;padding-left:1.1em}.card li{margin:.25em 0}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.rule .n{font-family:"Big Shoulders Display",sans-serif;font-size:36px;font-weight:800;color:var(--tq);line-height:1}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--line);white-space:nowrap}
+.tag.c{background:var(--tqbg);color:var(--tq)}.tag.v{background:var(--redbg);color:var(--red)}
+.note{border-left:4px solid var(--sand);padding:10px 14px;background:var(--sand2);border-radius:0 8px 8px 0;margin:14px 0;max-width:80ch}
+.chk{list-style:none;padding:0;margin:.3em 0}.chk li{padding:6px 0 6px 30px;position:relative;border-bottom:1px dashed var(--line)}
+.chk li::before{content:"";position:absolute;left:2px;top:9px;width:16px;height:16px;border:2px solid var(--tq);border-radius:4px}
+.copy{font:600 14px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--tq);background:var(--tqbg);color:var(--tq);cursor:pointer;margin-top:8px}
+.copy:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.teams .card{border-top:6px solid var(--tq)}
+.big{font-family:"Big Shoulders Display",sans-serif;font-size:clamp(34px,5vw,48px);font-weight:800;line-height:1;color:var(--tq)}
+footer{font-size:14px;color:var(--mute)}footer a{color:var(--tq)}
+a{color:var(--tq)}
+@media(prefers-reduced-motion:no-preference){.bar{transition:transform .15s}.bar:hover{transform:translateY(-2px)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+
+.topbar{background:var(--sand);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:10px max(5vw,16px) 0}
+.pages{display:flex;gap:4px;flex-wrap:wrap}
+.pages a{font:700 15px Archivo,sans-serif;color:#1d1712;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px}
+.pages a[aria-current=page]{background:#1d1712;color:#f6e7c6}
+.pages a:hover{background:#fff6}.pages a:focus-visible{outline:3px solid var(--tq)}
+.lang{display:inline-flex;border:2px solid #1d1712;border-radius:99px;overflow:hidden;background:#fff8}
+.lang button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 16px;border:0;background:transparent;color:#1d1712;cursor:pointer}
+.lang button[aria-pressed=true]{background:#1d1712;color:#f6e7c6}
+.lang button:focus-visible{outline:3px solid var(--tq);outline-offset:-3px}
+.small{font-size:14px;color:var(--mute)}
+.tight{padding-left:1.2em;margin:.3em 0}.tight li{margin:.35em 0}
+.wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin:16px 0}
+.win{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tq);border-radius:12px;padding:18px}
+.wl{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:56px;line-height:1;color:var(--tq)}
+.clock{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:.1em 0 .3em}
+.clock span{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:clamp(34px,5vw,46px);line-height:1;white-space:nowrap}
+.clock small{font-size:.45em}.clock .srv{font-size:18px;color:var(--mute);font-family:Archivo,sans-serif;font-weight:600}
+.start{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:700;margin:6px 0 18px}
+.start input{font:16px Archivo,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.tw h3{border-bottom:2px solid var(--sand);padding-bottom:4px}
+.days{list-style:none;margin:0;padding:0}
+.day{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dn b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:32px;line-height:1}
+.dn span{font-size:12px;color:var(--mute);white-space:nowrap}
+.dn em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;background:var(--tq);color:var(--bg);border-radius:99px;padding:0 7px;margin-top:3px}
+.day.open .dn b{color:var(--sand)}.day.us .dn b{color:var(--tq)}.day.war .dn b{color:var(--red)}
+.day.today{background:var(--tqbg);border-radius:8px;padding-inline:8px}
+
+.vt{position:relative;max-width:1040px;margin:8px auto 0}
+.vt::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--tq);border-radius:3px}
+.vwk{position:relative;text-align:center;margin:26px 0 10px;z-index:1}
+.vwk:first-child{margin-top:0}
+.vwk span{display:inline-block;background:var(--ink);color:var(--bg);font:800 22px/1 "Big Shoulders Display",sans-serif;padding:10px 22px;border-radius:99px}
+.vi{--hc:#4a3a2a;position:relative;width:50%;padding:8px 44px 8px 0}
+.vi.R{margin-left:50%;padding:8px 0 8px 44px}
+.vi.us{--hc:#0b7f7a}.vi.war{--hc:#b3261e}.vi.open{--hc:#a4670a}
+.vdot{position:absolute;top:8px;right:-24px;width:48px;height:48px;border-radius:50%;background:var(--card);border:4px solid var(--hc);display:grid;place-items:center;font:800 20px/1 "Big Shoulders Display",sans-serif;color:var(--ink);z-index:2}
+.vi.R .vdot{right:auto;left:-24px}
+.vc{background:var(--card);border-radius:12px;box-shadow:0 8px 22px -14px #0007;border:1px solid var(--line)}
+.vh{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-height:48px;padding:12px 16px;background:var(--hc);color:#fff;border-radius:11px 11px 0 0}
+.vh b{font:800 22px/1 "Big Shoulders Display",sans-serif}
+.vh span{font-size:13px;opacity:.9;white-space:nowrap}
+.vh em{font-style:normal;font-size:12px;font-weight:700;background:#fff;color:var(--hc);border-radius:99px;padding:1px 8px}
+.vh::after{content:"";position:absolute;top:12px;right:-12px;border-style:solid;border-width:12px 0 12px 12px;border-color:transparent transparent transparent var(--hc)}
+.vi.R .vh::after{right:auto;left:-12px;border-width:12px 12px 12px 0;border-color:transparent var(--hc) transparent transparent}
+.vb{padding:10px 16px 14px;font-size:15px;line-height:1.5}
+.vi.today .vc{outline:3px solid var(--tq);outline-offset:2px}
+@media(max-width:760px){
+.vt::before{left:24px}
+.vwk{text-align:left}
+.vwk span{font-size:19px;padding:8px 16px}
+.vi,.vi.R{width:auto;margin-left:0;padding:7px 0 7px 62px}
+.vdot,.vi.R .vdot{left:0;right:auto;width:48px;height:48px}
+.vh::after,.vi.R .vh::after{right:auto;left:-12px;border-width:12px 12px 12px 0;border-color:transparent var(--hc) transparent transparent}
+}
+
+/* table polish */
+.stp{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tq);color:var(--bg);font:800 17px/1 "Big Shoulders Display",sans-serif}
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{background:var(--sand2);padding:11px 14px}td{padding:11px 14px}
+tr:last-child td{border-bottom:0}
+.card table{border:0;border-radius:0}.card th{background:transparent;padding-inline:8px}.card td{padding-inline:8px}
+@media(max-width:600px){
+table.stack{border:0;border-radius:0;background:transparent;overflow:visible}
+.stack,.stack tbody{display:block}
+.stack tr{display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;box-shadow:0 6px 16px -12px #0005}
+.stack td{padding:0 0 0 7.4em;font-size:15px;line-height:1.45}
+.stack td::before{width:6.8em;margin-inline-start:-7.4em;font-size:13px;line-height:1.5}
+.stack td:first-child{padding:0 0 8px;margin-bottom:2px;border-bottom:1px solid var(--line);font-size:18px}
+.stack td:first-child::before{display:none}
+.stack td.num{text-align:start}
+.card .stack tr{background:var(--sand2);border:0;box-shadow:none;margin-bottom:10px}
+.card .stack td:first-child{font-size:17px}
+}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;margin-top:22px}
+.stat{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px -18px #0006;color:var(--ink)}
+.stat b{display:block;font:800 clamp(34px,5vw,46px)/1 "Big Shoulders Display",sans-serif;color:var(--tq)}
+.stat span{font-size:14px;color:var(--mute)}
+.bars{display:grid;gap:10px}.br{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.br i{display:block;height:14px;width:var(--w);background:var(--tq);border-radius:7px}.br b{text-align:right;font-variant-numeric:tabular-nums}
+
+/* accordion */
+
+.acc-bar{background:var(--sand2);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.acc-bar .in{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.acc-btns{display:flex;gap:8px}
+.acc-bar button{font:600 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.acc-bar button:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+section.band.acc{padding-block:0;border-bottom:1px solid var(--line)}
+section.acc h2{margin:0}
+.acc-h{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:16px;min-height:76px;padding:18px 0;cursor:pointer;font:inherit}
+.acc-h:focus-visible{outline:3px solid var(--tq);outline-offset:4px;border-radius:6px}
+.acc-t{flex:1;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);line-height:1.1;text-wrap:balance}
+.acc-c{flex:none;width:40px;height:40px;border-radius:50%;background:var(--tq);position:relative}
+.acc-c::before,.acc-c::after{content:"";position:absolute;left:12px;top:19px;width:16px;height:3px;border-radius:2px;background:var(--bg)}
+.acc-c::after{transform:rotate(90deg)}
+section.acc.open .acc-c::after{transform:rotate(0)}
+section.acc.open .acc-c{background:var(--ink)}
+.acc-b{padding-bottom:clamp(28px,4vw,48px)}
+.acc-h:hover .acc-t{color:var(--tq)}
+@media(prefers-reduced-motion:no-preference){.acc-c::after{transition:transform .2s}}
+
+/* top bar */
+.tb{position:sticky;top:0;z-index:50;background:#1d1712;color:#f6e7c6}
+.tb-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px max(5vw,16px);min-height:56px}
+.brand{font:800 22px/1 "Big Shoulders Display",sans-serif;color:#f6e7c6;text-decoration:none;margin-right:8px;white-space:nowrap}
+.tb-nav{display:flex;align-items:center;gap:4px}
+.dd{position:relative}
+.dd-b,.tb-menu{font:600 15px Archivo,sans-serif;color:#f6e7c6;background:transparent;border:0;min-height:44px;padding:0 12px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.dd-b::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.dd-b:hover,.dd.open>.dd-b,.tb-menu:hover{background:#ffffff1f}
+.dd-b:focus-visible,.tb-menu:focus-visible,.dd-p a:focus-visible,.dd-p button:focus-visible{outline:3px solid #3cc7bf;outline-offset:1px}
+.dd-p{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:220px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px -16px #000a;padding:8px}
+.dd.open>.dd-p{display:block}
+.dd-p.right{left:auto;right:0}
+.dd-h{display:block;font-size:12px;font-weight:700;color:var(--mute);padding:8px 12px 4px}
+.dd-p a,.dd-p button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px 0 24px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:600 15px Archivo,sans-serif;text-decoration:none;cursor:pointer;text-align:left}
+.dd-p button{padding-left:12px}
+.dd-p a:hover,.dd-p button:hover{background:var(--sand2)}
+.dd-p a[aria-current=page],.dd-p button[aria-pressed=true]{background:var(--tqbg);color:var(--tq)}
+.dd-p small{color:var(--mute);font-weight:400}
+.lng{margin-left:auto}
+.tb-menu{display:none}
+.tb-menu i{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+@media(max-width:720px){
+.tb-menu{display:inline-flex}
+.tb-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#1d1712;padding:8px max(5vw,16px) 16px;box-shadow:0 16px 30px -16px #000a}
+.tb.menu-open .tb-nav{display:flex}
+.tb-nav .dd-p{position:static;display:block;box-shadow:none;margin:0 0 8px}
+.tb-nav .dd-b{pointer-events:none}.tb-nav .dd-b::after{display:none}
+.tb-in{position:relative}
+}
+html{scroll-padding-top:68px}
+.ev{display:inline-block;margin-top:2px}.ev.war{color:var(--red);font-weight:600}.mute{color:var(--mute)}
+
+.wk7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:22px}
+.wk7 a{display:flex;flex-direction:column;gap:2px;background:var(--card);color:var(--ink);text-decoration:none;border-radius:12px;padding:10px;border-top:6px solid var(--dc);box-shadow:0 10px 30px -18px #0006;min-height:44px}
+.wk7 .d{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.wk7 b{font:800 34px/1 "Big Shoulders Display",sans-serif;color:var(--dc)}.wk7 b small{font-size:14px}
+.wk7 .th{font-size:12.5px;line-height:1.3}
+@media(max-width:820px){.wk7{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+.tbadge{display:inline-grid;place-items:center;min-width:1.3em;height:1.3em;border-radius:10px;color:#fff;font-size:.9em;margin-right:4px;vertical-align:middle;padding:0 4px}
+.br3{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em minmax(0,7em)}.br3 em{font-style:normal;font-size:13px;color:var(--mute)}
+@media(max-width:560px){.br3{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.br3 i{grid-column:1/-1;order:3}.br3 em{grid-column:1/-1;order:4}}
+.fall{display:grid;gap:8px;margin:14px 0}
+.fall div{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--fc);border-radius:12px;padding:10px 14px;margin-left:calc(var(--fi)*min(6vw,40px));font-weight:600}
+.fall span{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--fc);color:#fff;font:800 18px/1 "Big Shoulders Display",sans-serif;flex:none}
+.steps{margin:0;padding-left:1.4em}.steps li{margin:6px 0;padding-left:4px}
+ul.no{list-style:none;padding-left:0}ul.no li{position:relative;padding-left:1.5em;margin:6px 0}ul.no li:before{content:"✕";position:absolute;left:0;color:#b3261e;font-weight:800}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body data-pg="waterfall">
+<header class="tb"><div class="tb-in">
+<a class="brand" href="./">Last War</a>
+<button class="tb-menu" type="button" aria-expanded="false" aria-label="Menu"><i></i></button>
+<nav class="tb-nav" aria-label="Site">
+<div class="dd"><button class="dd-b" type="button" aria-expanded="false" data-en="Season" data-id="Season">Season</button>
+<div class="dd-p"><span class="dd-h">Season 3</span><a href="guide.html" data-pg="guide" data-en="Guide" data-id="Panduan">Guide</a><a href="./" data-pg="plan" data-en="Battle plan" data-id="Rencana perang">Battle plan</a></div></div>
+<div class="dd"><button class="dd-b" type="button" aria-expanded="false" data-en="Global guide" data-id="Panduan umum">Global guide</button>
+<div class="dd-p"><a href="decorations.html" data-pg="deco" data-en="Decoration" data-id="Dekorasi">Decoration</a></div></div>
+<div class="dd"><button class="dd-b" type="button" aria-expanded="false" data-en="Alliance Duel" data-id="Alliance Duel">Alliance Duel</button>
+<div class="dd-p"><a href="weekly.html" data-pg="weekly" data-en="Weekly guide" data-id="Panduan mingguan">Weekly guide</a><a href="waterfall.html" data-pg="waterfall" data-en="Waterfall troops" data-id="Pasukan waterfall">Waterfall troops</a></div></div>
+</nav>
+<div class="dd lng"><button class="dd-b" type="button" aria-expanded="false" aria-label="Language / Bahasa"><span class="lng-c">EN</span></button>
+<div class="dd-p right"><button type="button" data-k="en">EN <small>English</small></button><button type="button" data-k="id">ID <small>Bahasa</small></button></div></div>
+</div></header>
+<div id="app"><p class="band">Loading…</p></div>
+<script>
+(function(){
+ const tb=document.querySelector('.tb');const PG=document.body.dataset.pg;
+ tb.querySelectorAll('[data-pg]').forEach(a=>{if(a.dataset.pg===PG)a.setAttribute('aria-current','page')});
+ const closeAll=ex=>tb.querySelectorAll('.dd.open').forEach(d=>{if(d!==ex){d.classList.remove('open');d.querySelector('.dd-b').setAttribute('aria-expanded','false')}});
+ tb.addEventListener('click',e=>{
+  const m=e.target.closest('.tb-menu');if(m){const o=!tb.classList.contains('menu-open');tb.classList.toggle('menu-open',o);m.setAttribute('aria-expanded',o);closeAll();return}
+  const b=e.target.closest('.dd-b');if(b){const d=b.parentElement;const o=!d.classList.contains('open');closeAll(d);d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);return}
+  const l=e.target.closest('[data-k]');if(l){window.setLang(l.dataset.k);closeAll();tb.classList.remove('menu-open');return}
+ });
+ document.addEventListener('click',e=>{if(!tb.contains(e.target)){closeAll();tb.classList.remove('menu-open')}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();tb.classList.remove('menu-open')}});
+ window.tbLabels=k=>{tb.querySelectorAll('[data-en]').forEach(x=>x.textContent=x.dataset[k]);tb.querySelector('.lng-c').textContent=k.toUpperCase();tb.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k))};
+ window.setLang=k=>{render(k);try{localStorage.setItem('s3lang',k)}catch(err){}};
+})();
+</script>
+<script>
+{
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+const tbl=(head,rows,cls='')=>`<div class="scroll"><table class="${cls}"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?`<b>${c}</b>`:c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const TCOL=['#0b7f7a','#2f6db3','#7a3fa0','#b3261e'];
+const W={
+en:{
+ title:'Waterfall troops: 3× the points on Friday',
+ lead:'Training troops from scratch at a high tier is slow and costly. The waterfall trick is to train cheap low-tier troops early in the week, then upgrade them one tier at a time on Friday. Every upgrade scores like a fresh training, so the same troops score again and again.',
+ stats:[['3.3×','points per troop vs training T8 directly'],['26×','with Friday 4× and Duel Expert 2× stacked'],['4','barracks needed, each one tier apart']],
+ secs:['How it works','Barracks setup','Troop tiers','Unlock the 4th barracks','Points math','Weekly prep plan','Pick your rung','Arms Race chests','Friday step by step','Speedup math','Do and don\'t','Common mistakes'],
+ howP:'Each barracks can only train or upgrade up to its own level. So you stagger four barracks, each one tier higher than the last. Troops flow down the chain like water:',
+ flow:['Barracks A trains T5','Barracks B upgrades T5 → T6','Barracks C upgrades T6 → T7','Barracks D upgrades T7 → T8'],
+ howNote:'An upgrade costs only the difference between the two tiers, but it scores as if you trained the higher tier. That is where the extra points come from.',
+ setHead:['Barracks','Level','Job'],
+ set:[['A','14','Train T5'],['B','17','Upgrade T5 → T6'],['C','20','Upgrade T6 → T7'],['D','24','Upgrade T7 → T8']],
+ setNote:'The example uses rung 3 (HQ 21–24). See "Pick your rung" for other HQ levels.',
+ tierHead:['Tier','Barracks level','Train time (one batch)','Food and iron, each','Gold'],
+ tiers:[['T5','14','12h 10m','2.4M','980K'],['T6','17','1d 9h','7.9M','3.2M'],['T7','20','3d 20h','30M','12M'],['T8','24','11d 18h','85M','34M'],['T9','27','32d 5h','260M','110M'],['T10','30','76d 6h','720M','290M']],
+ tierNote:'Times are the base time for a full batch before your speed bonuses. Look at how each tier roughly triples the cost. That is why upgrading in small steps is cheaper than training high tiers directly.',
+ unlock:['The 3rd and 4th barracks come from the Extra Barracks research in the Development tree (row 10).','It costs about 1.19M gold plus 397K food and 397K iron.','Do this before anything else in this guide. With only 2 or 3 barracks the waterfall still works, but with fewer steps.'],
+ ptsP:'Points per troop, same troop count:',
+ pts:[['Train T8 directly',220],['Waterfall T5 → T8',735]],
+ ptsNote:'Each step scores: training T5, then upgrading to T6, T7 and T8. Friday is Total Mobilization day (4× on unit progression), and Duel Expert research doubles all VS points. 3.3 × 4 × 2 ≈ 26 times the points of a lazy T8 training on a normal day.',
+ week:[['Monday – Thursday','Keep Barracks A training T5 all the time. Do not upgrade yet. Stockpile.'],['Thursday night','Make sure B, C and D are idle and ready. Have food, iron and gold ready for the upgrades. Stack radar for Friday.'],['Friday','Wait 5 minutes after reset, then run the whole chain: T5 → T6 → T7 → T8, using training speedups.'],['Saturday – Sunday','Recover: rebuild resources, start Barracks A training T5 again.']],
+ rungHead:['Rung','Barracks A / B / C / D','Start → end','Your HQ'],
+ rungs:[['1','6 / 10 / 14 / 17','T3 → T6','15–17'],['2','10 / 14 / 17 / 20','T4 → T7','18–20'],['3','14 / 17 / 20 / 24','T5 → T8','21–24'],['4','17 / 20 / 24 / 27','T6 → T9','25–27'],['5','20 / 24 / 27 / 30','T7 → T10','28–30']],
+ rungNote:'Pick the highest rung your barracks can reach. As your HQ grows, raise each barracks one step so the chain moves up together.',
+ chestP:'On the Arms Race Unit Progression phase, these point targets give chests:',
+ chests:[['Bronze','5,000'],['Silver','10,000'],['Gold','25,000']],
+ chestNote:'Speedups count for Arms Race Unit Progression on any day, not only Friday. Line up a waterfall step with that phase to hit Gold.',
+ steps:['Wait 5 minutes after reset.','Check that A holds your T5 stockpile and B, C, D are idle.','Upgrade T5 → T6 in Barracks B and speed it up.','Collect, then upgrade T6 → T7 in Barracks C and speed it up.','Collect, then upgrade T7 → T8 in Barracks D and speed it up.','Collect every batch: points land when you collect, not when you start.','Start Barracks A on T5 again for next week.'],
+ spdP:'Training speedups score on their own, on top of the troops:',
+ spd:[['1 minute','10 points'],['1 hour','600 points'],['8 hours','4,800 points']],
+ doL:['Unlock all 4 barracks first.','Keep A training T5 the whole week.','Save training speedups for Friday.','Collect each batch right away.','Raise the whole chain together as HQ grows.'],
+ dontL:['Train high tiers directly on Friday.','Upgrade before Friday.','Let a barracks sit idle on Friday.','Spend food or iron on Friday morning on anything else.','Forget to collect finished troops.'],
+ mistakes:[['Starting before reset + 5 minutes','Points earned too early are lost.'],['Barracks levels too far apart','A gap breaks the chain. Keep each barracks exactly one tier above the last.'],['Running out of food or iron mid-chain','The T7 → T8 step is the most expensive. Count your resources on Thursday.'],['Using speedups on Thursday','They score 4× more on Friday.'],['Forgetting Duel Expert','It doubles everything. Research it to max.']],
+ doW:'Do',dontW:'Don\'t'
+},
+id:{
+ title:'Waterfall troops: poin 3× di hari Jumat',
+ lead:'Melatih pasukan tier tinggi dari awal itu lambat dan mahal. Trik waterfall: latih pasukan tier rendah yang murah di awal minggu, lalu naikkan satu tier demi satu tier di hari Jumat. Setiap upgrade dinilai seperti training baru, jadi pasukan yang sama memberi poin berkali-kali.',
+ stats:[['3,3×','poin per pasukan dibanding latih T8 langsung'],['26×','dengan 4× hari Jumat dan 2× Duel Expert'],['4','barak, masing-masing beda satu tier']],
+ secs:['Cara kerjanya','Susunan barak','Tier pasukan','Buka barak ke-4','Hitungan poin','Rencana mingguan','Pilih tingkatmu','Peti Arms Race','Jumat langkah demi langkah','Hitungan speedup','Lakukan dan jangan','Kesalahan umum'],
+ howP:'Setiap barak hanya bisa melatih atau upgrade sampai levelnya sendiri. Jadi kamu susun empat barak bertingkat, masing-masing satu tier lebih tinggi. Pasukan mengalir turun seperti air terjun:',
+ flow:['Barak A melatih T5','Barak B upgrade T5 → T6','Barak C upgrade T6 → T7','Barak D upgrade T7 → T8'],
+ howNote:'Upgrade hanya membayar selisih biaya antar tier, tapi dinilai seperti melatih tier yang lebih tinggi. Dari situlah poin tambahan datang.',
+ setHead:['Barak','Level','Tugas'],
+ set:[['A','14','Latih T5'],['B','17','Upgrade T5 → T6'],['C','20','Upgrade T6 → T7'],['D','24','Upgrade T7 → T8']],
+ setNote:'Contoh ini memakai tingkat 3 (HQ 21–24). Lihat "Pilih tingkatmu" untuk level HQ lain.',
+ tierHead:['Tier','Level barak','Waktu latih (satu batch)','Food dan iron, masing-masing','Gold'],
+ tiers:[['T5','14','12j 10m','2,4M','980K'],['T6','17','1h 9j','7,9M','3,2M'],['T7','20','3h 20j','30M','12M'],['T8','24','11h 18j','85M','34M'],['T9','27','32h 5j','260M','110M'],['T10','30','76h 6j','720M','290M']],
+ tierNote:'Waktu adalah waktu dasar satu batch penuh sebelum bonus kecepatan (h = hari, j = jam). Biaya tiap tier kira-kira tiga kali lipat. Itu sebabnya upgrade bertahap lebih murah daripada langsung melatih tier tinggi.',
+ unlock:['Barak ke-3 dan ke-4 dibuka dari riset Extra Barracks di pohon Development (baris 10).','Biayanya sekitar 1,19M gold plus 397K food dan 397K iron.','Kerjakan ini paling dulu. Dengan 2 atau 3 barak waterfall tetap jalan, tapi dengan langkah lebih sedikit.'],
+ ptsP:'Poin per pasukan, jumlah pasukan sama:',
+ pts:[['Latih T8 langsung',220],['Waterfall T5 → T8',735]],
+ ptsNote:'Setiap langkah dinilai: latih T5, lalu upgrade ke T6, T7, dan T8. Jumat adalah hari Total Mobilization (4× untuk unit progression), dan riset Duel Expert menggandakan semua poin VS. 3,3 × 4 × 2 ≈ 26 kali poin dibanding latih T8 biasa di hari biasa.',
+ week:[['Senin – Kamis','Barak A terus melatih T5. Jangan upgrade dulu. Kumpulkan.'],['Kamis malam','Pastikan B, C, dan D kosong dan siap. Siapkan food, iron, dan gold untuk upgrade. Tumpuk radar untuk Jumat.'],['Jumat','Tunggu 5 menit setelah reset, lalu jalankan seluruh rantai: T5 → T6 → T7 → T8, pakai speedup training.'],['Sabtu – Minggu','Pulihkan: kumpulkan resource lagi, mulai Barak A melatih T5 lagi.']],
+ rungHead:['Tingkat','Barak A / B / C / D','Awal → akhir','HQ kamu'],
+ rungs:[['1','6 / 10 / 14 / 17','T3 → T6','15–17'],['2','10 / 14 / 17 / 20','T4 → T7','18–20'],['3','14 / 17 / 20 / 24','T5 → T8','21–24'],['4','17 / 20 / 24 / 27','T6 → T9','25–27'],['5','20 / 24 / 27 / 30','T7 → T10','28–30']],
+ rungNote:'Pilih tingkat tertinggi yang bisa dicapai barakmu. Saat HQ naik, naikkan setiap barak satu langkah supaya rantainya naik bersama.',
+ chestP:'Di fase Arms Race Unit Progression, target poin ini memberi peti:',
+ chests:[['Bronze','5.000'],['Silver','10.000'],['Gold','25.000']],
+ chestNote:'Speedup dihitung untuk Arms Race Unit Progression di hari apa pun, bukan hanya Jumat. Cocokkan satu langkah waterfall dengan fase itu untuk dapat Gold.',
+ steps:['Tunggu 5 menit setelah reset.','Cek Barak A berisi stok T5 dan B, C, D kosong.','Upgrade T5 → T6 di Barak B dan percepat.','Klaim, lalu upgrade T6 → T7 di Barak C dan percepat.','Klaim, lalu upgrade T7 → T8 di Barak D dan percepat.','Klaim setiap batch: poin masuk saat diklaim, bukan saat dimulai.','Mulai lagi Barak A melatih T5 untuk minggu depan.'],
+ spdP:'Speedup training memberi poin sendiri, di luar poin pasukan:',
+ spd:[['1 menit','10 poin'],['1 jam','600 poin'],['8 jam','4.800 poin']],
+ doL:['Buka 4 barak dulu.','Barak A melatih T5 sepanjang minggu.','Simpan speedup training untuk Jumat.','Klaim setiap batch langsung.','Naikkan seluruh rantai bersama saat HQ naik.'],
+ dontL:['Melatih tier tinggi langsung di Jumat.','Upgrade sebelum Jumat.','Membiarkan barak menganggur di Jumat.','Memakai food atau iron untuk hal lain di Jumat pagi.','Lupa mengklaim pasukan yang selesai.'],
+ mistakes:[['Mulai sebelum reset + 5 menit','Poin yang didapat terlalu awal hilang.'],['Level barak terlalu jauh','Ada celah memutus rantai. Jaga setiap barak tepat satu tier di atas sebelumnya.'],['Kehabisan food atau iron di tengah rantai','Langkah T7 → T8 paling mahal. Hitung resource di hari Kamis.'],['Memakai speedup di hari Kamis','Di Jumat nilainya 4× lebih besar.'],['Lupa Duel Expert','Menggandakan semuanya. Riset sampai maksimal.']],
+ doW:'Lakukan',dontW:'Jangan'
+}};
+const app=document.getElementById('app');let cur='en';
+function render(k){
+ const t=W[k];cur=k;document.documentElement.lang=k;document.title=k==='id'?'Waterfall Troops: Panduan':'Waterfall Troops: Guide';
+ tbLabels(k);
+ const S=(i,id,body,alt)=>`<section class="band ${alt?'alt':''}" id="${id}"><div class="in"><h2>${t.secs[i]}</h2>${body}</div></section>`;
+ app.innerHTML=`
+<header class="band hero"><div class="in"><h1>${t.title}</h1><p>${t.lead}</p>
+<div class="stats">${t.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div></header>
+${S(0,'how',`<p>${t.howP}</p><div class="fall">${t.flow.map((f,i)=>`<div style="--fc:${TCOL[i]};--fi:${i}"><span>${'ABCD'[i]}</span>${f}</div>`).join('')}</div><div class="note">${t.howNote}</div>`)}
+${S(1,'setup',`${tbl(t.setHead,t.set)}<p class="small">${t.setNote}</p>`,1)}
+${S(2,'tiers',`${tbl(t.tierHead,t.tiers,'stack')}<p class="small">${t.tierNote}</p>`)}
+${S(3,'unlock',`<div class="card"><ul class="tight">${li(t.unlock)}</ul></div>`,1)}
+${S(4,'points',`<p>${t.ptsP}</p><div class="card"><div class="bars">${t.pts.map((p,i)=>`<div class="br"><span>${p[0]}</span><i style="--w:${p[1]/735*100}%;${i?'':'background:var(--mute)'}"></i><b>${p[1]}</b></div>`).join('')}</div></div><div class="note">${t.ptsNote}</div>`)}
+${S(5,'week',t.week.map((w,i)=>`<div class="rule"><span class="n">${i+1}</span><div><b>${w[0]}</b><br>${w[1]}</div></div>`).join(''),1)}
+${S(6,'rungs',`${tbl(t.rungHead,t.rungs,'stack')}<p class="small">${t.rungNote}</p>`)}
+${S(7,'chests',`<p>${t.chestP}</p>${tbl(['Chest','Points'].map((h,i)=>k==='id'?['Peti','Poin'][i]:h),t.chests)}<div class="note">${t.chestNote}</div>`,1)}
+${S(8,'friday',`<ol class="steps">${li(t.steps)}</ol>`)}
+${S(9,'speedups',`<p>${t.spdP}</p>${tbl(k==='id'?['Speedup','Poin']:['Speedup','Points'],t.spd)}`,1)}
+${S(10,'dodont',`<div class="grid"><div class="card"><h3>${t.doW}</h3><ul class="chk">${li(t.doL)}</ul></div><div class="card"><h3>${t.dontW}</h3><ul class="tight no">${li(t.dontL)}</ul></div></div>`)}
+${S(11,'mistakes',t.mistakes.map((m,i)=>`<div class="rule"><span class="n">${i+1}</span><div><b>${m[0]}.</b> ${m[1]}</div></div>`).join(''),1)}`;
+}
+const ACC={open:null};
+const ACCL={en:['','','Tap a section to open it. One section stays open at a time.'],id:['','','Ketuk bagian untuk membukanya. Hanya satu bagian terbuka dalam satu waktu.']};
+function acc(){
+ const nv=app.querySelector('nav.scroll');if(nv)nv.remove();
+ const secs=[...app.querySelectorAll('section.band')];
+ if(ACC.open===null){ACC.open=new Set();const h=location.hash.slice(1);ACC.open.add(secs.some(s=>s.id===h)?h:secs[0].id)}
+ const bar=document.createElement('div');bar.className='acc-bar';const w=ACCL[cur]||ACCL.en;
+ bar.innerHTML=`<div class="in"><span>${w[2]}</span></div>`;
+ secs[0].before(bar);
+ secs.forEach(s=>{const inn=s.querySelector('.in');const h=inn.querySelector('h2');const body=document.createElement('div');body.className='acc-b';body.id=s.id+'-b';
+  while(h.nextSibling)body.appendChild(h.nextSibling);
+  const b=document.createElement('button');b.type='button';b.className='acc-h';b.setAttribute('aria-controls',body.id);
+  b.innerHTML=`<span class="acc-t">${h.innerHTML}</span><span class="acc-c" aria-hidden="true"></span>`;
+  h.textContent='';h.appendChild(b);inn.appendChild(body);s.classList.add('acc');setOpen(s,ACC.open.has(s.id))});
+}
+function setOpen(s,o){s.classList.toggle('open',o);const b=s.querySelector('.acc-h'),body=s.querySelector('.acc-b');b.setAttribute('aria-expanded',o);body.hidden=!o;if(o)ACC.open.add(s.id);else ACC.open.delete(s.id)}
+app.addEventListener('click',e=>{
+ const h=e.target.closest('.acc-h');if(h){const s=h.closest('section');const o=!s.classList.contains('open');if(o)app.querySelectorAll('section.acc.open').forEach(x=>{if(x!==s)setOpen(x,false)});setOpen(s,o);if(o)s.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+ const a=e.target.closest('.acc-bar button');if(a){app.querySelectorAll('section.acc').forEach(s=>setOpen(s,a.dataset.a==='open'))}
+});
+window.addEventListener('hashchange',()=>{const s=document.getElementById(location.hash.slice(1));if(s&&s.classList.contains('acc')){app.querySelectorAll('section.acc.open').forEach(x=>{if(x!==s)setOpen(x,false)});setOpen(s,true);s.scrollIntoView()}});
+
+const _render=render;render=function(k){_render(k);acc()};
+window.setLang=k=>{render(k);try{localStorage.setItem('s3lang',k)}catch(err){}};
+let start='en';try{start=localStorage.getItem('s3lang')||((navigator.language||'').startsWith('id')?'id':'en')}catch(err){}
+render(start);
+}
+</script>
+</body>
+</html>

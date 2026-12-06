@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alliance Duel: Weekly Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field order from the war council: direct, numbered by purpose, no fluff.
+   IDEA: a campaign map pinned in a desert command tent; the 7-week campaign is the map.
+   PICTURE: a large week-by-week campaign board (gantt of unlocks, events and our objectives).
+   COLOUR and TYPE: desert ochre band, ink brown-black, faience turquoise for our moves, crimson for threats; Big Shoulders Display + Archivo.
+   LAYOUT: ochre header band with title, board fills first screen, then section bands with tables and checklists. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf8,#15110d);--ink:light-dark(#1d1712,#f3e9d7);--mute:light-dark(#6b5c4a,#bfae95);
+--sand:light-dark(#d99a2b,#8f5d14);--sand2:light-dark(#f6e7c6,#2a2017);--line:light-dark(#e6d6b5,#3b2e21);
+--tq:light-dark(#0b7f7a,#3cc7bf);--tqbg:light-dark(#dff3f1,#123533);--red:light-dark(#b3261e,#ff7b6e);--redbg:light-dark(#fbe3e0,#3a1a17);
+--card:light-dark(#fff,#1d1813)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,56px);font-weight:800}h2{font-size:clamp(30px,4vw,40px);font-weight:800}h3{font-size:22px;font-weight:700}
+p{max-width:70ch;margin:.4em 0 .9em}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--sand);color:#1d1712;padding-bottom:28px}
+:root[data-theme=dark] .hero{color:#f3e9d7}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{color:#f3e9d7}}
+.hero p{font-size:17px}.meta{font-size:14px;opacity:.85}
+.fig{position:relative;min-height:340px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:76px}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--sand2);border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--line);outline:none}
+nav.scroll{position:sticky;top:0;z-index:20;box-shadow:0 6px 14px -10px #0006;scrollbar-width:none}nav.scroll::-webkit-scrollbar{display:none}
+nav a.on{background:var(--ink);color:var(--bg)}
+/* campaign board */
+.board{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:22px;box-shadow:0 10px 30px -18px #0006}
+.gantt{display:grid;grid-template-columns:150px repeat(7,minmax(0,1fr));gap:6px;align-items:stretch}
+.gantt .wk{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:20px;text-align:center;padding:4px 0;border-bottom:2px solid var(--sand)}
+.gantt .lab{font-size:13px;font-weight:700;color:var(--mute);align-self:center}
+.bar{border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.3;background:var(--sand2);border:1px solid var(--line)}
+.bar b{display:block;font-size:14px}
+.bar.us{background:var(--tqbg);border-color:var(--tq)}.bar.us b{color:var(--tq)}
+.bar.war{background:var(--redbg);border-color:var(--red)}.bar.war b{color:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:12px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line);background:var(--sand2)}
+.key .u{background:var(--tqbg);border-color:var(--tq)}.key .w{background:var(--redbg);border-color:var(--red)}
+@media(max-width:820px){.gantt{grid-template-columns:minmax(0,1fr)}.gantt .bar{grid-column:auto!important;order:var(--o)}.gantt .wk,.gantt .lab{display:none}
+.bar[data-w]::before{content:attr(data-w);display:block;font-size:12px;font-weight:700;color:var(--mute)}}
+/* content */
+.sect{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+@media(max-width:900px){.sect{grid-template-columns:minmax(0,1fr)}}
+.mini{position:relative;width:100%;aspect-ratio:400/550;max-height:72vh;margin:0 auto;background:var(--sand2);border-radius:10px;overflow:hidden}
+.t{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(9px,1.4vw,12px);line-height:1.1;border:1px solid var(--bg);background:light-dark(#ead7ae,#3a2c1d);color:var(--ink);text-align:center}
+.t.c{border-radius:50%;background:light-dark(#fff6e3,#2b2218);z-index:2;border:1px solid var(--line)}
+.t.r{background:var(--tqbg);border-color:var(--tq);color:var(--tq);font-weight:700}
+.t.x{background:var(--redbg);color:var(--red)}
+.t s{text-decoration:none;font-size:.85em;opacity:.75}
+.t em{font-style:normal;position:absolute;top:2px;left:3px;font-size:.95em;font-weight:800;background:var(--tq);color:var(--bg);border-radius:99px;padding:0 4px}
+.alt{background:var(--sand2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h3{margin-bottom:.3em}.card ul{margin:.3em 0;padding-left:1.1em}.card li{margin:.25em 0}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.rule .n{font-family:"Big Shoulders Display",sans-serif;font-size:36px;font-weight:800;color:var(--tq);line-height:1}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--line);white-space:nowrap}
+.tag.c{background:var(--tqbg);color:var(--tq)}.tag.v{background:var(--redbg);color:var(--red)}
+.note{border-left:4px solid var(--sand);padding:10px 14px;background:var(--sand2);border-radius:0 8px 8px 0;margin:14px 0;max-width:80ch}
+.chk{list-style:none;padding:0;margin:.3em 0}.chk li{padding:6px 0 6px 30px;position:relative;border-bottom:1px dashed var(--line)}
+.chk li::before{content:"";position:absolute;left:2px;top:9px;width:16px;height:16px;border:2px solid var(--tq);border-radius:4px}
+.copy{font:600 14px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--tq);background:var(--tqbg);color:var(--tq);cursor:pointer;margin-top:8px}
+.copy:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.teams .card{border-top:6px solid var(--tq)}
+.big{font-family:"Big Shoulders Display",sans-serif;font-size:clamp(34px,5vw,48px);font-weight:800;line-height:1;color:var(--tq)}
+footer{font-size:14px;color:var(--mute)}footer a{color:var(--tq)}
+a{color:var(--tq)}
+@media(prefers-reduced-motion:no-preference){.bar{transition:transform .15s}.bar:hover{transform:translateY(-2px)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+
+.topbar{background:var(--sand);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:10px max(5vw,16px) 0}
+.pages{display:flex;gap:4px;flex-wrap:wrap}
+.pages a{font:700 15px Archivo,sans-serif;color:#1d1712;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px}
+.pages a[aria-current=page]{background:#1d1712;color:#f6e7c6}
+.pages a:hover{background:#fff6}.pages a:focus-visible{outline:3px solid var(--tq)}
+.lang{display:inline-flex;border:2px solid #1d1712;border-radius:99px;overflow:hidden;background:#fff8}
+.lang button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 16px;border:0;background:transparent;color:#1d1712;cursor:pointer}
+.lang button[aria-pressed=true]{background:#1d1712;color:#f6e7c6}
+.lang button:focus-visible{outline:3px solid var(--tq);outline-offset:-3px}
+.small{font-size:14px;color:var(--mute)}
+.tight{padding-left:1.2em;margin:.3em 0}.tight li{margin:.35em 0}
+.wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin:16px 0}
+.win{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tq);border-radius:12px;padding:18px}
+.wl{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:56px;line-height:1;color:var(--tq)}
+.clock{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:.1em 0 .3em}
+.clock span{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:clamp(34px,5vw,46px);line-height:1;white-space:nowrap}
+.clock small{font-size:.45em}.clock .srv{font-size:18px;color:var(--mute);font-family:Archivo,sans-serif;font-weight:600}
+.start{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:700;margin:6px 0 18px}
+.start input{font:16px Archivo,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.tw h3{border-bottom:2px solid var(--sand);padding-bottom:4px}
+.days{list-style:none;margin:0;padding:0}
+.day{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dn b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:32px;line-height:1}
+.dn span{font-size:12px;color:var(--mute);white-space:nowrap}
+.dn em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;background:var(--tq);color:var(--bg);border-radius:99px;padding:0 7px;margin-top:3px}
+.day.open .dn b{color:var(--sand)}.day.us .dn b{color:var(--tq)}.day.war .dn b{color:var(--red)}
+.day.today{background:var(--tqbg);border-radius:8px;padding-inline:8px}
+
+.vt{position:relative;max-width:1040px;margin:8px auto 0}
+.vt::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--tq);border-radius:3px}
+.vwk{position:relative;text-align:center;margin:26px 0 10px;z-index:1}
+.vwk:first-child{margin-top:0}
+.vwk span{display:inline-block;background:var(--ink);color:var(--bg);font:800 22px/1 "Big Shoulders Display",sans-serif;padding:10px 22px;border-radius:99px}
+.vi{--hc:#4a3a2a;position:relative;width:50%;padding:8px 44px 8px 0}
+.vi.R{margin-left:50%;padding:8px 0 8px 44px}
+.vi.us{--hc:#0b7f7a}.vi.war{--hc:#b3261e}.vi.open{--hc:#a4670a}
+.vdot{position:absolute;top:8px;right:-24px;width:48px;height:48px;border-radius:50%;background:var(--card);border:4px solid var(--hc);display:grid;place-items:center;font:800 20px/1 "Big Shoulders Display",sans-serif;color:var(--ink);z-index:2}
+.vi.R .vdot{right:auto;left:-24px}
+.vc{background:var(--card);border-radius:12px;box-shadow:0 8px 22px -14px #0007;border:1px solid var(--line)}
+.vh{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-height:48px;padding:12px 16px;background:var(--hc);color:#fff;border-radius:11px 11px 0 0}
+.vh b{font:800 22px/1 "Big Shoulders Display",sans-serif}
+.vh span{font-size:13px;opacity:.9;white-space:nowrap}
+.vh em{font-style:normal;font-size:12px;font-weight:700;background:#fff;color:var(--hc);border-radius:99px;padding:1px 8px}
+.vh::after{content:"";position:absolute;top:12px;right:-12px;border-style:solid;border-width:12px 0 12px 12px;border-color:transparent transparent transparent var(--hc)}
+.vi.R .vh::after{right:auto;left:-12px;border-width:12px 12px 12px 0;border-color:transparent var(--hc) transparent transparent}
+.vb{padding:10px 16px 14px;font-size:15px;line-height:1.5}
+.vi.today .vc{outline:3px solid var(--tq);outline-offset:2px}
+@media(max-width:760px){
+.vt::before{left:24px}
+.vwk{text-align:left}
+.vwk span{font-size:19px;padding:8px 16px}
+.vi,.vi.R{width:auto;margin-left:0;padding:7px 0 7px 62px}
+.vdot,.vi.R .vdot{left:0;right:auto;width:48px;height:48px}
+.vh::after,.vi.R .vh::after{right:auto;left:-12px;border-width:12px 12px 12px 0;border-color:transparent var(--hc) transparent transparent}
+}
+
+/* table polish */
+.stp{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tq);color:var(--bg);font:800 17px/1 "Big Shoulders Display",sans-serif}
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{background:var(--sand2);padding:11px 14px}td{padding:11px 14px}
+tr:last-child td{border-bottom:0}
+.card table{border:0;border-radius:0}.card th{background:transparent;padding-inline:8px}.card td{padding-inline:8px}
+@media(max-width:600px){
+table.stack{border:0;border-radius:0;background:transparent;overflow:visible}
+.stack,.stack tbody{display:block}
+.stack tr{display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;box-shadow:0 6px 16px -12px #0005}
+.stack td{padding:0 0 0 7.4em;font-size:15px;line-height:1.45}
+.stack td::before{width:6.8em;margin-inline-start:-7.4em;font-size:13px;line-height:1.5}
+.stack td:first-child{padding:0 0 8px;margin-bottom:2px;border-bottom:1px solid var(--line);font-size:18px}
+.stack td:first-child::before{display:none}
+.stack td.num{text-align:start}
+.card .stack tr{background:var(--sand2);border:0;box-shadow:none;margin-bottom:10px}
+.card .stack td:first-child{font-size:17px}
+}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;margin-top:22px}
+.stat{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px -18px #0006;color:var(--ink)}
+.stat b{display:block;font:800 clamp(34px,5vw,46px)/1 "Big Shoulders Display",sans-serif;color:var(--tq)}
+.stat span{font-size:14px;color:var(--mute)}
+.bars{display:grid;gap:10px}.br{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.br i{display:block;height:14px;width:var(--w);background:var(--tq);border-radius:7px}.br b{text-align:right;font-variant-numeric:tabular-nums}
+
+/* accordion */
+
+.acc-bar{background:var(--sand2);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.acc-bar .in{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.acc-btns{display:flex;gap:8px}
+.acc-bar button{font:600 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.acc-bar button:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+section.band.acc{padding-block:0;border-bottom:1px solid var(--line)}
+section.acc h2{margin:0}
+.acc-h{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:16px;min-height:76px;padding:18px 0;cursor:pointer;font:inherit}
+.acc-h:focus-visible{outline:3px solid var(--tq);outline-offset:4px;border-radius:6px}
+.acc-t{flex:1;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);line-height:1.1;text-wrap:balance}
+.acc-c{flex:none;width:40px;height:40px;border-radius:50%;background:var(--tq);position:relative}
+.acc-c::before,.acc-c::after{content:"";position:absolute;left:12px;top:19px;width:16px;height:3px;border-radius:2px;background:var(--bg)}
+.acc-c::after{transform:rotate(90deg)}
+section.acc.open .acc-c::after{transform:rotate(0)}
+section.acc.open .acc-c{background:var(--ink)}
+.acc-b{padding-bottom:clamp(28px,4vw,48px)}
+.acc-h:hover .acc-t{color:var(--tq)}
+@media(prefers-reduced-motion:no-preference){.acc-c::after{transition:transform .2s}}
+
+/* top bar */
+.tb{position:sticky;top:0;z-index:50;background:#1d1712;color:#f6e7c6}
+.tb-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px max(5vw,16px);min-height:56px}
+.brand{font:800 22px/1 "Big Shoulders Display",sans-serif;color:#f6e7c6;text-decoration:none;margin-right:8px;white-space:nowrap}
+.tb-nav{display:flex;align-items:center;gap:4px}
+.dd{position:relative}
+.dd-b,.tb-menu{font:600 15px Archivo,sans-serif;color:#f6e7c6;background:transparent;border:0;min-height:44px;padding:0 12px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.dd-b::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.dd-b:hover,.dd.open>.dd-b,.tb-menu:hover{background:#ffffff1f}
+.dd-b:focus-visible,.tb-menu:focus-visible,.dd-p a:focus-visible,.dd-p button:focus-visible{outline:3px solid #3cc7bf;outline-offset:1px}
+.dd-p{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:220px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px -16px #000a;padding:8px}
+.dd.open>.dd-p{display:block}
+.dd-p.right{left:auto;right:0}
+.dd-h{display:block;font-size:12px;font-weight:700;color:var(--mute);padding:8px 12px 4px}
+.dd-p a,.dd-p button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px 0 24px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:600 15px Archivo,sans-serif;text-decoration:none;cursor:pointer;text-align:left}
+.dd-p button{padding-left:12px}
+.dd-p a:hover,.dd-p button:hover{background:var(--sand2)}
+.dd-p a[aria-current=page],.dd-p button[aria-pressed=true]{background:var(--tqbg);color:var(--tq)}
+.dd-p small{color:var(--mute);font-weight:400}
+.lng{margin-left:auto}
+.tb-menu{display:none}
+.tb-menu i{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+@media(max-width:720px){
+.tb-menu{display:inline-flex}
+.tb-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#1d1712;padding:8px max(5vw,16px) 16px;box-shadow:0 16px 30px -16px #000a}
+.tb.menu-open .tb-nav{display:flex}
+.tb-nav .dd-p{position:static;display:block;box-shadow:none;margin:0 0 8px}
+.tb-nav .dd-b{pointer-events:none}.tb-nav .dd-b::after{display:none}
+.tb-in{position:relative}
+}
+html{scroll-padding-top:68px}
+.ev{display:inline-block;margin-top:2px}.ev.war{color:var(--red);font-weight:600}.mute{color:var(--mute)}
+
+.wk7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:22px}
+.wk7 a{display:flex;flex-direction:column;gap:2px;background:var(--card);color:var(--ink);text-decoration:none;border-radius:12px;padding:10px;border-top:6px solid var(--dc);box-shadow:0 10px 30px -18px #0006;min-height:44px}
+.wk7 .d{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.wk7 b{font:800 34px/1 "Big Shoulders Display",sans-serif;color:var(--dc)}.wk7 b small{font-size:14px}
+.wk7 .th{font-size:12.5px;line-height:1.3}
+@media(max-width:820px){.wk7{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+.tbadge{display:inline-grid;place-items:center;min-width:1.3em;height:1.3em;border-radius:10px;color:#fff;font-size:.9em;margin-right:4px;vertical-align:middle;padding:0 4px}
+.br3{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em minmax(0,7em)}.br3 em{font-style:normal;font-size:13px;color:var(--mute)}
+@media(max-width:560px){.br3{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.br3 i{grid-column:1/-1;order:3}.br3 em{grid-column:1/-1;order:4}}
+.fall{display:grid;gap:8px;margin:14px 0}
+.fall div{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--fc);border-radius:12px;padding:10px 14px;margin-left:calc(var(--fi)*min(6vw,40px));font-weight:600}
+.fall span{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--fc);color:#fff;font:800 18px/1 "Big Shoulders Display",sans-serif;flex:none}
+.steps{margin:0;padding-left:1.4em}.steps li{margin:6px 0;padding-left:4px}
+ul.no{list-style:none;padding-left:0}ul.no li{position:relative;padding-left:1.5em;margin:6px 0}ul.no li:before{content:"✕";position:absolute;left:0;color:#b3261e;font-weight:800}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body data-pg="weekly">
+<header class="tb"><div class="tb-in">
+<a class="brand" href="./">Last War</a>
+<button class="tb-menu" type="button" aria-expanded="false" aria-label="Menu"><i></i></button>
+<nav class="tb-nav" aria-label="Site">
+<div class="dd"><button class="dd-b" type="button" aria-expanded="false" data-en="Season" data-id="Season">Season</button>
+<div class="dd-p"><span class="dd-h">Season 3</span><a href="guide.html" data-pg="guide" data-en="Guide" data-id="Panduan">Guide</a><a href="./" data-pg="plan" data-en="Battle plan" data-id="Rencana perang">Battle plan</a></div></div>
+<div class="dd"><button class="dd-b" type="button" aria-expanded="false" data-en="Global guide" data-id="Panduan umum">Global guide</button>
+<div class="dd-p"><a href="decorations.html" data-pg="deco" data-en="Decoration" data-id="Dekorasi">Decoration</a></div></div>
+<div class="dd"><button class="dd-b" type="button" aria-expanded="false" data-en="Alliance Duel" data-id="Alliance Duel">Alliance Duel</button>
+<div class="dd-p"><a href="weekly.html" data-pg="weekly" data-en="Weekly guide" data-id="Panduan mingguan">Weekly guide</a><a href="waterfall.html" data-pg="waterfall" data-en="Waterfall troops" data-id="Pasukan waterfall">Waterfall troops</a></div></div>
+</nav>
+<div class="dd lng"><button class="dd-b" type="button" aria-expanded="false" aria-label="Language / Bahasa"><span class="lng-c">EN</span></button>
+<div class="dd-p right"><button type="button" data-k="en">EN <small>English</small></button><button type="button" data-k="id">ID <small>Bahasa</small></button></div></div>
+</div></header>
+<div id="app"><p class="band">Loading…</p></div>
+<script>
+(function(){
+ const tb=document.querySelector('.tb');const PG=document.body.dataset.pg;
+ tb.querySelectorAll('[data-pg]').forEach(a=>{if(a.dataset.pg===PG)a.setAttribute('aria-current','page')});
+ const closeAll=ex=>tb.querySelectorAll('.dd.open').forEach(d=>{if(d!==ex){d.classList.remove('open');d.querySelector('.dd-b').setAttribute('aria-expanded','false')}});
+ tb.addEventListener('click',e=>{
+  const m=e.target.closest('.tb-menu');if(m){const o=!tb.classList.contains('menu-open');tb.classList.toggle('menu-open',o);m.setAttribute('aria-expanded',o);closeAll();return}
+  const b=e.target.closest('.dd-b');if(b){const d=b.parentElement;const o=!d.classList.contains('open');closeAll(d);d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);return}
+  const l=e.target.closest('[data-k]');if(l){window.setLang(l.dataset.k);closeAll();tb.classList.remove('menu-open');return}
+ });
+ document.addEventListener('click',e=>{if(!tb.contains(e.target)){closeAll();tb.classList.remove('menu-open')}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();tb.classList.remove('menu-open')}});
+ window.tbLabels=k=>{tb.querySelectorAll('[data-en]').forEach(x=>x.textContent=x.dataset[k]);tb.querySelector('.lng-c').textContent=k.toUpperCase();tb.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k))};
+ window.setLang=k=>{render(k);try{localStorage.setItem('s3lang',k)}catch(err){}};
+})();
+</script>
+<script>
+{
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+const tbl=(head,rows,cls='')=>`<div class="scroll"><table class="${cls}"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i===0?'':''}>${i===0?`<b>${c}</b>`:c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const VP=[0,1,1,1,2,3,4];
+const DC=['#6b5c4a','#0b7f7a','#a4670a','#4a5a6a','#7a3fa0','#b3261e','#1d1712'];
+const W={
+en:{
+ title:'Alliance Duel: the weekly plan',
+ lead:'Alliance Duel (VS) runs Monday to Saturday. Each day scores different things, and winning a day gives Victory Points (VP). The side with 7 of 12 VP wins the week. The trick is simple: save each resource for the one day it scores.',
+ meta:'Each VS day starts at server reset, 00:00 server time (09:00 WIB). Points earned in the first 5 minutes after reset do not count, so wait.',
+ days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+ dayFull:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+ theme:['Prep day: stack and save','Radar training + drone boost','Base expansion + city building','Age of science + tech research','Train heroes + hero advancement','Total mobilization + unit progression','Enemy buster'],
+ vpWord:'VP',
+ win:'Fastest win: Friday (3) + Saturday (4) = 7 VP.',
+ vpNote:'VP per day differs between sources (1-1-1-2-3-4 or 1-2-2-2-2-4). Check the numbers in your own game.',
+ doW:'Do',saveW:'Save for later',buyW:'Buy',radarW:'Radar',
+ dd:[
+  {do:['Send gatherers to mines (gold tiles score most) and bring them back after Monday\'s reset.','Stack radar: finish radar tasks but do not collect them (leave the red dots).','Start one long building upgrade that will finish on Monday or Tuesday.','Check the VIP, Alliance and Campaign stores for drone parts and data chips.'],save:['Every speedup, hero XP, hero shard and skill medal.']},
+  {buy:['VIP store: stamina ×5 (300 diamonds each), 8-hour and 3-hour speedups.','Alliance store: hero shards ×5, drone parts ×10, speedups ×10, and shields for Saturday (24h + 8h).'],do:['Wait 5 minutes after reset, then collect all stacked radar missions.','Spend all stamina on attacks, rallies and radar.','Open drone data chip chests (skill chips score today), use drone combat data, train drone parts.','Gather from mines; gold tiles score most.'],save:['Hero XP, shards, medals → Thursday','Construction speedups → Tuesday','Research speedups → Wednesday','Training speedups → Friday','Drone component chests → Wednesday only']},
+  {do:['Open all building completion gifts.','Use all construction speedups (aim for 30+ hours).','Send gold (UR) trade trucks; refresh for Legendary ones.','Start Legendary secret tasks and use survivor recruitment tickets.'],save:['Research speedups → Wednesday','Hero XP, shards, medals → Thursday','Training speedups → Friday'],radar:'Stack radar again tonight for Wednesday. Start a research that finishes on Wednesday, and press Complete only then.'},
+  {do:['Press Complete on waiting research: tech power scores today.','Use all research speedups (aim for 30+ hours).','Open drone component chests (today only).','Collect stacked radar missions.','Spend Valor Badges on Alliance Duel research.','Start research, speed it up, complete it, repeat.'],save:['Hero XP, shards, medals → Thursday','Training speedups → Friday'],radar:'Do radar normally today, no stacking.'},
+  {do:['Put all hero XP into your main heroes.','Use all hero shards for stars, all skill medals on skills, and exclusive weapon shards.','Use recruitment tickets.','Do the Honorable Campaign (it resets today).'],save:['Training speedups → Friday (4× points)','Tonight: train low-tier troops ready for Friday\'s waterfall.'],radar:'Stack radar tonight for Friday.'},
+  {do:['Run the waterfall: upgrade troops T5 → T6 → T7 → T8 for 4× points (see the Waterfall Troops page).','Use all training speedups (aim for 50+ hours). This is the big day.','Collect finished troops: points come when they finish.','Collect stacked radar missions.','Use leftover construction and research speedups, and universal speedups if you need the VP.'],save:['Healing speedups → Saturday','Tonight: train as many troops as you can for Saturday\'s fights.']},
+  {do:['Scout targets first: empty bases score 0.','Attack bases that have troops defending. Time attacks together with the alliance.','Heal with healing speedups, then attack again.','Use every leftover speedup: all types score today.','After attacking, put up a 24-hour shield and remove your defense lineup.','Send gold trade trucks and Legendary secret tasks.'],radar:'Do radar normally today, no stacking.'}],
+ secs:['Save priority','Speedup budget','Radar stacking','Shopping list','Where speedups come from','Building faster','VIP','Quick rules'],
+ saveHead:['#','Resource','Use on'],
+ save:[['Training speedups','Friday (4×)'],['Construction speedups','Tuesday'],['Research speedups','Wednesday'],['Hero XP, shards, medals','Thursday'],['Drone component chests','Wednesday only'],['Healing speedups','Saturday'],['Recruitment tickets','Thursday'],['Valor Badges','Wednesday'],['Trade truck refreshes','Tuesday or Saturday'],['Drone chip chests','Monday']],
+ budgetP:'Hours to have saved up, and the only day to spend them.',
+ budget:[['Training',50,'Friday'],['Construction',30,'Tuesday'],['Research',30,'Wednesday'],['Healing',20,'Saturday'],['Hero advancement',10,'Thursday'],['Universal',50,'Friday or Saturday']],
+ hrs:'h+',
+ radar:['Radar Level 8 holds 35 missions and adds 10 every 6 hours.','Start stacking about 20 hours before the reset that opens the scoring day: finish missions but do not collect them.','Collect about 34 at once, 5 minutes after reset on the scoring day.','Never let it reach 35/35: the 6-hour timer stops. If it does, collect one to restart it.','Finished missions never expire. Unfinished ones time out after about 8 hours.','Stack for Monday (from Sunday), Wednesday (from Tuesday) and Friday (from Thursday).'],
+ shopHead:['Store','Item','Price','How many'],
+ shop:[['VIP','Stamina','300 diamonds','5 a week (250 stamina)'],['VIP','8-hour speedup','480 diamonds','All'],['VIP','3-hour speedup','192 diamonds','All'],['Alliance','Legendary hero shards','3,000','5 a week'],['Alliance','Drone parts','1,000','10 a week'],['Alliance','24-hour shield','20,000','1–3 a week'],['Alliance','8-hour shield','7,500','When needed'],['Alliance','1-hour speedups','900','10 a week'],['Honor (monthly)','Legendary gear blueprints','—','Up to 50 a month; the only free source'],['Campaign','UR universal shards and weapon shards','Medals','All']],
+ shopSkip:'Skip: 5-minute speedups, gear materials and hero XP in the VIP store; survivors and resource chests in the Alliance store.',
+ sources:['VIP store: 8h + 3h speedups (buy Monday)','Alliance store: 10 × 1-hour speedups (buy Monday)','Arms Race chests every day (18 badges = 3 chests)','VS rewards for each day you win','Radar and events, now and then','Alliance gifts when members buy packs'],
+ buildP:'Construction speed bonuses multiply together:',
+ build:['VIP 13: +60%','Secretary of Development: +50%','Fast Builder I–IV research: about +40%','Alliance tech (Coop Construction): up to +45%','Speed boost items: +25–50% for a while'],
+ helpP:'Alliance help: with Alliance Center 23 and 4 lawyers you get 22 helps. Each help cuts 0.5% of the time left (at least 1 minute). That saves about 11% on any build: 53 minutes on an 8-hour build, 2h 38m on a 1-day build, 7h 55m on a 3-day build. Join the alliance before you start a build. VIP 4+ asks for help automatically.',
+ vipHead:['Length','Price','Per day'],
+ vip:[['30 days','10,000 diamonds','333 — best value'],['7 days','3,000 diamonds','429'],['24 hours','1,000 diamonds','1,000 — avoid']],
+ rules:['Wait 5 minutes after reset before earning points.','Duel Expert research doubles all VS points. Max it.','Friday + Saturday = 7 VP = the week is won.','Never use a speedup on the wrong day.']
+},
+id:{
+ title:'Alliance Duel: rencana mingguan',
+ lead:'Alliance Duel (VS) berjalan Senin sampai Sabtu. Setiap hari menilai hal yang berbeda, dan menang di satu hari memberi Victory Point (VP). Pihak dengan 7 dari 12 VP menang minggu itu. Caranya sederhana: simpan setiap resource untuk satu hari yang menilainya.',
+ meta:'Setiap hari VS mulai saat reset server, 00:00 waktu server (09:00 WIB). Poin di 5 menit pertama setelah reset tidak dihitung, jadi tunggu dulu.',
+ days:['Min','Sen','Sel','Rab','Kam','Jum','Sab'],
+ dayFull:['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],
+ theme:['Hari persiapan: tumpuk dan simpan','Radar + drone','Ekspansi base + bangunan','Riset teknologi','Latih hero + naikkan hero','Mobilisasi total + pasukan','Enemy buster'],
+ vpWord:'VP',
+ win:'Menang tercepat: Jumat (3) + Sabtu (4) = 7 VP.',
+ vpNote:'VP per hari berbeda antar sumber (1-1-1-2-3-4 atau 1-2-2-2-2-4). Cek angkanya di game kamu sendiri.',
+ doW:'Lakukan',saveW:'Simpan untuk nanti',buyW:'Beli',radarW:'Radar',
+ dd:[
+  {do:['Kirim gathering ke tambang (petak gold paling banyak poin) dan tarik kembali setelah reset Senin.','Tumpuk radar: selesaikan tugas radar tapi jangan diklaim (biarkan titik merahnya).','Mulai satu upgrade bangunan lama yang selesai di Senin atau Selasa.','Cek toko VIP, Alliance, dan Campaign untuk drone part dan data chip.'],save:['Semua speedup, hero XP, hero shard, dan skill medal.']},
+  {buy:['Toko VIP: stamina ×5 (300 diamond per buah), speedup 8 jam dan 3 jam.','Toko Alliance: hero shard ×5, drone part ×10, speedup ×10, dan shield untuk Sabtu (24 jam + 8 jam).'],do:['Tunggu 5 menit setelah reset, lalu klaim semua misi radar yang ditumpuk.','Habiskan stamina untuk serangan, rally, dan radar.','Buka peti drone data chip (skill chip dinilai hari ini), pakai drone combat data, latih drone part.','Gathering di tambang; petak gold paling banyak poin.'],save:['Hero XP, shard, medal → Kamis','Speedup konstruksi → Selasa','Speedup riset → Rabu','Speedup training → Jumat','Peti drone component → hanya Rabu']},
+  {do:['Buka semua hadiah bangunan selesai.','Pakai semua speedup konstruksi (target 30+ jam).','Kirim trade truck gold (UR); refresh untuk Legendary.','Mulai secret task Legendary dan pakai tiket rekrut survivor.'],save:['Speedup riset → Rabu','Hero XP, shard, medal → Kamis','Speedup training → Jumat'],radar:'Tumpuk radar lagi malam ini untuk Rabu. Mulai riset yang selesai di Rabu, dan tekan Complete hanya saat itu.'},
+  {do:['Tekan Complete pada riset yang menunggu: tech power dinilai hari ini.','Pakai semua speedup riset (target 30+ jam).','Buka peti drone component (hanya hari ini).','Klaim misi radar yang ditumpuk.','Pakai Valor Badge untuk riset Alliance Duel.','Mulai riset, percepat, selesaikan, ulangi.'],save:['Hero XP, shard, medal → Kamis','Speedup training → Jumat'],radar:'Radar biasa hari ini, tidak ditumpuk.'},
+  {do:['Masukkan semua hero XP ke hero utama.','Pakai semua hero shard untuk bintang, semua skill medal untuk skill, dan shard exclusive weapon.','Pakai tiket rekrut.','Kerjakan Honorable Campaign (reset hari ini).'],save:['Speedup training → Jumat (poin 4×)','Malam ini: latih pasukan tier rendah untuk waterfall Jumat.'],radar:'Tumpuk radar malam ini untuk Jumat.'},
+  {do:['Jalankan waterfall: naikkan pasukan T5 → T6 → T7 → T8 untuk poin 4× (lihat halaman Waterfall Troops).','Pakai semua speedup training (target 50+ jam). Ini hari besarnya.','Klaim pasukan yang selesai: poin masuk saat selesai.','Klaim misi radar yang ditumpuk.','Pakai sisa speedup konstruksi dan riset, dan speedup universal jika butuh VP.'],save:['Speedup heal → Sabtu','Malam ini: latih pasukan sebanyak mungkin untuk perang Sabtu.']},
+  {do:['Scout target dulu: base kosong bernilai 0.','Serang base yang ada pasukan bertahan. Serang bersamaan dengan aliansi.','Heal dengan speedup heal, lalu serang lagi.','Pakai semua sisa speedup: semua jenis dinilai hari ini.','Setelah menyerang, pasang shield 24 jam dan lepas lineup pertahanan.','Kirim trade truck gold dan secret task Legendary.'],radar:'Radar biasa hari ini, tidak ditumpuk.'}],
+ secs:['Prioritas simpan','Anggaran speedup','Menumpuk radar','Daftar belanja','Sumber speedup','Bangun lebih cepat','VIP','Aturan singkat'],
+ saveHead:['#','Resource','Pakai di'],
+ save:[['Speedup training','Jumat (4×)'],['Speedup konstruksi','Selasa'],['Speedup riset','Rabu'],['Hero XP, shard, medal','Kamis'],['Peti drone component','Hanya Rabu'],['Speedup heal','Sabtu'],['Tiket rekrut','Kamis'],['Valor Badge','Rabu'],['Refresh trade truck','Selasa atau Sabtu'],['Peti drone chip','Senin']],
+ budgetP:'Jam yang harus terkumpul, dan satu-satunya hari untuk memakainya.',
+ budget:[['Training',50,'Jumat'],['Konstruksi',30,'Selasa'],['Riset',30,'Rabu'],['Heal',20,'Sabtu'],['Naikkan hero',10,'Kamis'],['Universal',50,'Jumat atau Sabtu']],
+ hrs:'j+',
+ radar:['Radar Level 8 menampung 35 misi dan bertambah 10 setiap 6 jam.','Mulai menumpuk sekitar 20 jam sebelum reset yang membuka hari penilaian: selesaikan misi tapi jangan diklaim.','Klaim sekitar 34 sekaligus, 5 menit setelah reset di hari penilaian.','Jangan sampai 35/35: timer 6 jam berhenti. Jika terjadi, klaim satu untuk menyalakannya lagi.','Misi yang sudah selesai tidak pernah kedaluwarsa. Yang belum selesai habis setelah sekitar 8 jam.','Tumpuk untuk Senin (dari Minggu), Rabu (dari Selasa), dan Jumat (dari Kamis).'],
+ shopHead:['Toko','Item','Harga','Berapa'],
+ shop:[['VIP','Stamina','300 diamond','5 per minggu (250 stamina)'],['VIP','Speedup 8 jam','480 diamond','Semua'],['VIP','Speedup 3 jam','192 diamond','Semua'],['Alliance','Shard hero Legendary','3.000','5 per minggu'],['Alliance','Drone part','1.000','10 per minggu'],['Alliance','Shield 24 jam','20.000','1–3 per minggu'],['Alliance','Shield 8 jam','7.500','Saat perlu'],['Alliance','Speedup 1 jam','900','10 per minggu'],['Honor (bulanan)','Blueprint gear Legendary','—','Maks 50 per bulan; satu-satunya sumber gratis'],['Campaign','Shard universal UR dan shard senjata','Medal','Semua']],
+ shopSkip:'Lewati: speedup 5 menit, material gear, dan hero XP di toko VIP; survivor dan peti resource di toko Alliance.',
+ sources:['Toko VIP: speedup 8 jam + 3 jam (beli Senin)','Toko Alliance: 10 × speedup 1 jam (beli Senin)','Peti Arms Race setiap hari (18 badge = 3 peti)','Hadiah VS untuk setiap hari yang dimenangkan','Radar dan event, sesekali','Hadiah aliansi saat anggota membeli paket'],
+ buildP:'Bonus kecepatan konstruksi saling dikalikan:',
+ build:['VIP 13: +60%','Secretary of Development: +50%','Riset Fast Builder I–IV: sekitar +40%','Tech aliansi (Coop Construction): sampai +45%','Item speed boost: +25–50% sementara'],
+ helpP:'Bantuan aliansi: dengan Alliance Center 23 dan 4 lawyer kamu dapat 22 bantuan. Setiap bantuan memotong 0,5% sisa waktu (minimal 1 menit). Hasilnya hemat sekitar 11% di setiap bangunan: 53 menit untuk bangunan 8 jam, 2j 38m untuk 1 hari, 7j 55m untuk 3 hari. Gabung aliansi sebelum mulai membangun. VIP 4+ meminta bantuan otomatis.',
+ vipHead:['Durasi','Harga','Per hari'],
+ vip:[['30 hari','10.000 diamond','333 — paling hemat'],['7 hari','3.000 diamond','429'],['24 jam','1.000 diamond','1.000 — hindari']],
+ rules:['Tunggu 5 menit setelah reset sebelum mengumpulkan poin.','Riset Duel Expert menggandakan semua poin VS. Maksimalkan.','Jumat + Sabtu = 7 VP = minggu dimenangkan.','Jangan pernah pakai speedup di hari yang salah.']
+}};
+const app=document.getElementById('app');let cur='en';
+function render(k){
+ const t=W[k];cur=k;document.documentElement.lang=k;document.title=k==='id'?'Alliance Duel: Rencana Mingguan':'Alliance Duel: Weekly Plan';
+ tbLabels(k);
+ const maxB=50;
+ const daySec=(i)=>{const d=t.dd[i];return `<section class="band ${i%2?'alt':''}" id="day-${i}"><div class="in"><h2><span class="tbadge" style="background:${DC[i]}">${VP[i]}</span> ${t.dayFull[i]}: ${t.theme[i]}</h2>
+<div class="grid">${d.buy?`<div class="card"><h3>${t.buyW}</h3><ul class="tight">${li(d.buy)}</ul></div>`:''}<div class="card"><h3>${t.doW}</h3><ul class="chk">${li(d.do)}</ul></div>${d.save?`<div class="card"><h3>${t.saveW}</h3><ul class="tight">${li(d.save)}</ul></div>`:''}</div>${d.radar?`<div class="note"><b>${t.radarW}:</b> ${d.radar}</div>`:''}</div></section>`};
+ app.innerHTML=`
+<header class="band hero"><div class="in">
+<h1>${t.title}</h1><p>${t.lead}</p>
+<div class="wk7">${[1,2,3,4,5,6,0].map(i=>`<a href="#day-${i}" style="--dc:${DC[i]}"><span class="d">${t.days[i]}</span><b>${VP[i]}<small> ${t.vpWord}</small></b><span class="th">${t.theme[i]}</span></a>`).join('')}</div>
+<p class="meta" style="margin-top:14px"><b>${t.win}</b> ${t.meta}</p><p class="meta">${t.vpNote}</p>
+</div></header>
+${[0,1,2,3,4,5,6].map(daySec).join('')}
+<section class="band" id="save"><div class="in"><h2>${t.secs[0]}</h2>${tbl(t.saveHead,t.save.map((r,i)=>[i+1,r[0],r[1]]))}</div></section>
+<section class="band alt" id="budget"><div class="in"><h2>${t.secs[1]}</h2><p>${t.budgetP}</p>
+<div class="card"><div class="bars">${t.budget.map(b=>`<div class="br br3"><span>${b[0]}</span><i style="--w:${b[1]/maxB*100}%"></i><b>${b[1]}${t.hrs}</b><em>${b[2]}</em></div>`).join('')}</div></div></div></section>
+<section class="band" id="radar"><div class="in"><h2>${t.secs[2]}</h2><div class="card"><ul class="tight">${li(t.radar)}</ul></div></div></section>
+<section class="band alt" id="shop"><div class="in"><h2>${t.secs[3]}</h2>${tbl(t.shopHead,t.shop,'stack')}<p class="small">${t.shopSkip}</p></div></section>
+<section class="band" id="sources"><div class="in"><h2>${t.secs[4]}</h2><div class="card"><ul class="tight">${li(t.sources)}</ul></div></div></section>
+<section class="band alt" id="build"><div class="in"><h2>${t.secs[5]}</h2><div class="grid"><div class="card"><p style="margin-top:0">${t.buildP}</p><ul class="tight">${li(t.build)}</ul></div><div class="card"><p style="margin:0">${t.helpP}</p></div></div></div></section>
+<section class="band" id="vip"><div class="in"><h2>${t.secs[6]}</h2>${tbl(t.vipHead,t.vip)}</div></section>
+<section class="band alt" id="rules"><div class="in"><h2>${t.secs[7]}</h2>${t.rules.map((r,i)=>`<div class="rule"><span class="n">${i+1}</span><div>${r}</div></div>`).join('')}</div></section>`;
+}
+app.addEventListener('click',e=>{const a=e.target.closest('.wk7 a');if(!a)return;e.preventDefault();const s=document.querySelector(a.getAttribute('href'));if(s){app.querySelectorAll('section.acc.open').forEach(x=>{if(x!==s)setOpen(x,false)});setOpen(s,true);s.scrollIntoView({block:'start'})}});
+const ACC={open:null};
+const ACCL={en:['','','Tap a section to open it. One section stays open at a time.'],id:['','','Ketuk bagian untuk membukanya. Hanya satu bagian terbuka dalam satu waktu.']};
+function acc(){
+ const nv=app.querySelector('nav.scroll');if(nv)nv.remove();
+ const secs=[...app.querySelectorAll('section.band')];
+ if(ACC.open===null){ACC.open=new Set();const h=location.hash.slice(1);ACC.open.add(secs.some(s=>s.id===h)?h:secs[0].id)}
+ const bar=document.createElement('div');bar.className='acc-bar';const w=ACCL[cur]||ACCL.en;
+ bar.innerHTML=`<div class="in"><span>${w[2]}</span></div>`;
+ secs[0].before(bar);
+ secs.forEach(s=>{const inn=s.querySelector('.in');const h=inn.querySelector('h2');const body=document.createElement('div');body.className='acc-b';body.id=s.id+'-b';
+  while(h.nextSibling)body.appendChild(h.nextSibling);
+  const b=document.createElement('button');b.type='button';b.className='acc-h';b.setAttribute('aria-controls',body.id);
+  b.innerHTML=`<span class="acc-t">${h.innerHTML}</span><span class="acc-c" aria-hidden="true"></span>`;
+  h.textContent='';h.appendChild(b);inn.appendChild(body);s.classList.add('acc');setOpen(s,ACC.open.has(s.id))});
+}
+function setOpen(s,o){s.classList.toggle('open',o);const b=s.querySelector('.acc-h'),body=s.querySelector('.acc-b');b.setAttribute('aria-expanded',o);body.hidden=!o;if(o)ACC.open.add(s.id);else ACC.open.delete(s.id)}
+app.addEventListener('click',e=>{
+ const h=e.target.closest('.acc-h');if(h){const s=h.closest('section');const o=!s.classList.contains('open');if(o)app.querySelectorAll('section.acc.open').forEach(x=>{if(x!==s)setOpen(x,false)});setOpen(s,o);if(o)s.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+ const a=e.target.closest('.acc-bar button');if(a){app.querySelectorAll('section.acc').forEach(s=>setOpen(s,a.dataset.a==='open'))}
+});
+window.addEventListener('hashchange',()=>{const s=document.getElementById(location.hash.slice(1));if(s&&s.classList.contains('acc')){app.querySelectorAll('section.acc.open').forEach(x=>{if(x!==s)setOpen(x,false)});setOpen(s,true);s.scrollIntoView()}});
+
+const _render=render;render=function(k){_render(k);acc()};
+window.setLang=k=>{render(k);try{localStorage.setItem('s3lang',k)}catch(err){}};
+let start='en';try{start=localStorage.getItem('s3lang')||((navigator.language||'').startsWith('id')?'id':'en')}catch(err){}
+render(start);
+}
+</script>
+</body>
+</html>
