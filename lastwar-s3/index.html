@@ -136,6 +136,25 @@ a{color:var(--tq)}
 .vdot,.vi.R .vdot{left:0;right:auto;width:48px;height:48px}
 .vh::after,.vi.R .vh::after{right:auto;left:-12px;border-width:12px 12px 12px 0;border-color:transparent var(--hc) transparent transparent}
 }
+
+/* table polish */
+.stp{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tq);color:var(--bg);font:800 17px/1 "Big Shoulders Display",sans-serif}
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{background:var(--sand2);padding:11px 14px}td{padding:11px 14px}
+tr:last-child td{border-bottom:0}
+.card table{border:0;border-radius:0}.card th{background:transparent;padding-inline:8px}.card td{padding-inline:8px}
+@media(max-width:600px){
+table.stack{border:0;border-radius:0;background:transparent;overflow:visible}
+.stack,.stack tbody{display:block}
+.stack tr{display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;box-shadow:0 6px 16px -12px #0005}
+.stack td{padding:0 0 0 7.4em;font-size:15px;line-height:1.45}
+.stack td::before{width:6.8em;margin-inline-start:-7.4em;font-size:13px;line-height:1.5}
+.stack td:first-child{padding:0 0 8px;margin-bottom:2px;border-bottom:1px solid var(--line);font-size:18px}
+.stack td:first-child::before{display:none}
+.stack td.num{text-align:start}
+.card .stack tr{background:var(--sand2);border:0;box-shadow:none;margin-bottom:10px}
+.card .stack td:first-child{font-size:17px}
+}
 .ev{display:inline-block;margin-top:2px}.ev.war{color:var(--red);font-weight:600}.mute{color:var(--mute)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
@@ -435,7 +454,7 @@ function render(k){
 <h2>${t.secH}</h2><p>${t.secP}</p>
 <div class="sect"><div class="card"><div class="mini" role="img" aria-label="${t.mapKey[0]}">${mini}</div>
 <div class="key"><span><i class="u"></i>${t.mapKey[0]}</span><span><i class="w"></i>${t.mapKey[1]}</span><span><i></i>${t.mapKey[2]}</span></div></div>
-<div>${tbl(t.routeHead,t.route.map((r,i)=>`<tr><td class="num"><b>${i+1}</b></td><td>${r[0]}</td><td class="nw">${r[1]}</td><td>${r[2]}</td></tr>`).join(''),'stack')}<div class="note">${t.neighbours}</div></div></div>
+<div>${tbl(t.routeHead,t.route.map((r,i)=>`<tr><td class="num"><span class="stp">${i+1}</span></td><td><b>${r[0]}</b></td><td class="nw">${r[1]}</td><td>${r[2]}</td></tr>`).join(''),'stack')}<div class="note">${t.neighbours}</div></div></div>
 </div></section>
 
 <section class="band alt" id="doctrine"><div class="in"><h2>${t.docH}</h2>
