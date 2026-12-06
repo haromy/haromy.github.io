@@ -29,11 +29,12 @@ p{max-width:70ch;margin:.4em 0 .9em}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{color:#f3e9d7}}
 .hero p{font-size:17px}.meta{font-size:14px;opacity:.85}
 .fig{position:relative;min-height:340px}
-pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:76px}
 nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--sand2);border-bottom:1px solid var(--line);white-space:nowrap}
 nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
 nav a:hover,nav a:focus-visible{background:var(--line);outline:none}
-@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav.scroll{position:sticky;top:0;z-index:20;box-shadow:0 6px 14px -10px #0006;scrollbar-width:none}nav.scroll::-webkit-scrollbar{display:none}
+nav a.on{background:var(--ink);color:var(--bg)}
 /* campaign board */
 .board{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:22px;box-shadow:0 10px 30px -18px #0006}
 .gantt{display:grid;grid-template-columns:150px repeat(7,minmax(0,1fr));gap:6px;align-items:stretch}
@@ -482,6 +483,11 @@ app.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)r
 app.addEventListener('change',e=>{if(e.target.id!=='sd')return;startDate=e.target.value;try{localStorage.setItem('s3start',startDate)}catch(err){}render(cur);const el=document.getElementById('timeline');if(el)el.scrollIntoView()});
 let start='en';try{start=localStorage.getItem('s3lang')||((navigator.language||'').startsWith('id')?'id':'en')}catch(err){}
 render(start);
+let navObs=null;
+function watchNav(){if(navObs)navObs.disconnect();const links=[...document.querySelectorAll('nav.scroll a')];
+ navObs=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on){const n=a.parentElement;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}})})},{rootMargin:'-80px 0px -70% 0px'});
+ SECT.forEach(id=>{const el=document.getElementById(id);if(el)navObs.observe(el)})}
+watchNav();new MutationObserver(watchNav).observe(app,{childList:true});
 if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}
 }
 
