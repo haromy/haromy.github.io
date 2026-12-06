@@ -225,9 +225,10 @@ html{scroll-padding-top:68px}
 @media(max-width:640px){.tierstrip{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}}
 .tbadge{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:10px;color:#fff;font-size:.95em;margin-right:4px;vertical-align:middle}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin-top:14px}
-.deco{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.deco{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 .deco h3{font-size:21px;margin:2px 0 2px}.deco .eff{margin:0;font-weight:600;color:var(--tq);font-size:15px}.deco .small{margin:4px 0 0}
-.dimg{position:relative;width:72px;height:72px;border-radius:16px;background:radial-gradient(circle at 30% 25%,#fff8,transparent 55%),linear-gradient(145deg,#f5c949,#c98a12);display:grid;place-items:center;box-shadow:inset 0 -4px 0 #0002,0 0 0 3px var(--tc)}
+.dimg{position:relative;width:88px;height:88px;border-radius:16px;background:#22324a;box-shadow:0 0 0 3px var(--tc)}
+.dimg img{display:block;width:100%;height:100%;border-radius:16px;object-fit:cover}
 .dimg svg{width:40px;height:40px;fill:var(--tc);filter:drop-shadow(0 1px 0 #fff8)}
 .dimg span{position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:var(--tc);color:#fff;font:800 14px/24px "Big Shoulders Display",sans-serif;text-align:center;border:2px solid var(--card)}
 .ev{display:inline-block;margin-top:2px}.ev.war{color:var(--red);font-weight:600}.mute{color:var(--mute)}
@@ -281,6 +282,7 @@ const TIERS=[
  ['C',[['"Eiffelle" Tower','stat'],['Bell Tower','stat'],['Neon Sign','stat'],['Ferris Wheel','def'],['Gold Tank','def'],['Gold Bomber','atk'],['Golden Missile Vehicle','atk'],['Throne of Blood','def']]],
  ['D',[['Pumpkin Panic','pve'],['Military Monument','stat'],['Libertas','stat'],["Warrior's Monument",'stat'],['Eternal Pyramid','build'],['Golden Mobile Squad','stat'],['Lucky Cat','gather']]]
 ];
+const IMG={"Rock The End":"s-rock-the-end.webp","Torch Relay":"s-torch-relay.webp","Joyful Bunny":"s-joyful-bunny.webp","Win in 2025":"s-win-in-2025.webp","Win in 2026":"s-win-in-2026.webp","Cornucopia":"a-cornucopia.webp","Fabulous Phonograph":"a-fabulous-phonograph.webp","Win in 2024":"a-win-in-2024.webp","Lovely Bears":"a-lovely-bears.webp","Easter Egg-sassin":"a-easter-egg-sassin.webp","Turkey Swashbuckler":"a-turkey-swashbuckler.webp","Easter Egg Sentry":"a-easter-egg-sentry.webp","Tower of Victory":"b-tower-of-victory.webp","Happy Turkey":"b-happy-turkey.webp","Colorful Christmas Tree":"b-colorful-christmas-tree.webp","Golden Marshal Statue":"b-golden-marshal-statue.webp","Year of the Dragon":"b-year-of-the-dragon.webp","Cheese Manor":"b-cheese-manor.webp","Jack-o'-Zombie":"b-jack-o-zombie.webp","Rosy Cabriolet":"b-rosy-cabriolet.webp","Jack-o'-Carriage":"b-jack-o-carriage.webp","Melody of Love":"b-melody-of-love.webp","God of Judgement":"b-god-of-judgement.webp","\"Eiffelle\" Tower":"c-eiffelle-tower.webp","Bell Tower":"c-bell-tower.webp","Neon Sign":"c-neon-sign.webp","Ferris Wheel":"c-ferris-wheel.webp","Gold Tank":"c-gold-tank.webp","Gold Bomber":"c-gold-bomber.webp","Golden Missile Vehicle":"c-golden-missile-vehicle.webp","Throne of Blood":"c-throne-of-blood.webp","Pumpkin Panic":"d-pumpkin-panic.webp","Military Monument":"d-military-monument.webp","Libertas":"d-libertas.webp","Warrior's Monument":"d-warrior-s-monument.webp","Eternal Pyramid":"d-eternal-pyramid.webp","Golden Mobile Squad":"d-golden-mobile-squad.webp","Lucky Cat":"d-lucky-cat.webp"};
 const TC={S:'#b3261e',A:'#a4670a',B:'#0b7f7a',C:'#4a5a6a',D:'#6b5c4a'};
 const D={
 en:{
@@ -290,7 +292,7 @@ en:{
  how:[['Level 3','is where a decoration\'s best bonus switches on. Below that, most are weak.'],['9 copies + 1,200','Universal Decor Components to take one decoration to Level 3.'],['10–15%','more total combat power, by spreading components across many Level 3 decorations instead of maxing one.']],
  eff:{def:'You take less damage',skill:'Your hero skills hit harder',atk:'More attack',crit:'Stronger critical hits',stat:'Small boost to hero stats',build:'Faster building',gather:'Gathering and utility',pve:'Better against monsters'},
  tierName:{S:'Get these first',A:'Very good',B:'Good, if you have spare',C:'Only filler',D:'Skip for fighting'},
- tierP:{S:'All about taking less damage. If you own one, push it to Level 3 before anything else.',A:'Mostly skill damage. Take them to Level 3 or 4 after your S decorations.',B:'Mostly critical hits. Level 3 is enough.',C:'Small general boosts. Upgrade only when nothing better is left.',D:'Little value in fights. Leave them as they are, with one exception below.'},
+ tierP:{S:'All about taking less damage. If you own one, push it to Level 3 before anything else.',A:'Mostly skill damage. Take them to Level 3 or 4 after your S decorations.',B:'Mostly critical damage and march size. Level 3 is enough.',C:'Small general boosts. Upgrade only when nothing better is left.',D:'Little value in fights. Leave them as they are, with one exception below.'},
  extra:{'Win in 2026':'The newest damage-reduction decoration.','Lovely Bears':'A must for Kimberly players.','Cheese Manor':'Good with Kimberly too.','Easter Egg-sassin':'Best with Tactical-type heroes.','Easter Egg Sentry':'Best with Tech-type skills.','Rosy Cabriolet':'Top crit choice for fast squads. Pairs with Melody of Love.','Torch Relay':'Helps against enemies who crit a lot.','Fabulous Phonograph':'For heroes who rely on their ultimate.','Gold Tank':'For Tank squads.','Gold Bomber':'For Aircraft squads.','Golden Missile Vehicle':'For Missile squads.','Eternal Pyramid':'Weak in fights, but top for building speed. In Season 3 it also gives +1% Protector conversion.','Pumpkin Panic':'Only helps against monsters (PvE).'},
  secs:['How decorations work','Tier S','Tier A','Tier B','Tier C','Tier D','Picks by squad and hero','Upgrade rules'],
  howH:'How decorations work',
@@ -298,7 +300,7 @@ en:{
  picksHead:['If you play','Look for'],
  picks:[['Tank squads','Gold Tank'],['Aircraft squads','Gold Bomber'],['Missile squads','Golden Missile Vehicle'],['Fast squads that crit','Rosy Cabriolet + Melody of Love'],['Kimberly','Lovely Bears, Cheese Manor'],['Tactical-type heroes','Easter Egg-sassin'],['Tech-type skills','Easter Egg Sentry'],['Building and growth','Eternal Pyramid']],
  rules:['Upgrade order: every S to Level 3, then A to Level 3 or 4, then B to Level 3. C and D last.','Never spend Universal Decor Components on purple (SSR) or blue decorations. Save them for gold (UR) holiday decorations.','Mix damage reduction with skill damage. Stacking only attack is weaker.','Five decorations at Level 3 beat one decoration at max level.','Eternal Pyramid is the exception in tier D: worth it for building speed, and in Season 3 for Protectors.'],
- imgNote:'Icons show what each decoration does. They are not in-game pictures.'
+ imgNote:'Each card shows the decoration as it looks in the game.'
 },
 id:{
  title:'Peringkat dekorasi gold',
@@ -307,7 +309,7 @@ id:{
  how:[['Level 3','adalah saat bonus terbaik dekorasi aktif. Di bawah itu, kebanyakan masih lemah.'],['9 kopi + 1.200','Universal Decor Component untuk membawa satu dekorasi ke Level 3.'],['10–15%','tambahan total kekuatan tempur, dengan membagi component ke banyak dekorasi Level 3 daripada memaksimalkan satu.']],
  eff:{def:'Damage yang diterima berkurang',skill:'Skill hero lebih sakit',atk:'Attack lebih tinggi',crit:'Critical hit lebih kuat',stat:'Bonus kecil stat hero',build:'Bangun lebih cepat',gather:'Gathering dan utilitas',pve:'Lebih kuat melawan monster'},
  tierName:{S:'Ambil ini duluan',A:'Sangat bagus',B:'Bagus, jika ada sisa',C:'Hanya pengisi',D:'Lewati untuk perang'},
- tierP:{S:'Semuanya soal mengurangi damage yang diterima. Jika punya, naikkan ke Level 3 sebelum yang lain.',A:'Kebanyakan damage skill. Naikkan ke Level 3 atau 4 setelah dekorasi S.',B:'Kebanyakan critical hit. Level 3 sudah cukup.',C:'Bonus umum yang kecil. Upgrade hanya jika tidak ada yang lebih baik.',D:'Sedikit manfaat untuk perang. Biarkan saja, kecuali satu di bawah ini.'},
+ tierP:{S:'Semuanya soal mengurangi damage yang diterima. Jika punya, naikkan ke Level 3 sebelum yang lain.',A:'Kebanyakan damage skill. Naikkan ke Level 3 atau 4 setelah dekorasi S.',B:'Kebanyakan critical damage dan march size. Level 3 sudah cukup.',C:'Bonus umum yang kecil. Upgrade hanya jika tidak ada yang lebih baik.',D:'Sedikit manfaat untuk perang. Biarkan saja, kecuali satu di bawah ini.'},
  extra:{'Win in 2026':'Dekorasi pengurang damage terbaru.','Lovely Bears':'Wajib untuk pemakai Kimberly.','Cheese Manor':'Bagus juga untuk Kimberly.','Easter Egg-sassin':'Paling cocok untuk hero tipe Tactical.','Easter Egg Sentry':'Paling cocok untuk skill tipe Tech.','Rosy Cabriolet':'Pilihan crit terbaik untuk squad cepat. Pasangkan dengan Melody of Love.','Torch Relay':'Membantu melawan musuh yang sering crit.','Fabulous Phonograph':'Untuk hero yang mengandalkan ultimate.','Gold Tank':'Untuk squad Tank.','Gold Bomber':'Untuk squad Aircraft.','Golden Missile Vehicle':'Untuk squad Missile.','Eternal Pyramid':'Lemah untuk perang, tapi terbaik untuk kecepatan bangun. Di Season 3 juga memberi +1% konversi Protector.','Pumpkin Panic':'Hanya membantu melawan monster (PvE).'},
  secs:['Cara kerja dekorasi','Tier S','Tier A','Tier B','Tier C','Tier D','Pilihan per squad dan hero','Aturan upgrade'],
  howH:'Cara kerja dekorasi',
@@ -315,7 +317,7 @@ id:{
  picksHead:['Jika kamu main','Cari'],
  picks:[['Squad Tank','Gold Tank'],['Squad Aircraft','Gold Bomber'],['Squad Missile','Golden Missile Vehicle'],['Squad cepat yang sering crit','Rosy Cabriolet + Melody of Love'],['Kimberly','Lovely Bears, Cheese Manor'],['Hero tipe Tactical','Easter Egg-sassin'],['Skill tipe Tech','Easter Egg Sentry'],['Bangunan dan pertumbuhan','Eternal Pyramid']],
  rules:['Urutan upgrade: semua S ke Level 3, lalu A ke Level 3 atau 4, lalu B ke Level 3. C dan D terakhir.','Jangan pakai Universal Decor Component untuk dekorasi ungu (SSR) atau biru. Simpan untuk dekorasi holiday gold (UR).','Gabungkan pengurang damage dengan damage skill. Menumpuk attack saja lebih lemah.','Lima dekorasi Level 3 lebih kuat daripada satu dekorasi level maksimal.','Eternal Pyramid adalah pengecualian di tier D: berguna untuk kecepatan bangun, dan di Season 3 untuk Protector.'],
- imgNote:'Ikon menunjukkan fungsi setiap dekorasi. Ini bukan gambar dari game.'
+ imgNote:'Setiap kartu menampilkan dekorasi seperti tampilannya di game.'
 }};
 const app=document.getElementById('app');let cur='en';
 const icon=(k,c)=>`<svg viewBox="0 0 48 48" aria-hidden="true" style="--ic-in:${c}">${ICON[k]}</svg>`;
@@ -325,7 +327,7 @@ function render(k){
  tbLabels(k);
  const tierSec=([tier,items],i)=>`<section class="band ${i%2?'':'alt'}" id="tier-${tier.toLowerCase()}"><div class="in"><h2><span class="tbadge" style="background:${TC[tier]}">${tier}</span> ${t.tierName[tier]}</h2>
 <p>${t.tierP[tier]}</p>
-<div class="dgrid">${items.map(([n,e])=>`<div class="deco"><div class="dimg" style="--tc:${TC[tier]}">${icon(e,TC[tier])}<span>${tier}</span></div><div><h3>${n}</h3><p class="eff">${t.eff[e]}</p>${t.extra[n]?`<p class="small">${t.extra[n]}</p>`:''}</div></div>`).join('')}</div>
+<div class="dgrid">${items.map(([n,e])=>`<div class="deco"><div class="dimg" style="--tc:${TC[tier]}"><img src="img/deco/${IMG[n]}" alt="${n}" width="160" height="160" loading="lazy"><span>${tier}</span></div><div><h3>${n}</h3><p class="eff">${t.eff[e]}</p>${t.extra[n]?`<p class="small">${t.extra[n]}</p>`:''}</div></div>`).join('')}</div>
 </div></section>`;
  app.innerHTML=`
 <header class="band hero"><div class="in">
