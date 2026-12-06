@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curse Resistance Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field order from the war council: direct, numbered by purpose, no fluff.
+   IDEA: a campaign map pinned in a desert command tent; the 7-week campaign is the map.
+   PICTURE: a large week-by-week campaign board (gantt of unlocks, events and our objectives).
+   COLOUR and TYPE: desert ochre band, ink brown-black, faience turquoise for our moves, crimson for threats; Big Shoulders Display + Archivo.
+   LAYOUT: ochre header band with title, board fills first screen, then section bands with tables and checklists. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf8,#15110d);--ink:light-dark(#1d1712,#f3e9d7);--mute:light-dark(#6b5c4a,#bfae95);
+--sand:light-dark(#d99a2b,#8f5d14);--sand2:light-dark(#f6e7c6,#2a2017);--line:light-dark(#e6d6b5,#3b2e21);
+--tq:light-dark(#0b7f7a,#3cc7bf);--tqbg:light-dark(#dff3f1,#123533);--red:light-dark(#b3261e,#ff7b6e);--redbg:light-dark(#fbe3e0,#3a1a17);
+--card:light-dark(#fff,#1d1813)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,56px);font-weight:800}h2{font-size:clamp(30px,4vw,40px);font-weight:800}h3{font-size:22px;font-weight:700}
+p{max-width:70ch;margin:.4em 0 .9em}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--sand);color:#1d1712;padding-bottom:28px}
+:root[data-theme=dark] .hero{color:#f3e9d7}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{color:#f3e9d7}}
+.hero p{font-size:17px}.meta{font-size:14px;opacity:.85}
+.fig{position:relative;min-height:340px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:76px}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--sand2);border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--line);outline:none}
+nav.scroll{position:sticky;top:0;z-index:20;box-shadow:0 6px 14px -10px #0006;scrollbar-width:none}nav.scroll::-webkit-scrollbar{display:none}
+nav a.on{background:var(--ink);color:var(--bg)}
+/* campaign board */
+.board{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:22px;box-shadow:0 10px 30px -18px #0006}
+.gantt{display:grid;grid-template-columns:150px repeat(7,minmax(0,1fr));gap:6px;align-items:stretch}
+.gantt .wk{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:20px;text-align:center;padding:4px 0;border-bottom:2px solid var(--sand)}
+.gantt .lab{font-size:13px;font-weight:700;color:var(--mute);align-self:center}
+.bar{border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.3;background:var(--sand2);border:1px solid var(--line)}
+.bar b{display:block;font-size:14px}
+.bar.us{background:var(--tqbg);border-color:var(--tq)}.bar.us b{color:var(--tq)}
+.bar.war{background:var(--redbg);border-color:var(--red)}.bar.war b{color:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:12px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line);background:var(--sand2)}
+.key .u{background:var(--tqbg);border-color:var(--tq)}.key .w{background:var(--redbg);border-color:var(--red)}
+@media(max-width:820px){.gantt{grid-template-columns:minmax(0,1fr)}.gantt .bar{grid-column:auto!important;order:var(--o)}.gantt .wk,.gantt .lab{display:none}
+.bar[data-w]::before{content:attr(data-w);display:block;font-size:12px;font-weight:700;color:var(--mute)}}
+/* content */
+.sect{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+@media(max-width:900px){.sect{grid-template-columns:minmax(0,1fr)}}
+.mini{position:relative;width:100%;aspect-ratio:400/550;max-height:72vh;margin:0 auto;background:var(--sand2);border-radius:10px;overflow:hidden}
+.t{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(9px,1.4vw,12px);line-height:1.1;border:1px solid var(--bg);background:light-dark(#ead7ae,#3a2c1d);color:var(--ink);text-align:center}
+.t.c{border-radius:50%;background:light-dark(#fff6e3,#2b2218);z-index:2;border:1px solid var(--line)}
+.t.r{background:var(--tqbg);border-color:var(--tq);color:var(--tq);font-weight:700}
+.t.x{background:var(--redbg);color:var(--red)}
+.t s{text-decoration:none;font-size:.85em;opacity:.75}
+.t em{font-style:normal;position:absolute;top:2px;left:3px;font-size:.95em;font-weight:800;background:var(--tq);color:var(--bg);border-radius:99px;padding:0 4px}
+.alt{background:var(--sand2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h3{margin-bottom:.3em}.card ul{margin:.3em 0;padding-left:1.1em}.card li{margin:.25em 0}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.rule .n{font-family:"Big Shoulders Display",sans-serif;font-size:36px;font-weight:800;color:var(--tq);line-height:1}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--line);white-space:nowrap}
+.tag.c{background:var(--tqbg);color:var(--tq)}.tag.v{background:var(--redbg);color:var(--red)}
+.note{border-left:4px solid var(--sand);padding:10px 14px;background:var(--sand2);border-radius:0 8px 8px 0;margin:14px 0;max-width:80ch}
+.chk{list-style:none;padding:0;margin:.3em 0}.chk li{padding:6px 0 6px 30px;position:relative;border-bottom:1px dashed var(--line)}
+.chk li::before{content:"";position:absolute;left:2px;top:9px;width:16px;height:16px;border:2px solid var(--tq);border-radius:4px}
+.copy{font:600 14px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--tq);background:var(--tqbg);color:var(--tq);cursor:pointer;margin-top:8px}
+.copy:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.teams .card{border-top:6px solid var(--tq)}
+.big{font-family:"Big Shoulders Display",sans-serif;font-size:clamp(34px,5vw,48px);font-weight:800;line-height:1;color:var(--tq)}
+footer{font-size:14px;color:var(--mute)}footer a{color:var(--tq)}
+a{color:var(--tq)}
+@media(prefers-reduced-motion:no-preference){.bar{transition:transform .15s}.bar:hover{transform:translateY(-2px)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+
+.topbar{background:var(--sand);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:10px max(5vw,16px) 0}
+.pages{display:flex;gap:4px;flex-wrap:wrap}
+.pages a{font:700 15px Archivo,sans-serif;color:#1d1712;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px}
+.pages a[aria-current=page]{background:#1d1712;color:#f6e7c6}
+.pages a:hover{background:#fff6}.pages a:focus-visible{outline:3px solid var(--tq)}
+.lang{display:inline-flex;border:2px solid #1d1712;border-radius:99px;overflow:hidden;background:#fff8}
+.lang button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 16px;border:0;background:transparent;color:#1d1712;cursor:pointer}
+.lang button[aria-pressed=true]{background:#1d1712;color:#f6e7c6}
+.lang button:focus-visible{outline:3px solid var(--tq);outline-offset:-3px}
+.small{font-size:14px;color:var(--mute)}
+.tight{padding-left:1.2em;margin:.3em 0}.tight li{margin:.35em 0}
+.wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin:16px 0}
+.win{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tq);border-radius:12px;padding:18px}
+.wl{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:56px;line-height:1;color:var(--tq)}
+.clock{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:.1em 0 .3em}
+.clock span{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:clamp(34px,5vw,46px);line-height:1;white-space:nowrap}
+.clock small{font-size:.45em}.clock .srv{font-size:18px;color:var(--mute);font-family:Archivo,sans-serif;font-weight:600}
+.start{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:700;margin:6px 0 18px}
+.start input{font:16px Archivo,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.tw h3{border-bottom:2px solid var(--sand);padding-bottom:4px}
+.days{list-style:none;margin:0;padding:0}
+.day{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dn b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:32px;line-height:1}
+.dn span{font-size:12px;color:var(--mute);white-space:nowrap}
+.dn em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;background:var(--tq);color:var(--bg);border-radius:99px;padding:0 7px;margin-top:3px}
+.day.open .dn b{color:var(--sand)}.day.us .dn b{color:var(--tq)}.day.war .dn b{color:var(--red)}
+.day.today{background:var(--tqbg);border-radius:8px;padding-inline:8px}
+
+.vt{position:relative;max-width:1040px;margin:8px auto 0}
+.vt::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--tq);border-radius:3px}
+.vwk{position:relative;text-align:center;margin:26px 0 10px;z-index:1}
+.vwk:first-child{margin-top:0}
+.vwk span{display:inline-block;background:var(--ink);color:var(--bg);font:800 22px/1 "Big Shoulders Display",sans-serif;padding:10px 22px;border-radius:99px}
+.vi{--hc:#4a3a2a;position:relative;width:50%;padding:8px 44px 8px 0}
+.vi.R{margin-left:50%;padding:8px 0 8px 44px}
+.vi.us{--hc:#0b7f7a}.vi.war{--hc:#b3261e}.vi.open{--hc:#a4670a}
+.vdot{position:absolute;top:8px;right:-24px;width:48px;height:48px;border-radius:50%;background:var(--card);border:4px solid var(--hc);display:grid;place-items:center;font:800 20px/1 "Big Shoulders Display",sans-serif;color:var(--ink);z-index:2}
+.vi.R .vdot{right:auto;left:-24px}
+.vc{background:var(--card);border-radius:12px;box-shadow:0 8px 22px -14px #0007;border:1px solid var(--line)}
+.vh{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-height:48px;padding:12px 16px;background:var(--hc);color:#fff;border-radius:11px 11px 0 0}
+.vh b{font:800 22px/1 "Big Shoulders Display",sans-serif}
+.vh span{font-size:13px;opacity:.9;white-space:nowrap}
+.vh em{font-style:normal;font-size:12px;font-weight:700;background:#fff;color:var(--hc);border-radius:99px;padding:1px 8px}
+.vh::after{content:"";position:absolute;top:12px;right:-12px;border-style:solid;border-width:12px 0 12px 12px;border-color:transparent transparent transparent var(--hc)}
+.vi.R .vh::after{right:auto;left:-12px;border-width:12px 12px 12px 0;border-color:transparent var(--hc) transparent transparent}
+.vb{padding:10px 16px 14px;font-size:15px;line-height:1.5}
+.vi.today .vc{outline:3px solid var(--tq);outline-offset:2px}
+@media(max-width:760px){
+.vt::before{left:24px}
+.vwk{text-align:left}
+.vwk span{font-size:19px;padding:8px 16px}
+.vi,.vi.R{width:auto;margin-left:0;padding:7px 0 7px 62px}
+.vdot,.vi.R .vdot{left:0;right:auto;width:48px;height:48px}
+.vh::after,.vi.R .vh::after{right:auto;left:-12px;border-width:12px 12px 12px 0;border-color:transparent var(--hc) transparent transparent}
+}
+
+/* table polish */
+.stp{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tq);color:var(--bg);font:800 17px/1 "Big Shoulders Display",sans-serif}
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{background:var(--sand2);padding:11px 14px}td{padding:11px 14px}
+tr:last-child td{border-bottom:0}
+.card table{border:0;border-radius:0}.card th{background:transparent;padding-inline:8px}.card td{padding-inline:8px}
+@media(max-width:600px){
+table.stack{border:0;border-radius:0;background:transparent;overflow:visible}
+.stack,.stack tbody{display:block}
+.stack tr{display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;box-shadow:0 6px 16px -12px #0005}
+.stack td{padding:0 0 0 7.4em;font-size:15px;line-height:1.45}
+.stack td::before{width:6.8em;margin-inline-start:-7.4em;font-size:13px;line-height:1.5}
+.stack td:first-child{padding:0 0 8px;margin-bottom:2px;border-bottom:1px solid var(--line);font-size:18px}
+.stack td:first-child::before{display:none}
+.stack td.num{text-align:start}
+.card .stack tr{background:var(--sand2);border:0;box-shadow:none;margin-bottom:10px}
+.card .stack td:first-child{font-size:17px}
+}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;margin-top:22px}
+.stat{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px -18px #0006;color:var(--ink)}
+.stat b{display:block;font:800 clamp(34px,5vw,46px)/1 "Big Shoulders Display",sans-serif;color:var(--tq)}
+.stat span{font-size:14px;color:var(--mute)}
+.bars{display:grid;gap:10px}.br{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.br i{display:block;height:14px;width:var(--w);background:var(--tq);border-radius:7px}.br b{text-align:right;font-variant-numeric:tabular-nums}
+
+/* accordion */
+
+.acc-bar{background:var(--sand2);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.acc-bar .in{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.acc-btns{display:flex;gap:8px}
+.acc-bar button{font:600 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.acc-bar button:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+section.band.acc{padding-block:0;border-bottom:1px solid var(--line)}
+section.acc h2{margin:0}
+.acc-h{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:16px;min-height:76px;padding:18px 0;cursor:pointer;font:inherit}
+.acc-h:focus-visible{outline:3px solid var(--tq);outline-offset:4px;border-radius:6px}
+.acc-t{flex:1;font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);line-height:1.1;text-wrap:balance}
+.acc-c{flex:none;width:40px;height:40px;border-radius:50%;background:var(--tq);position:relative}
+.acc-c::before,.acc-c::after{content:"";position:absolute;left:12px;top:19px;width:16px;height:3px;border-radius:2px;background:var(--bg)}
+.acc-c::after{transform:rotate(90deg)}
+section.acc.open .acc-c::after{transform:rotate(0)}
+section.acc.open .acc-c{background:var(--ink)}
+.acc-b{padding-bottom:clamp(28px,4vw,48px)}
+.acc-h:hover .acc-t{color:var(--tq)}
+@media(prefers-reduced-motion:no-preference){.acc-c::after{transition:transform .2s}}
+
+/* top bar */
+.tb{position:sticky;top:0;z-index:50;background:#1d1712;color:#f6e7c6}
+.tb-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px max(5vw,16px);min-height:56px}
+.brand{font:800 22px/1 "Big Shoulders Display",sans-serif;color:#f6e7c6;text-decoration:none;margin-right:8px;white-space:nowrap}
+.tb-nav{display:flex;align-items:center;gap:4px}
+.dd{position:relative}
+.dd-b,.tb-menu{font:600 15px Archivo,sans-serif;color:#f6e7c6;background:transparent;border:0;min-height:44px;padding:0 12px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.dd-b::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.dd-b:hover,.dd.open>.dd-b,.tb-menu:hover{background:#ffffff1f}
+.dd-b:focus-visible,.tb-menu:focus-visible,.dd-p a:focus-visible,.dd-p button:focus-visible{outline:3px solid #3cc7bf;outline-offset:1px}
+.dd-p{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:220px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px -16px #000a;padding:8px}
+.dd.open>.dd-p{display:block}
+.dd-p.right{left:auto;right:0}
+.dd-h{display:block;font-size:12px;font-weight:700;color:var(--mute);padding:8px 12px 4px}
+.dd-p a,.dd-p button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px 0 24px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:600 15px Archivo,sans-serif;text-decoration:none;cursor:pointer;text-align:left}
+.dd-p button{padding-left:12px}
+.dd-p a:hover,.dd-p button:hover{background:var(--sand2)}
+.dd-p a[aria-current=page],.dd-p button[aria-pressed=true]{background:var(--tqbg);color:var(--tq)}
+.dd-p small{color:var(--mute);font-weight:400}
+.lng{margin-left:auto}
+.tb-menu{display:none}
+.tb-menu i{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+@media(max-width:720px){
+.tb-menu{display:inline-flex}
+.tb-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#1d1712;padding:8px max(5vw,16px) 16px;box-shadow:0 16px 30px -16px #000a}
+.tb.menu-open .tb-nav{display:flex}
+.tb-nav .dd-p{position:static;display:block;box-shadow:none;margin:0 0 8px}
+.tb-nav .dd-b{pointer-events:none}.tb-nav .dd-b::after{display:none}
+.tb-in{position:relative}
+}
+html{scroll-padding-top:68px}
+.ev{display:inline-block;margin-top:2px}.ev.war{color:var(--red);font-weight:600}.mute{color:var(--mute)}
+
+.calc{margin-top:20px;max-width:760px;color:var(--ink)}.calc h3{margin:0}.calc .small{margin:.3em 0 .8em}
+.crrow{display:grid;grid-template-columns:minmax(0,1fr) 8em;gap:14px;align-items:center;margin-bottom:10px}
+.crrow input[type=range]{width:100%;accent-color:var(--tq);height:32px}
+input[type=number],select{font:600 16px Archivo,sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:8px 0;cursor:pointer}.ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--tq);flex:none}
+.effl{margin:10px 0 0;font-size:16px}.effl b{font-size:20px;color:var(--tq)}
+.shc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(max-width:900px){.shc{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:420px){.shc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shcard{display:flex;flex-direction:column;gap:2px;background:var(--card);border-radius:14px;padding:12px 14px;border-top:8px solid var(--sc);box-shadow:0 10px 30px -18px #0006;color:var(--ink)}
+.shcard .lbl{font-weight:700;font-size:14px}.shcard .rq{font-size:13px;color:var(--mute)}.shcard b{font:800 40px/1 "Big Shoulders Display",sans-serif;color:var(--sc);margin-top:4px}.shcard .st{font-size:13px;font-weight:600}
+.s0{--sc:#2e7d32}.s1{--sc:#b8860b}.s2{--sc:#d9731f}.s3{--sc:#c62828}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px;vertical-align:1px;margin-left:4px}
+.tag.ok{background:#dff3e3;color:#1f6b2c}.tag.warn{background:#fdecd2;color:#8a4b00}.tag.calc{background:var(--tqbg);color:var(--tq)}
+tr.hl td{background:var(--tqbg)}
+.sched td.who{font-size:13px;color:var(--mute);min-width:14em}.sched th small{font-weight:400}
+.sched td,.sched th{white-space:nowrap}.sched td.who{white-space:normal}
+.pre{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}.pre span{font-size:14px;color:var(--mute)}
+.pre button{font:600 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--tq);background:var(--card);color:var(--tq);cursor:pointer}
+.pre button:hover{background:var(--tqbg)}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px 16px;margin-bottom:18px}
+.fg label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
+.chart{position:relative;height:180px;margin:10px 0 18px;border-bottom:2px solid var(--line);background:var(--card);border-radius:10px 10px 0 0}
+.chart .ln{position:absolute;left:0;right:0;border-top:1.5px dashed var(--c);z-index:1}.chart .ln em{position:absolute;right:4px;top:-9px;font:700 11px Archivo,sans-serif;font-style:normal;color:var(--c);background:var(--card);padding:0 3px}
+.bars2{position:absolute;inset:0 30px 0 4px;display:flex;align-items:flex-end;gap:2px}
+.bars2 span{flex:1;background:var(--tq);border-radius:2px 2px 0 0;position:relative;opacity:.85}
+.bars2 small{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:10px;color:var(--mute);margin-top:2px}
+.scroll.tall{max-height:440px;overflow:auto}
+.scroll.tall thead th{position:sticky;top:0;z-index:1}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body data-pg="curse">
+<header class="tb"><div class="tb-in">
+<a class="brand" href="./">Last War</a>
+<button class="tb-menu" type="button" aria-expanded="false" aria-label="Menu"><i></i></button>
+<nav class="tb-nav" aria-label="Site">
+<div class="dd"><button class="dd-b" type="button" aria-expanded="false" data-en="Season" data-id="Season">Season</button>
+<div class="dd-p"><span class="dd-h">Season 3</span><a href="guide.html" data-pg="guide" data-en="Guide" data-id="Panduan">Guide</a><a href="./" data-pg="plan" data-en="Battle plan" data-id="Rencana perang">Battle plan</a><a href="curse.html" data-pg="curse" data-en="Curse resistance" data-id="Curse resistance">Curse resistance</a></div></div>
+<div class="dd"><button class="dd-b" type="button" aria-expanded="false" data-en="Global guide" data-id="Panduan umum">Global guide</button>
+<div class="dd-p"><a href="decorations.html" data-pg="deco" data-en="Decoration" data-id="Dekorasi">Decoration</a></div></div>
+<div class="dd"><button class="dd-b" type="button" aria-expanded="false" data-en="Alliance Duel" data-id="Alliance Duel">Alliance Duel</button>
+<div class="dd-p"><a href="weekly.html" data-pg="weekly" data-en="Weekly guide" data-id="Panduan mingguan">Weekly guide</a><a href="waterfall.html" data-pg="waterfall" data-en="Waterfall troops" data-id="Pasukan waterfall">Waterfall troops</a></div></div>
+</nav>
+<div class="dd lng"><button class="dd-b" type="button" aria-expanded="false" aria-label="Language / Bahasa"><span class="lng-c">EN</span></button>
+<div class="dd-p right"><button type="button" data-k="en">EN <small>English</small></button><button type="button" data-k="id">ID <small>Bahasa</small></button></div></div>
+</div></header>
+<div id="app"><p class="band">Loading…</p></div>
+<script>
+(function(){
+ const tb=document.querySelector('.tb');const PG=document.body.dataset.pg;
+ tb.querySelectorAll('[data-pg]').forEach(a=>{if(a.dataset.pg===PG)a.setAttribute('aria-current','page')});
+ const closeAll=ex=>tb.querySelectorAll('.dd.open').forEach(d=>{if(d!==ex){d.classList.remove('open');d.querySelector('.dd-b').setAttribute('aria-expanded','false')}});
+ tb.addEventListener('click',e=>{
+  const m=e.target.closest('.tb-menu');if(m){const o=!tb.classList.contains('menu-open');tb.classList.toggle('menu-open',o);m.setAttribute('aria-expanded',o);closeAll();return}
+  const b=e.target.closest('.dd-b');if(b){const d=b.parentElement;const o=!d.classList.contains('open');closeAll(d);d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);return}
+  const l=e.target.closest('[data-k]');if(l){window.setLang(l.dataset.k);closeAll();tb.classList.remove('menu-open');return}
+ });
+ document.addEventListener('click',e=>{if(!tb.contains(e.target)){closeAll();tb.classList.remove('menu-open')}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();tb.classList.remove('menu-open')}});
+ window.tbLabels=k=>{tb.querySelectorAll('[data-en]').forEach(x=>x.textContent=x.dataset[k]);tb.querySelector('.lng-c').textContent=k.toUpperCase();tb.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k))};
+ window.setLang=k=>{render(k);try{localStorage.setItem('s3lang',k)}catch(err){}};
+})();
+</script>
+<script>
+{
+const LAB=[[1,100,700,4],[2,200,11200,750],[3,300,22400,1125],[4,400,44800,1688],[5,400,89600,2532],[6,750,125400,3797],[7,1000,163100,5696],[8,1250,195700,8543],[9,1500,234800,12815],[10,1750,281800,19222],[11,2000,338100,21144],[12,2250,405800,23259],[13,2500,486900,25585],[14,2750,584300,28143],[15,3000,701200,30957],[16,3400,771300,34053],[17,3800,848400,37458],[18,4200,933300,41204],[19,4600,1026600,45324],[20,5000,1129300,49857],[21,5500,1242200,54842],[22,6000,1366400,60326],[23,6500,1503000,66359],[24,7000,1653300,72995],[25,7500,1818700,80294],[26,8000,2159600,88324],[27,8500,2505100,97156],[28,9000,2855300,106871],[29,9500,3460600,117559],[30,10000,4321100,129314]];
+const FTN=[[1,720,700,2],[2,1440,1400,375],[3,2160,2800,563],[4,2880,5600,844],[5,3600,11200,1266],[6,4320,16800,1899],[7,5040,25200,2848],[8,5760,37800,4272],[9,6480,56700,6408],[10,7200,85100,9611],[11,7920,93600,10572],[12,8640,102900,11630],[13,9360,113200,12793],[14,10080,124500,14072],[15,10800,137000,15479],[16,11520,150700,17027],[17,12240,165700,18729],[18,12960,182300,20602],[19,13680,200500,22662],[20,14400,220600,24929],[21,15120,231600,27421],[22,15840,243200,30163],[23,16560,255400,33180],[24,17280,268100,36498],[25,18000,281500,40147],[26,18720,295600,44162],[27,19440,310400,48578],[28,20160,325900,53436],[29,20880,342200,58780],[30,21600,359300,64657]];
+const REQ=[3750,6250,8250,9750,10250,10750];
+const SHC=['#43a047','#2f8f83','#2f6db3','#d9731f','#c62828','#7a3fa0'];
+const SCHED={top:{80:[3,7,10,12,13,14],90:[4,8,11,14,16,17],100:[5,9,13,17,19,null]},mid:{80:[4,9,14,16,18,20],90:[6,11,15,20,22,24],100:[7,12,18,24,27,null]},low:{80:[6,13,20,25,27,30],90:[8,16,22,30,34,37],100:[8,18,27,37,41,null]}};
+const SENS=[[0,[8,13,18,20,22,24]],[0.5,[5,9,12,15,16,18]],[1,[3,7,10,12,13,14]],[2,[3,6,8,10,11,12]]];
+const PRESET={top:{mi:300000,sw:1000000,pass:1,prot:8},mid:{mi:150000,sw:600000,pass:1,prot:8},low:{mi:50000,sw:350000,pass:1,prot:8},f2p:{mi:300000,sw:0,pass:1,prot:8}};
+const PK=['day','lab','base','f1','f2','f3','f4','pass','prot','mi','sw','swb','mib'];
+const S={cr:3000,addPass:false,addProt:false,p:{day:1,lab:0,base:0,f1:0,f2:0,f3:0,f4:0,pass:1,prot:8,mi:300000,sw:1000000,swb:0,mib:0}};
+try{const c=localStorage.getItem('s3cr');if(c!==null)S.cr=+c||0;const p=JSON.parse(localStorage.getItem('s3crplan')||'null');if(p)PK.forEach(x=>{if(x in p)S.p[x]=+p[x]||0})}catch(e){}
+const lost=(req,cur)=>cur>=req?0:Math.min(100,2*Math.ceil((req-cur)/req*100));
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+let cur='en';
+const nf=n=>Math.round(n).toLocaleString(cur==='id'?'id-ID':'en-US');
+const nk=n=>{const d=cur==='id'?',':'.';const f=(v,s)=>(v.toFixed(s===1?2:1).replace(/\.?0+$/,'')).replace('.',d);return n>=1e6?f(n/1e6,1)+'M':n>=1e3?f(n/1e3,0)+'k':String(n)};
+const hms=s=>{const L=cur==='id'?['h','j','m']:['d','h','m'];const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return (d?d+L[0]+' ':'')+(h?h+L[1]+' ':'')+m+L[2]};
+const W={
+en:{
+ title:'Curse resistance calculator',
+ lead:'In Season 3 every Digging Stronghold has a curse. If your rally leader\'s Curse Resistance is below the stronghold\'s number, the whole rally deals less damage. Type your best rally leader\'s resistance to see how hard each stronghold will be.',
+ calcH:'Rally leader\'s curse resistance',
+ calcHint:'In a rally, the leader\'s resistance counts for everyone (unless a member\'s own is higher). Read the number on the Curse Research Lab screen.',
+ addPass:'Add Weekly Pass +250 (if it is not in the number yet)',
+ addProt:'Add Protectors "Power of Adaptation" +250 (500+ stationed)',
+ eff:'Resistance used for the rally:',
+ sh:'Stronghold',needs:'needs',dmgW:'damage',
+ st:['Full damage','Rally OK','Big rally only','Too weak'],
+ secs:['How sure are these numbers?','Schedule by alliance tier','Lab planner: when does your leader get there?','How to push resistance fast','Curse Research Lab levels','Blessing Fountain levels','Where Sacred Water and Mithril come from'],
+ sure:[['Stronghold requirements: 3,750 / 6,250 / 8,250 / 9,750 / 10,250 / 10,750.','Confirmed'],['Lab and Fountain tables (cost, build time, resistance, Sacred Water per hour).','Confirmed'],['Damage penalty: you lose 2% damage for every 1% you are short (rounded up). 10% short = −20% damage, 20% short = −40%. This is the Season 2 rule.','Assumed'],['The Lab tops out at 10,000. With Weekly Pass and Protectors you reach 10,500, still under 10,750. So Stronghold 6 is always fought at about −6% damage.','Calculated'],['The schedule below is a model. Task and reward amounts are not published. Replace with real numbers on day 1 using the Lab planner.','Estimate']],
+ tags:{Confirmed:'ok',Assumed:'warn',Calculated:'calc',Estimate:'warn'},
+ schedP:'"Push hard" means: every task done right away, first kills one level at a time, Individual Goals claimed after every Lab level, Weekly Pass bought, all Mithril into Blessing Fountains, all Sacred Water into the Lab. The table shows the season day when the alliance\'s best rally leader reaches each stronghold.',
+ tierH:['Tier','Who it fits','Leader at'],
+ tiers:[['top','Top tier','Top 1–3 on the server. Leader buys Weekly Pass and Mithril packs (about 300k Mithril a day).'],['mid','Mid tier','Rank 4–8. Weekly Pass, some spending (about 150k Mithril a day).'],['low','Lower tier','Rank 9+. Weekly Pass, light spending (about 50k Mithril a day).']],
+ lvls:{80:'80% (−40% damage, strong rally)',90:'90% (−20% damage)',100:'100% (full damage)'},
+ day:'Day',
+ schedNote:'Mithril per day and Sacred Water from tasks (top about 1M a day, mid 60% of that, lower 35%) define the tiers. Protectors +250 counted from day 8. Not sure where you fit? Use the Lab planner with your own numbers.',
+ ourTier:'Our alliance (top 10, non-whale) is most likely mid tier. Plan stronghold rallies around the 80% row and borrow a stronger rally leader from an ally for SH3+.',
+ sensH:'How much do tasks and goals matter? (top-tier leader reaching 80%)',
+ sensCol:'Extra Sacred Water a day from tasks, goals, first kills',
+ sensL:v=>v===0?'0 (Fountains only)':v+'M a day'+(v===1?' (calibrated)':''),
+ readH:'How to read it',
+ read:['A big rally can win below the requirement. At 80% you lose 40% damage, but five strong squads usually beat a stronghold guardian anyway.','SH4 to SH6 are close together (+1,500, +500, +500). Once you can take SH3, the rest come fast.','Lower-tier alliances climb slowly. Borrow an ally\'s high-resistance rally leader for SH3+.'],
+ planP:'Enter where your leader is today and what they earn per day. The planner spends Mithril on the lowest Blessing Fountain (Fountain II opens when I reaches level 15, III when II reaches 15, the 4th comes with the Weekly Pass) and Sacred Water on the next Lab level, one upgrade at a time, with the real costs and build times.',
+ presets:'Presets:',pre:{top:'Top tier',mid:'Mid tier',low:'Lower tier',f2p:'Fountains only'},
+ f:{day:'Season day today',lab:'Lab level now',base:'Starting resistance (not from Lab)',f1:'Fountain I level',f2:'Fountain II level',f3:'Fountain III level',f4:'Weekly Pass fountain level',pass:'Weekly Pass?',prot:'500+ Protectors from day (0 = never)',mi:'Mithril per day (all sources)',sw:'Extra Sacred Water per day (tasks, goals, first kills, bazaar)',swb:'Sacred Water on hand',mib:'Mithril on hand'},
+ yes:'Yes (+250, 4th fountain, 20k Mithril)',no:'No',
+ reach:'Leader reaches',full:'100% (full)',
+ chartH:'Resistance by day',
+ ptH:['End of day','Resistance','Lab','Fountains I / II / III / Pass','Sacred Water per day','Best SH at 80%+'],
+ pushP:'Only three things raise Curse Resistance: the Curse Research Lab (Sacred Water), the Weekly Pass (+250) and the Desert Protector skill Power of Adaptation (+250 with 500+ Protectors). Everything below feeds those.',
+ push:[['Before and at season start (alliance)',['Pick 1–2 "resistance leaders": very active and willing to buy the Weekly Pass. They lead every stronghold rally, and their resistance covers the whole rally.','Send Mithril and Sacred Water from alliance resource tiles to these leaders.','Push the Alliance Center: level 5 opens the Mithril Plant (34,560 Mithril/h), level 15 the Sacred Water Hut (8,640 Sacred Water/h).']],['Day 1 (leader)',['Buy the Weekly Pass: +250 resistance, a 4th Blessing Fountain, 20k Mithril, 50 Protector Horns a day.','Put every bit of Mithril into Blessing Fountain I (levels 1–10 cost 243k in total, each level adds 720 Sacred Water/h). Fountain II opens when I reaches level 15.','Kill zombies level 1–3 (no resistance needed) for first-kill rewards, then go up one level at a time: each new level is a new first-kill reward.','Hunt Wandering Mummy Warlords (no resistance needed): the best early Mithril.','Finish every daily task, target task and season quest as soon as it appears.','Upgrade the Curse Research Lab as soon as you have the Sacred Water, then claim Individual Goals after every Lab level (Season 3 → Goals → Individual).']],['Every day after',['Collect the Fountains at least once every 24 hours. They stop when full (1 day of storage).','Doom Walker first kills, level by level (Mithril grows, about 207k at level 190).','Sandworm Crisis daily tasks → Sandworm Scales → Desert Bazaar (Mithril, Sacred Water, Protector Horns; resets weekly).','Gather Sacred Water fields. The first capture of each city also pays Sacred Water.','Station Protectors until you have 500 (+250 resistance on marches carrying them).','Keep rallying strongholds just under the requirement when the rally is strong. Use the calculator at the top to see the damage you lose.']],['Write these down on day 1',['The leader\'s resistance before any Lab upgrade (is there a starting value?).','Sacred Water and Mithril from day 1 quests, Season Pass and first kills.','One test rally on SH1 or SH2: leader resistance, damage %, win or loss.']]],
+ labH:['Level','Resistance','Sacred Water','Total so far','Build time','Covers (with Pass)'],
+ labNote:'Level 5 shows 400 in the game data (same as level 4); it is probably 500. Highlighted rows are the first Lab level that covers a stronghold when you add the Weekly Pass (+250).',
+ ftnH:['Level','Sacred Water/h','Per day','Mithril','Total so far','Build time'],
+ ftnNote:'Level 15 (highlighted) opens the next Blessing Fountain.',
+ srcH:['Source','Gives','Amount'],
+ src:[['Blessing Fountain (3 free + 1 Weekly Pass)','Sacred Water','720/h per level (level 10 = 172.8k a day)'],['Alliance Center level 15: Sacred Water Hut','Sacred Water','8,640/h'],['Alliance Center level 5: Mithril Plant','Mithril','34,560/h'],['Digging Strongholds held','Mithril','100–200/h by level (claim by hand)'],['Weekly Pass','Mithril + resistance','20k Mithril, +250 resistance, 4th Fountain'],['Doom Walker first kill','Mithril','Grows with level (about 207k at level 190)'],['Zombie and Elite first kills, Mummy Warlords','Mithril, Sacred Water','One time per level (amount not published)'],['Individual Goals, season quests, daily and target tasks','Mithril, Sacred Water','Not published'],['Desert Bazaar (Sandworm Scales)','Mithril, Sacred Water','Weekly reset (not published)'],['Sacred Water fields, first city capture, Hero Return tickets','Sacred Water','Not published']]
+},
+id:{
+ title:'Kalkulator curse resistance',
+ lead:'Di Season 3 setiap Digging Stronghold punya kutukan (curse). Jika Curse Resistance pemimpin rally lebih rendah dari angka stronghold, seluruh rally memberi damage lebih kecil. Ketik resistance pemimpin rally terbaikmu untuk melihat seberapa berat setiap stronghold.',
+ calcH:'Curse resistance pemimpin rally',
+ calcHint:'Di dalam rally, resistance pemimpin berlaku untuk semua (kecuali milik anggota lebih tinggi). Lihat angkanya di layar Curse Research Lab.',
+ addPass:'Tambah Weekly Pass +250 (jika belum termasuk di angka)',
+ addProt:'Tambah Protector "Power of Adaptation" +250 (500+ ditempatkan)',
+ eff:'Resistance yang dipakai rally:',
+ sh:'Stronghold',needs:'butuh',dmgW:'damage',
+ st:['Damage penuh','Rally aman','Hanya rally besar','Terlalu lemah'],
+ secs:['Seberapa pasti angka ini?','Jadwal per tingkat aliansi','Perencana Lab: kapan pemimpinmu sampai?','Cara cepat menaikkan resistance','Level Curse Research Lab','Level Blessing Fountain','Sumber Sacred Water dan Mithril'],
+ sure:[['Syarat stronghold: 3.750 / 6.250 / 8.250 / 9.750 / 10.250 / 10.750.','Pasti'],['Tabel Lab dan Fountain (biaya, waktu bangun, resistance, Sacred Water per jam).','Pasti'],['Penalti damage: kamu kehilangan 2% damage untuk setiap 1% kekurangan (dibulatkan ke atas). Kurang 10% = damage −20%, kurang 20% = −40%. Ini aturan Season 2.','Asumsi'],['Lab maksimal 10.000. Dengan Weekly Pass dan Protector kamu sampai 10.500, masih di bawah 10.750. Jadi Stronghold 6 selalu dilawan dengan damage sekitar −6%.','Hitungan'],['Jadwal di bawah adalah model. Jumlah hadiah tugas tidak dipublikasikan. Ganti dengan angka asli di hari 1 memakai Perencana Lab.','Perkiraan']],
+ tags:{Pasti:'ok',Asumsi:'warn',Hitungan:'calc',Perkiraan:'warn'},
+ schedP:'"Dorong keras" artinya: semua tugas langsung dikerjakan, first kill naik satu level demi satu level, Individual Goals diklaim setiap naik level Lab, beli Weekly Pass, semua Mithril ke Blessing Fountain, semua Sacred Water ke Lab. Tabel menunjukkan hari season saat pemimpin rally terbaik aliansi mencapai setiap stronghold.',
+ tierH:['Tingkat','Cocok untuk','Pemimpin di'],
+ tiers:[['top','Tingkat atas','Top 1–3 di server. Pemimpin beli Weekly Pass dan paket Mithril (sekitar 300k Mithril per hari).'],['mid','Tingkat tengah','Peringkat 4–8. Weekly Pass, belanja sedang (sekitar 150k Mithril per hari).'],['low','Tingkat bawah','Peringkat 9+. Weekly Pass, belanja ringan (sekitar 50k Mithril per hari).']],
+ lvls:{80:'80% (damage −40%, rally kuat)',90:'90% (damage −20%)',100:'100% (damage penuh)'},
+ day:'Hari',
+ schedNote:'Tingkat ditentukan dari Mithril per hari dan Sacred Water dari tugas (atas sekitar 1M per hari, tengah 60%, bawah 35%). Protector +250 dihitung mulai hari 8. Tidak yakin di mana posisimu? Pakai Perencana Lab dengan angkamu sendiri.',
+ ourTier:'Aliansi kita (top 10, bukan whale) kemungkinan besar di tingkat tengah. Rencanakan rally stronghold dengan baris 80% dan pinjam pemimpin rally yang lebih kuat dari sekutu untuk SH3+.',
+ sensH:'Seberapa penting tugas dan goals? (pemimpin tingkat atas mencapai 80%)',
+ sensCol:'Tambahan Sacred Water per hari dari tugas, goals, first kill',
+ sensL:v=>v===0?'0 (hanya Fountain)':String(v).replace('.',',')+'M per hari'+(v===1?' (kalibrasi)':''),
+ readH:'Cara membacanya',
+ read:['Rally besar bisa menang di bawah syarat. Di 80% damage berkurang 40%, tapi lima squad kuat biasanya tetap mengalahkan penjaga stronghold.','SH4 sampai SH6 berdekatan (+1.500, +500, +500). Begitu bisa ambil SH3, sisanya cepat.','Aliansi tingkat bawah naik pelan. Pinjam pemimpin rally sekutu yang resistance-nya tinggi untuk SH3+.'],
+ planP:'Isi posisi pemimpinmu hari ini dan penghasilannya per hari. Perencana memakai Mithril untuk Blessing Fountain terendah (Fountain II terbuka saat I level 15, III saat II level 15, yang ke-4 dari Weekly Pass) dan Sacred Water untuk level Lab berikutnya, satu upgrade per waktu, dengan biaya dan waktu bangun asli.',
+ presets:'Preset:',pre:{top:'Tingkat atas',mid:'Tingkat tengah',low:'Tingkat bawah',f2p:'Hanya Fountain'},
+ f:{day:'Hari season sekarang',lab:'Level Lab sekarang',base:'Resistance awal (bukan dari Lab)',f1:'Level Fountain I',f2:'Level Fountain II',f3:'Level Fountain III',f4:'Level fountain Weekly Pass',pass:'Weekly Pass?',prot:'500+ Protector mulai hari (0 = tidak)',mi:'Mithril per hari (semua sumber)',sw:'Tambahan Sacred Water per hari (tugas, goals, first kill, bazaar)',swb:'Sacred Water di tangan',mib:'Mithril di tangan'},
+ yes:'Ya (+250, fountain ke-4, 20k Mithril)',no:'Tidak',
+ reach:'Pemimpin mencapai',full:'100% (penuh)',
+ chartH:'Resistance per hari',
+ ptH:['Akhir hari','Resistance','Lab','Fountain I / II / III / Pass','Sacred Water per hari','SH terbaik di 80%+'],
+ pushP:'Hanya tiga hal yang menaikkan Curse Resistance: Curse Research Lab (Sacred Water), Weekly Pass (+250), dan skill Desert Protector Power of Adaptation (+250 dengan 500+ Protector). Semua di bawah ini untuk mengisi ketiganya.',
+ push:[['Sebelum dan saat season mulai (aliansi)',['Pilih 1–2 "pemimpin resistance": sangat aktif dan mau beli Weekly Pass. Mereka memimpin setiap rally stronghold, dan resistance mereka berlaku untuk seluruh rally.','Kirim Mithril dan Sacred Water dari petak resource aliansi ke pemimpin ini.','Naikkan Alliance Center: level 5 membuka Mithril Plant (34.560 Mithril/jam), level 15 Sacred Water Hut (8.640 Sacred Water/jam).']],['Hari 1 (pemimpin)',['Beli Weekly Pass: +250 resistance, Blessing Fountain ke-4, 20k Mithril, 50 Protector Horn per hari.','Masukkan semua Mithril ke Blessing Fountain I (level 1–10 total 243k, setiap level menambah 720 Sacred Water/jam). Fountain II terbuka saat I level 15.','Bunuh zombie level 1–3 (tidak butuh resistance) untuk hadiah first kill, lalu naik satu level demi satu: setiap level baru = hadiah first kill baru.','Buru Wandering Mummy Warlord (tidak butuh resistance): Mithril terbaik di awal.','Selesaikan setiap tugas harian, target task, dan season quest begitu muncul.','Upgrade Curse Research Lab begitu Sacred Water cukup, lalu klaim Individual Goals setiap naik level Lab (Season 3 → Goals → Individual).']],['Setiap hari setelahnya',['Klaim Fountain minimal sekali tiap 24 jam. Berhenti produksi saat penuh (simpanan 1 hari).','First kill Doom Walker, level demi level (Mithril bertambah, sekitar 207k di level 190).','Tugas harian Sandworm Crisis → Sandworm Scale → Desert Bazaar (Mithril, Sacred Water, Protector Horn; reset mingguan).','Gathering di ladang Sacred Water. Capture pertama setiap kota juga memberi Sacred Water.','Tempatkan Protector sampai 500 (+250 resistance di march yang membawanya).','Tetap rally stronghold sedikit di bawah syarat jika rally kuat. Pakai kalkulator di atas untuk melihat damage yang hilang.']],['Catat ini di hari 1',['Resistance pemimpin sebelum upgrade Lab apa pun (ada nilai awal?).','Sacred Water dan Mithril dari quest hari 1, Season Pass, dan first kill.','Satu rally uji di SH1 atau SH2: resistance pemimpin, damage %, menang atau kalah.']]],
+ labH:['Level','Resistance','Sacred Water','Total sejauh ini','Waktu bangun','Cukup untuk (dengan Pass)'],
+ labNote:'Level 5 tertulis 400 di data game (sama dengan level 4); kemungkinan 500. Baris yang disorot adalah level Lab pertama yang cukup untuk satu stronghold jika ditambah Weekly Pass (+250).',
+ ftnH:['Level','Sacred Water/jam','Per hari','Mithril','Total sejauh ini','Waktu bangun'],
+ ftnNote:'Level 15 (disorot) membuka Blessing Fountain berikutnya.',
+ srcH:['Sumber','Memberi','Jumlah'],
+ src:[['Blessing Fountain (3 gratis + 1 Weekly Pass)','Sacred Water','720/jam per level (level 10 = 172,8k per hari)'],['Alliance Center level 15: Sacred Water Hut','Sacred Water','8.640/jam'],['Alliance Center level 5: Mithril Plant','Mithril','34.560/jam'],['Digging Stronghold yang dikuasai','Mithril','100–200/jam sesuai level (klaim manual)'],['Weekly Pass','Mithril + resistance','20k Mithril, +250 resistance, Fountain ke-4'],['First kill Doom Walker','Mithril','Naik sesuai level (sekitar 207k di level 190)'],['First kill zombie dan Elite, Mummy Warlord','Mithril, Sacred Water','Sekali per level (jumlah tidak dipublikasikan)'],['Individual Goals, season quest, tugas harian dan target','Mithril, Sacred Water','Tidak dipublikasikan'],['Desert Bazaar (Sandworm Scale)','Mithril, Sacred Water','Reset mingguan (tidak dipublikasikan)'],['Ladang Sacred Water, capture kota pertama, tiket Hero Return','Sacred Water','Tidak dipublikasikan']]
+}};
+function simulate(o){
+ let mi=o.mib+(o.pass&&o.day<=1?20000:0),sw=o.swb;const F=[o.f1,o.f2,o.f3,o.pass?o.f4:0].map(x=>Math.min(30,x));
+ let lab=Math.min(30,o.lab),fP=null,fD=0,lP=null,lD=0;const daily=[],hit={80:{},90:{},100:{}};
+ const out=l=>l>0?FTN[l-1][1]:0,lr=l=>l>0?LAB[l-1][1]:0;
+ for(let h=0;h<45*24;h++){
+  const day=o.day+Math.floor(h/24);
+  mi+=o.mi/24;sw+=F.reduce((a,l)=>a+out(l),0)+o.sw/24;
+  if(fP&&h>=fD){F[fP[0]]=fP[1];fP=null}
+  if(lP&&h>=lD){lab=lP;lP=null}
+  if(!fP){const av=[0];if(F[0]>=15||F[1]>0)av.push(1);if(F[1]>=15||F[2]>0)av.push(2);if(o.pass)av.push(3);
+   const c=av.filter(i=>F[i]<30);if(c.length){const i=c.reduce((a,b)=>F[b]<F[a]?b:a);const[, ,cost,secs]=FTN[F[i]];if(mi>=cost){mi-=cost;fP=[i,F[i]+1];fD=h+Math.max(secs/3600,1/60)}}}
+  if(!lP&&lab<30){const[, ,cost,secs]=LAB[lab];if(sw>=cost){sw-=cost;lP=lab+1;lD=h+Math.max(secs/3600,1/60)}}
+  const res=o.base+lr(lab)+(o.pass?250:0)+(o.prot>0&&day>=o.prot?250:0);
+  REQ.forEach((r,i)=>{[80,90,100].forEach(p=>{if(!(i in hit[p])&&res>=r*p/100)hit[p][i]=day})});
+  if(h%24===23)daily.push({day,res,lab,F:F.slice(),sw:F.reduce((a,l)=>a+out(l),0)*24+o.sw});
+ }
+ return{daily,hit};
+}
+const app=document.getElementById('app');
+const tagHtml=(t,x)=>`<span class="tag ${t.tags[x]}">${x}</span>`;
+function render(k){
+ const t=W[k];cur=k;document.documentElement.lang=k;document.title=k==='id'?'Kalkulator Curse Resistance':'Curse Resistance Calculator';
+ tbLabels(k);
+ const S_=(i,id,body,alt)=>`<section class="band ${alt?'alt':''}" id="${id}"><div class="in"><h2>${t.secs[i]}</h2>${body}</div></section>`;
+ const shHead=REQ.map((r,i)=>`<th>SH${i+1}<br><small>${nf(r)}</small></th>`).join('');
+ const dcell=d=>`<td>${d?t.day+' '+d:'—'}</td>`;
+ const sched=`<div class="scroll"><table class="sched"><thead><tr>${t.tierH.map(h=>`<th>${h}</th>`).join('')}${shHead}</tr></thead><tbody>${t.tiers.map(([key,name,who])=>[80,90,100].map((p,j)=>`<tr class="${p===80?'hl':''}">${j===0?`<td rowspan="3"><b>${name}</b></td><td rowspan="3" class="who">${who}</td>`:''}<td>${t.lvls[p]}</td>${SCHED[key][p].map(dcell).join('')}</tr>`).join('')).join('')}</tbody></table></div>`;
+ const sens=`<div class="scroll"><table><thead><tr><th>${t.sensCol}</th>${REQ.map((r,i)=>`<th>SH${i+1}</th>`).join('')}</tr></thead><tbody>${SENS.map(([v,row])=>`<tr class="${v===1?'hl':''}"><td>${t.sensL(v)}</td>${row.map(dcell).join('')}</tr>`).join('')}</tbody></table></div>`;
+ const P=S.p;const inp=x=>`<label>${t.f[x]}${x==='pass'?`<select data-p="pass"><option value="1"${P.pass?' selected':''}>${t.yes}</option><option value="0"${P.pass?'':' selected'}>${t.no}</option></select>`:`<input type="number" inputmode="numeric" min="0" data-p="${x}" value="${P[x]}" step="${x==='mi'||x==='sw'||x==='swb'||x==='mib'?10000:1}">`}</label>`;
+ const firstFor=REQ.map(r=>LAB.findIndex(x=>x[1]+250>=r)+1);
+ let cum=0;const labRows=LAB.map(([l,res,c,s])=>{cum+=c;const sh=firstFor.map((f,i)=>f===l?'SH'+(i+1):'').filter(Boolean).join(' ');return `<tr class="${sh?'hl':''}"><td><b>${l}</b></td><td>${nf(res)}${l===5?'*':''}</td><td>${nk(c)}</td><td>${nk(cum)}</td><td>${hms(s)}</td><td>${sh}</td></tr>`}).join('');
+ cum=0;const ftnRows=FTN.map(([l,o,c,s])=>{cum+=c;return `<tr class="${l===15?'hl':''}"><td><b>${l}</b></td><td>${nf(o)}</td><td>${nk(o*24)}</td><td>${nk(c)}</td><td>${nk(cum)}</td><td>${hms(s)}</td></tr>`}).join('');
+ app.innerHTML=`
+<header class="band hero"><div class="in"><h1>${t.title}</h1><p>${t.lead}</p>
+<div class="card calc"><h3>${t.calcH}</h3><p class="small">${t.calcHint}</p>
+<div class="crrow"><input type="range" id="crR" min="0" max="11000" step="50" value="${Math.min(11000,S.cr)}" aria-label="${t.calcH}"><input type="number" id="crN" min="0" max="20000" step="50" inputmode="numeric" value="${S.cr}" aria-label="${t.calcH}"></div>
+<label class="ck"><input type="checkbox" id="crPass"${S.addPass?' checked':''}> ${t.addPass}</label>
+<label class="ck"><input type="checkbox" id="crProt"${S.addProt?' checked':''}> ${t.addProt}</label>
+<p class="effl" id="effl"></p></div>
+<div class="shc" id="shc"></div></div></header>
+${S_(0,'sure',`<div class="card"><ul class="tight">${t.sure.map(([x,g])=>`<li>${x} ${tagHtml(t,g)}</li>`).join('')}</ul></div>`)}
+${S_(1,'schedule',`<p>${t.schedP}</p>${sched}<p class="small">${t.schedNote}</p><div class="note">${t.ourTier}</div><h3 style="margin-top:22px">${t.sensH}</h3>${sens}<div class="card" style="margin-top:16px"><h3>${t.readH}</h3><ul class="tight">${li(t.read)}</ul></div>`,1)}
+${S_(2,'planner',`<p>${t.planP}</p><div class="pre"><span>${t.presets}</span>${Object.keys(PRESET).map(x=>`<button type="button" data-pre="${x}">${t.pre[x]}</button>`).join('')}</div>
+<div class="fg">${PK.map(inp).join('')}</div><div id="pres"></div><h3 style="margin-top:22px">${t.chartH}</h3><div class="chart" id="pch"></div><div class="scroll tall"><table id="ptb"></table></div>`)}
+${S_(3,'push',`<p>${t.pushP}</p><div class="grid">${t.push.map(([h,a])=>`<div class="card"><h3>${h}</h3><ul class="chk">${li(a)}</ul></div>`).join('')}</div>`,1)}
+${S_(4,'lab',`<div class="scroll tall"><table><thead><tr>${t.labH.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${labRows}</tbody></table></div><p class="small">${t.labNote}</p>`)}
+${S_(5,'fountain',`<div class="scroll tall"><table><thead><tr>${t.ftnH.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${ftnRows}</tbody></table></div><p class="small">${t.ftnNote}</p>`,1)}
+${S_(6,'sources',`<div class="scroll"><table class="stack"><thead><tr>${t.srcH.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${t.src.map(r=>`<tr>${r.map((c,i)=>`<td>${i?c:'<b>'+c+'</b>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`)}`;
+}
+function updCards(){
+ const t=W[cur];const v=S.cr+(S.addPass?250:0)+(S.addProt?250:0);
+ const e=document.getElementById('effl');if(!e)return;e.innerHTML=`${t.eff} <b>${nf(v)}</b>`;
+ document.getElementById('shc').innerHTML=REQ.map((r,i)=>{const l=lost(r,v),c=l===0?0:l<=20?1:l<=50?2:3;return `<div class="shcard s${c}"><span class="lbl">${t.sh} ${i+1}</span><span class="rq">${t.needs} ${nf(r)}</span><b>${100-l}%</b><span class="st">${t.dmgW} · ${t.st[c]}</span></div>`}).join('');
+}
+function updPlan(){
+ const t=W[cur],o={...S.p};o.day=Math.max(1,o.day);const r=simulate(o);
+ const cell=(m,i)=>`<td>${i in m?t.day+' '+m[i]:'&gt;'+(o.day+44)}</td>`;
+ const pr=document.getElementById('pres');if(!pr)return;
+ pr.innerHTML=`<div class="scroll"><table><thead><tr><th>${t.reach}</th>${REQ.map((x,i)=>`<th>SH${i+1}</th>`).join('')}</tr></thead><tbody>${[80,90,100].map(p=>`<tr class="${p===80?'hl':''}"><td>${p===100?t.full:t.lvls[p]}</td>${REQ.map((x,i)=>cell(r.hit[p],i)).join('')}</tr>`).join('')}</tbody></table></div>`;
+ const max=11000;
+ document.getElementById('pch').innerHTML=REQ.map((q,i)=>`<i class="ln" style="bottom:${q/max*100}%;--c:${SHC[i]}"><em style="right:${4+(i%3)*38}px">SH${i+1}</em></i>`).join('')+`<div class="bars2">${r.daily.map(d=>`<span title="${t.day} ${d.day}: ${nf(d.res)}" style="height:${Math.max(.5,d.res/max*100)}%"><small>${d.day%5===0||d.day===o.day?d.day:''}</small></span>`).join('')}</div>`;
+ document.getElementById('ptb').innerHTML=`<thead><tr>${t.ptH.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${r.daily.map(d=>{let b=0;REQ.forEach((q,i)=>{if(d.res>=q*.8)b=i+1});return `<tr><td>${d.day}</td><td><b>${nf(d.res)}</b></td><td>${d.lab}</td><td>${d.F.join(' / ')}</td><td>${nk(d.sw)}</td><td>${b?'SH'+b:'—'}</td></tr>`}).join('')}</tbody>`;
+}
+const save=()=>{try{localStorage.setItem('s3cr',S.cr);localStorage.setItem('s3crplan',JSON.stringify(S.p))}catch(e){}};
+app.addEventListener('input',e=>{const x=e.target;
+ if(x.id==='crR'||x.id==='crN'){S.cr=Math.max(0,Math.round(+x.value||0));if(x.id==='crR')document.getElementById('crN').value=S.cr;else document.getElementById('crR').value=Math.min(11000,S.cr);save();updCards();return}
+ if(x.dataset.p){S.p[x.dataset.p]=Math.max(0,+x.value||0);save();updPlan()}});
+app.addEventListener('change',e=>{const x=e.target;
+ if(x.id==='crPass'){S.addPass=x.checked;updCards()}else if(x.id==='crProt'){S.addProt=x.checked;updCards()}
+ else if(x.dataset.p){S.p[x.dataset.p]=Math.max(0,+x.value||0);save();updPlan()}});
+app.addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;Object.assign(S.p,PRESET[b.dataset.pre]);
+ app.querySelectorAll('[data-p]').forEach(i=>{i.value=S.p[i.dataset.p]});save();updPlan()});
+const ACC={open:null};
+const ACCL={en:['','','Tap a section to open it. One section stays open at a time.'],id:['','','Ketuk bagian untuk membukanya. Hanya satu bagian terbuka dalam satu waktu.']};
+function acc(){
+ const nv=app.querySelector('nav.scroll');if(nv)nv.remove();
+ const secs=[...app.querySelectorAll('section.band')];
+ if(ACC.open===null){ACC.open=new Set();const h=location.hash.slice(1);ACC.open.add(secs.some(s=>s.id===h)?h:secs[0].id)}
+ const bar=document.createElement('div');bar.className='acc-bar';const w=ACCL[cur]||ACCL.en;
+ bar.innerHTML=`<div class="in"><span>${w[2]}</span></div>`;
+ secs[0].before(bar);
+ secs.forEach(s=>{const inn=s.querySelector('.in');const h=inn.querySelector('h2');const body=document.createElement('div');body.className='acc-b';body.id=s.id+'-b';
+  while(h.nextSibling)body.appendChild(h.nextSibling);
+  const b=document.createElement('button');b.type='button';b.className='acc-h';b.setAttribute('aria-controls',body.id);
+  b.innerHTML=`<span class="acc-t">${h.innerHTML}</span><span class="acc-c" aria-hidden="true"></span>`;
+  h.textContent='';h.appendChild(b);inn.appendChild(body);s.classList.add('acc');setOpen(s,ACC.open.has(s.id))});
+}
+function setOpen(s,o){s.classList.toggle('open',o);const b=s.querySelector('.acc-h'),body=s.querySelector('.acc-b');b.setAttribute('aria-expanded',o);body.hidden=!o;if(o)ACC.open.add(s.id);else ACC.open.delete(s.id)}
+app.addEventListener('click',e=>{
+ const h=e.target.closest('.acc-h');if(h){const s=h.closest('section');const o=!s.classList.contains('open');if(o)app.querySelectorAll('section.acc.open').forEach(x=>{if(x!==s)setOpen(x,false)});setOpen(s,o);if(o)s.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+ const a=e.target.closest('.acc-bar button');if(a){app.querySelectorAll('section.acc').forEach(s=>setOpen(s,a.dataset.a==='open'))}
+});
+window.addEventListener('hashchange',()=>{const s=document.getElementById(location.hash.slice(1));if(s&&s.classList.contains('acc')){app.querySelectorAll('section.acc.open').forEach(x=>{if(x!==s)setOpen(x,false)});setOpen(s,true);s.scrollIntoView()}});
+
+const _render=render;render=function(k){_render(k);acc();updCards();updPlan()};
+window.setLang=k=>{render(k);try{localStorage.setItem('s3lang',k)}catch(err){}};
+let start='en';try{start=localStorage.getItem('s3lang')||((navigator.language||'').startsWith('id')?'id':'en')}catch(err){}
+render(start);
+}
+</script>
+</body>
+</html>
