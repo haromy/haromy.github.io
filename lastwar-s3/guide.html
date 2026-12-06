@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Season 3 Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field order from the war council: direct, numbered by purpose, no fluff.
+   IDEA: a campaign map pinned in a desert command tent; the 7-week campaign is the map.
+   PICTURE: a large week-by-week campaign board (gantt of unlocks, events and our objectives).
+   COLOUR and TYPE: desert ochre band, ink brown-black, faience turquoise for our moves, crimson for threats; Big Shoulders Display + Archivo.
+   LAYOUT: ochre header band with title, board fills first screen, then section bands with tables and checklists. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf8,#15110d);--ink:light-dark(#1d1712,#f3e9d7);--mute:light-dark(#6b5c4a,#bfae95);
+--sand:light-dark(#d99a2b,#8f5d14);--sand2:light-dark(#f6e7c6,#2a2017);--line:light-dark(#e6d6b5,#3b2e21);
+--tq:light-dark(#0b7f7a,#3cc7bf);--tqbg:light-dark(#dff3f1,#123533);--red:light-dark(#b3261e,#ff7b6e);--redbg:light-dark(#fbe3e0,#3a1a17);
+--card:light-dark(#fff,#1d1813)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,56px);font-weight:800}h2{font-size:clamp(30px,4vw,40px);font-weight:800}h3{font-size:22px;font-weight:700}
+p{max-width:70ch;margin:.4em 0 .9em}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--sand);color:#1d1712;padding-bottom:28px}
+:root[data-theme=dark] .hero{color:#f3e9d7}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{color:#f3e9d7}}
+.hero p{font-size:17px}.meta{font-size:14px;opacity:.85}
+.fig{position:relative;min-height:340px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:76px}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--sand2);border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--line);outline:none}
+nav.scroll{position:sticky;top:0;z-index:20;box-shadow:0 6px 14px -10px #0006;scrollbar-width:none}nav.scroll::-webkit-scrollbar{display:none}
+nav a.on{background:var(--ink);color:var(--bg)}
+/* campaign board */
+.board{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:22px;box-shadow:0 10px 30px -18px #0006}
+.gantt{display:grid;grid-template-columns:150px repeat(7,minmax(0,1fr));gap:6px;align-items:stretch}
+.gantt .wk{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:20px;text-align:center;padding:4px 0;border-bottom:2px solid var(--sand)}
+.gantt .lab{font-size:13px;font-weight:700;color:var(--mute);align-self:center}
+.bar{border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.3;background:var(--sand2);border:1px solid var(--line)}
+.bar b{display:block;font-size:14px}
+.bar.us{background:var(--tqbg);border-color:var(--tq)}.bar.us b{color:var(--tq)}
+.bar.war{background:var(--redbg);border-color:var(--red)}.bar.war b{color:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:12px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line);background:var(--sand2)}
+.key .u{background:var(--tqbg);border-color:var(--tq)}.key .w{background:var(--redbg);border-color:var(--red)}
+@media(max-width:820px){.gantt{grid-template-columns:minmax(0,1fr)}.gantt .bar{grid-column:auto!important;order:var(--o)}.gantt .wk,.gantt .lab{display:none}
+.bar[data-w]::before{content:attr(data-w);display:block;font-size:12px;font-weight:700;color:var(--mute)}}
+/* content */
+.sect{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+@media(max-width:900px){.sect{grid-template-columns:minmax(0,1fr)}}
+.mini{position:relative;width:100%;aspect-ratio:400/550;max-height:72vh;margin:0 auto;background:var(--sand2);border-radius:10px;overflow:hidden}
+.t{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(9px,1.4vw,12px);line-height:1.1;border:1px solid var(--bg);background:light-dark(#ead7ae,#3a2c1d);color:var(--ink);text-align:center}
+.t.c{border-radius:50%;background:light-dark(#fff6e3,#2b2218);z-index:2;border:1px solid var(--line)}
+.t.r{background:var(--tqbg);border-color:var(--tq);color:var(--tq);font-weight:700}
+.t.x{background:var(--redbg);color:var(--red)}
+.t s{text-decoration:none;font-size:.85em;opacity:.75}
+.t em{font-style:normal;position:absolute;top:2px;left:3px;font-size:.95em;font-weight:800;background:var(--tq);color:var(--bg);border-radius:99px;padding:0 4px}
+.alt{background:var(--sand2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h3{margin-bottom:.3em}.card ul{margin:.3em 0;padding-left:1.1em}.card li{margin:.25em 0}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.rule .n{font-family:"Big Shoulders Display",sans-serif;font-size:36px;font-weight:800;color:var(--tq);line-height:1}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--line);white-space:nowrap}
+.tag.c{background:var(--tqbg);color:var(--tq)}.tag.v{background:var(--redbg);color:var(--red)}
+.note{border-left:4px solid var(--sand);padding:10px 14px;background:var(--sand2);border-radius:0 8px 8px 0;margin:14px 0;max-width:80ch}
+.chk{list-style:none;padding:0;margin:.3em 0}.chk li{padding:6px 0 6px 30px;position:relative;border-bottom:1px dashed var(--line)}
+.chk li::before{content:"";position:absolute;left:2px;top:9px;width:16px;height:16px;border:2px solid var(--tq);border-radius:4px}
+.copy{font:600 14px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--tq);background:var(--tqbg);color:var(--tq);cursor:pointer;margin-top:8px}
+.copy:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.teams .card{border-top:6px solid var(--tq)}
+.big{font-family:"Big Shoulders Display",sans-serif;font-size:clamp(34px,5vw,48px);font-weight:800;line-height:1;color:var(--tq)}
+footer{font-size:14px;color:var(--mute)}footer a{color:var(--tq)}
+a{color:var(--tq)}
+@media(prefers-reduced-motion:no-preference){.bar{transition:transform .15s}.bar:hover{transform:translateY(-2px)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+
+.topbar{background:var(--sand);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:10px max(5vw,16px) 0}
+.pages{display:flex;gap:4px;flex-wrap:wrap}
+.pages a{font:700 15px Archivo,sans-serif;color:#1d1712;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px}
+.pages a[aria-current=page]{background:#1d1712;color:#f6e7c6}
+.pages a:hover{background:#fff6}.pages a:focus-visible{outline:3px solid var(--tq)}
+.lang{display:inline-flex;border:2px solid #1d1712;border-radius:99px;overflow:hidden;background:#fff8}
+.lang button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 16px;border:0;background:transparent;color:#1d1712;cursor:pointer}
+.lang button[aria-pressed=true]{background:#1d1712;color:#f6e7c6}
+.lang button:focus-visible{outline:3px solid var(--tq);outline-offset:-3px}
+.small{font-size:14px;color:var(--mute)}
+.tight{padding-left:1.2em;margin:.3em 0}.tight li{margin:.35em 0}
+.wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin:16px 0}
+.win{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tq);border-radius:12px;padding:18px}
+.wl{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:56px;line-height:1;color:var(--tq)}
+.clock{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:.1em 0 .3em}
+.clock span{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:clamp(34px,5vw,46px);line-height:1;white-space:nowrap}
+.clock small{font-size:.45em}.clock .srv{font-size:18px;color:var(--mute);font-family:Archivo,sans-serif;font-weight:600}
+.start{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:700;margin:6px 0 18px}
+.start input{font:16px Archivo,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.tw h3{border-bottom:2px solid var(--sand);padding-bottom:4px}
+.days{list-style:none;margin:0;padding:0}
+.day{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dn b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:32px;line-height:1}
+.dn span{font-size:12px;color:var(--mute);white-space:nowrap}
+.dn em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;background:var(--tq);color:var(--bg);border-radius:99px;padding:0 7px;margin-top:3px}
+.day.open .dn b{color:var(--sand)}.day.us .dn b{color:var(--tq)}.day.war .dn b{color:var(--red)}
+.day.today{background:var(--tqbg);border-radius:8px;padding-inline:8px}
+
+.vt{position:relative;max-width:1040px;margin:8px auto 0}
+.vt::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--tq);border-radius:3px}
+.vwk{position:relative;text-align:center;margin:26px 0 10px;z-index:1}
+.vwk:first-child{margin-top:0}
+.vwk span{display:inline-block;background:var(--ink);color:var(--bg);font:800 22px/1 "Big Shoulders Display",sans-serif;padding:10px 22px;border-radius:99px}
+.vi{--hc:#4a3a2a;position:relative;width:50%;padding:8px 44px 8px 0}
+.vi.R{margin-left:50%;padding:8px 0 8px 44px}
+.vi.us{--hc:#0b7f7a}.vi.war{--hc:#b3261e}.vi.open{--hc:#a4670a}
+.vdot{position:absolute;top:8px;right:-24px;width:48px;height:48px;border-radius:50%;background:var(--card);border:4px solid var(--hc);display:grid;place-items:center;font:800 20px/1 "Big Shoulders Display",sans-serif;color:var(--ink);z-index:2}
+.vi.R .vdot{right:auto;left:-24px}
+.vc{background:var(--card);border-radius:12px;box-shadow:0 8px 22px -14px #0007;border:1px solid var(--line)}
+.vh{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-height:48px;padding:12px 16px;background:var(--hc);color:#fff;border-radius:11px 11px 0 0}
+.vh b{font:800 22px/1 "Big Shoulders Display",sans-serif}
+.vh span{font-size:13px;opacity:.9;white-space:nowrap}
+.vh em{font-style:normal;font-size:12px;font-weight:700;background:#fff;color:var(--hc);border-radius:99px;padding:1px 8px}
+.vh::after{content:"";position:absolute;top:12px;right:-12px;border-style:solid;border-width:12px 0 12px 12px;border-color:transparent transparent transparent var(--hc)}
+.vi.R .vh::after{right:auto;left:-12px;border-width:12px 12px 12px 0;border-color:transparent var(--hc) transparent transparent}
+.vb{padding:10px 16px 14px;font-size:15px;line-height:1.5}
+.vi.today .vc{outline:3px solid var(--tq);outline-offset:2px}
+@media(max-width:760px){
+.vt::before{left:24px}
+.vwk{text-align:left}
+.vwk span{font-size:19px;padding:8px 16px}
+.vi,.vi.R{width:auto;margin-left:0;padding:7px 0 7px 62px}
+.vdot,.vi.R .vdot{left:0;right:auto;width:48px;height:48px}
+.vh::after,.vi.R .vh::after{right:auto;left:-12px;border-width:12px 12px 12px 0;border-color:transparent var(--hc) transparent transparent}
+}
+
+/* table polish */
+.stp{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tq);color:var(--bg);font:800 17px/1 "Big Shoulders Display",sans-serif}
+table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{background:var(--sand2);padding:11px 14px}td{padding:11px 14px}
+tr:last-child td{border-bottom:0}
+.card table{border:0;border-radius:0}.card th{background:transparent;padding-inline:8px}.card td{padding-inline:8px}
+@media(max-width:600px){
+table.stack{border:0;border-radius:0;background:transparent;overflow:visible}
+.stack,.stack tbody{display:block}
+.stack tr{display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;box-shadow:0 6px 16px -12px #0005}
+.stack td{padding:0 0 0 7.4em;font-size:15px;line-height:1.45}
+.stack td::before{width:6.8em;margin-inline-start:-7.4em;font-size:13px;line-height:1.5}
+.stack td:first-child{padding:0 0 8px;margin-bottom:2px;border-bottom:1px solid var(--line);font-size:18px}
+.stack td:first-child::before{display:none}
+.stack td.num{text-align:start}
+.card .stack tr{background:var(--sand2);border:0;box-shadow:none;margin-bottom:10px}
+.card .stack td:first-child{font-size:17px}
+}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;margin-top:22px}
+.stat{background:var(--card);border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px -18px #0006;color:var(--ink)}
+.stat b{display:block;font:800 clamp(34px,5vw,46px)/1 "Big Shoulders Display",sans-serif;color:var(--tq)}
+.stat span{font-size:14px;color:var(--mute)}
+.bars{display:grid;gap:10px}.br{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.br i{display:block;height:14px;width:var(--w);background:var(--tq);border-radius:7px}.br b{text-align:right;font-variant-numeric:tabular-nums}
+.ev{display:inline-block;margin-top:2px}.ev.war{color:var(--red);font-weight:600}.mute{color:var(--mute)}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<div class="topbar"><nav class="pages" aria-label="Pages"><a href="./" data-en="Battle plan" data-id="Rencana perang">Battle plan</a><a href="guide.html" aria-current="page" data-en="Season 3 guide" data-id="Panduan Season 3">Season 3 guide</a></nav><div class="lang" role="group" aria-label="Language / Bahasa"><button data-k="en" aria-pressed="true">English</button><button data-k="id" aria-pressed="false">Bahasa Indonesia</button></div></div>
+<div id="app"><p class="band">Season 3 guide loading…</p></div>
+<script>
+{
+const G={
+en:{
+ title:'Season 3 guide: Golden Kingdom',
+ lead:'How the desert season works: phases, buildings, resources, combat rules and the numbers that matter. Read this once, then use the Battle Plan for what our alliance does each day.',
+ conf:'Labels: <span class="tag c">confirmed</span> seen in game. <span class="tag">early</span> reported by players, may change. <span class="tag v">verify</span> not yet checked.',
+ stats:[['~48','days in the season'],['8 + 8','cities + strongholds per alliance'],['2 + 2','city declarations + stronghold captures per day'],['30%','max Spice lost per Spice War'],['10M','Spice for holding the Capitol']],
+ nav:['Timeline','Resources','Map and cities','Capturing','Buildings','Curse Resistance','Protectors','Greenification','Sandworms','Vault, Bazaar, Trade Posts','Spice Wars','Heroes and cosmetics'],
+ tlH:'Season timeline',tlHead:['Week','What happens'],
+ tl:[['1','Days 1–2 are dig sites (strongholds) only. Villages (Level 1 cities) open on day 3 and Level 2 cities on day 6. Greenification stage 1 starts after your alliance takes its first territory. Trade posts and the Capitol are locked.'],
+  ['2','Towns (Level 3) on day 3, temples (Level 4) on day 6. First trade post contest on Sunday, day 7, at 12:00 server time. Desert Vault and Oasis Project start. Return of the Dead runs Tuesdays and Fridays in Weeks 2–4.'],
+  ['3','Factions form: the 2 strongest warzones become faction leaders on days 1–2, the other 6 choose a side on days 3–4, and sides lock on days 5–7. Tombs (Level 5) on day 3, squares (Level 6) on day 6. Trade posts Level 2–5 open across days 1–5. Scarlett UR upgrade event from day 1, Schuyler Exclusive Weapon pass from day 4.'],
+  ['4','Spice Wars begin, every Wednesday and Saturday.'],
+  ['5–6','Greenification stage 2: expansion across warzones toward the Great Pyramid.'],
+  ['7','Faction Duel. Days 1–6 are a race for Invasion Rights. Day 7 (Sunday, 12:00 server time) is the Capitol War.']],
+ tlNote:'Server time is UTC−2. Jakarta time (WIB) is server time plus 9 hours.',
+ rsH:'Season resources',
+ rs:[['Spice','The ranking score of the season. Made by cities and the Alliance Center, and stolen or lost in Spice Wars.','c'],['Mithril','Upgrades seasonal buildings. From dig sites, the Alliance Center, Doom Walker kills, Desert Ruins and radar missions.','c'],['Sacred Water','Levels the Curse Research Lab and Protector\'s Field. From Blessing Fountains, zombie kills, quests and Desert Ruins.','c'],['Sandworm Scales','Earned from Sandworm Crisis tasks. Spent at the Desert Bazaar.','c'],['Golden Eggs','Tax paid to trade post Governors.','c']],
+ mpH:'Map, cities and dig sites',
+ mpP:'The map is a set of rings. The outer edge is Level 1 dig sites and villages, and each ring inward is one level higher, up to the Great Pyramid in the center. Cities sit between dig sites and touch the four around them.',
+ mpCount:[['Dig sites (strongholds)',168],['Villages (L1)',40],['Level 2 cities',32],['Towns (L3)',24],['Trade posts',20],['Temples of the Sun (L4)',16],['Ancient Tombs (L5)',8],['Squares of Judgement (L6)',4],['Great Pyramid',1]],
+ cityH:'Cities',cityHead:['City','Level','Spice/hr'],cityN:['Village','Level 2 city','Town','Temple of the Sun','Ancient Tombs','Square of Judgement'],
+ digH:'Dig sites',digHead:['Level','Curse Resistance needed','Mithril/hr'],
+ cityNote:'Cities also give a buff (food, iron, coin, gathering and more, from +7.5% at Level 1 to +25% at Level 5). The Great Pyramid gives +7.5% march speed.',
+ cpH:'Capture rules',
+ cp:['Each alliance can hold up to 8 cities and 8 dig sites.','Per day: 2 city war declarations and 2 dig site captures.','Your first territory must be a Level 1 dig site. Every later capture must touch territory you already hold. Cities count diagonally.','To capture: beat the Guardian, then reinforce with up to 10 squads and reach 100% progress within 4 hours. <span class="tag">early</span>','Guardians come in three types: Golden Defender (tank), Golden Striker (aircraft), Golden Annihilator (missile). Pick troops to match.','Protection after capture: cities 36 hours <span class="tag">early</span> (Season 2 was 6 days); dig sites protected, length <span class="tag v">verify</span>; trade posts reopen after 7 days.','Dig site Mithril is claimed under Alliance, Alliance Cities, Digging Strongholds.'],
+ bdH:'Seasonal buildings',
+ bd:[['Blessing Fountains I–IV','Make Sacred Water. Upgraded with Mithril. A fifth fountain comes with the Weekly Pass. Each fountain must reach Level 15 to unlock the next. After that, every level adds about the same output, so always upgrade the cheapest.'],
+  ['Curse Research Lab','Raises Curse Resistance. Upgraded with Sacred Water. Max Level 30.'],
+  ['Protector\'s Field','Holds Desert Protectors. Upgraded with Sacred Water and Mithril. Level 10 unlocks the core skills; levels after that eat resources the other buildings need, so stop at 10 early on.'],
+  ['Altar','Needs Curse Research Lab Level 30. Each level gives Protectors +0.5% HP, ATK and DEF.'],
+  ['Alliance Center','The alliance base for the season and the main target in Spice Wars. 200,000 durability. Levels up by itself from Spice. Level 17: 2,040 Spice/hr, +10% march speed and extra durability inside its ring; Level 18: 2,160 Spice/hr. Its four pillars unlock at Level 5 (Mithril Plant), 10 (Exploratory Well), 15 (Sacred Water Hut) and 20 (Obelisk). Being inside its territory stops large sandworms from throwing your base.']],
+ bdNote:'Cost cuts for Mithril and Sacred Water upgrades: Master Craftsman tech, Engineer Level 35 Resource Saving (up to −5%) and the alliance tech Veteran Craftsman.',
+ crH:'Curse Resistance',
+ cr:['Replaces Season 2\'s Virus Resistance. If yours is below a monster\'s requirement, your damage falls sharply, by up to about 99.9%.','Dig site requirements run from about 3,750 at Level 1 to about 10,750 at Level 6.','In a rally, the rally leader\'s Curse Resistance applies to everyone in it. Put the player with the highest Curse Resistance in front.','Players report Level 1 dig sites falling at about 2,000 Curse Resistance with 30M+ squads, but results vary. Test with one rally first.','The exact damage curve has not been published. <span class="tag">early</span>'],
+ ptH:'Desert Protectors',
+ pt:['Roughly 10 times stronger than normal troops, but they do not come back from rallies: every loss is permanent. <span class="tag">early</span>','Where they come from: 10% of casualties from Duel and VS battles, hospital overflow and Drill Ground breaches go into a conversion pool. Alliance members convert them with spy planes. Converted Protectors must be added to squads by hand.','Unlocks by count: 500 Power of Adaptation, 750 Death Shockwave, 1,000 Blue Flame Spell, 1,250 Protector Rally.','Protector Rally: needs 1,250 stationed Protectors, 1-minute countdown, 3× march speed.','Profession skills: Protector\'s Oath (Level 50) grants Protectors instantly; Indomitable Will (Level 70) recovers up to 10% of lost Protectors.','Save them for dig site captures, Giant Sandworms, Spice Wars, trade wars and the Capitol War.'],
+ grH:'Greenification',
+ gr:['Turn sand tiles next to green tiles into green land by sending Recon Planes (10 stamina each).','Double Greenification covers 3×3; Nature\'s Touch covers 9×9.','A region is done at 80% green, which opens the next region.','Greening reveals Desert Artifacts, up to 5 artifact rewards per day.','Greening a corner tile saves stamina and gives 4,000 Profession EXP per dispatch.','Sphinx Oasis: about 10 statues wake up once the land around them is green; every player can claim one reward. <span class="tag">early</span>','Oasis Project (from Week 2): the warzone shares a reward chest at 100,000 tiles greened.'],
+ swmH:'Sandworms',
+ swm:['Small worms can be fought alone. They block your base and troop movement for a while.','Large worms need a rally. They can throw your base to a random spot unless you are inside Alliance Center territory.','Giant worms: about 47.6M suggested power, 20 stamina, need a Trap Landmine and an alliance kill. They leave after about 5 hours.','All season sandworms are missile type, so Tank squads work best. <span class="tag">early</span>','Fighting between alliances fills a shockwave gauge that can call a worm onto a player.','Allies can attack a worm that has entangled you to free you.'],
+ vtH:'Desert Vault, Bazaar and Trade Posts',
+ vt:[['Desert Vault (from Week 2)','Break stones with Archaeologist Hammers, one hammer per stone. Find 3 relics to open a chest. Chests are heavy on Mithril (reportedly up to about 400,000) and can include a Universal Exclusive Weapon Shard and speedups.'],
+  ['Desert Bazaar','Spend Sandworm Scales here. Signature items: Protector Horn, Desert Compass, Archaeologist Hammer, Landmine Trap Refill, plus speedups, chests and gear. Buy Mithril first, then Sacred Water, then Protector Horns.'],
+  ['Trade Posts','Captured by single players, not alliances. Your base must border the post\'s contaminated land. Each contest lasts 1 hour and progress is per player: first to 100% wins, otherwise the highest progress wins, unless a Governor already holds it. The Governor restocks one Trade Caravan and earns Golden Eggs as tax. Posts close on Wednesdays and Saturdays.'],
+  ['Return of the Dead (Weeks 2–4)','Tuesdays and Fridays at 11:30 server time: 30 waves of mummies attack the Alliance Center, about 1 minute apart. Rewards grow with every wave held and go to the whole alliance. If the Center reaches 0 durability it becomes ruins and later waves give nothing.']],
+ wrH:'Spice Wars and the Faction Duel',
+ wr:[['Spice Wars (Weeks 4–7)',['8 rounds, every Wednesday and Saturday.','Stages: Declaration, Invitation, Preparation, War (20–40 minutes), Settlement. 1v1, 2v2 and 3v3 last 40 minutes; 2v1 and 3v2 30 minutes; 3v1 20 minutes.','Plunder: each of the 4 pillars gives 5% of the defender\'s Spice, the Center 10%, up to 30% per war. Only destroyed buildings count.','Destroy the pillars before the Center: the Center ends the war. Spice you steal is yours even if your faction loses.','Garrisons: up to 100 reinforcements on the Center and 20 on each pillar (30,000 durability each). Each building needs its own garrison.','Defenders can invite partner alliances: 2 against 3 attackers, 1 against 2.','Attacking an Alliance Center removes your own shield.','Opponents come from fixed ranking brackets (1–10, 11–20, 21–30, 31–50), not from Spice totals.']],
+  ['War skills',['Warlord Missile: 35×35 blast that turns land into contaminated ground (no shields for an hour). Launching shows the Warlord\'s base to the whole server for 3 minutes; if the Warlord moves during preparation the launch fails and goes on a 72-hour cooldown.','Muse: summons a mummy army over a 25×25 area. Shields do not stop it, so protect both the Warlord and the Muse.']],
+  ['Faction Duel (Week 7)',['Days 1–6: race for Invasion Rights. Points: Arena 1st 500k, Desert Storm win 50k, Alliance Duel win 30k, Duel MVP 6k, Arms Race 1st 2k, each enemy truck plundered 100. Plundering your own server\'s trucks hurts your side.','Day 7, Sunday 12:00 server time: Capitol War. Holding the Capitol gives 10M Spice, each Cannon 5M.','Four Missile Factories around the Capitol fire Duel Missiles every 5 minutes. A Duel Missile does 5,000 damage to every base in its blast, allies included.','Faction picks stay hidden until announced. A president can reveal early, which cannot be undone and gives each player in that warzone 500 diamonds.']]],
+ hcH:'Heroes and cosmetics',
+ hc:[['Hero bonuses against monsters',['Marshall: +10% damage to monsters.','Schuyler: +10% damage to monsters.','Scarlett: −5% damage taken from monsters.','McGregor: reported monster bonus, value unknown. <span class="tag">early</span>','Marshall, Schuyler and McGregor get Exclusive Weapons this season.']],
+  ['Cosmetics',['Meow-lody skin (permanent): +5% Hero Attack when equipped, +5% Hero Attack and +5% Hero Defense when owned, +500 Protector\'s Field capacity and the Summon Protectors skill. Visitors can send gifts, once per person per base.','Eternal Pyramid decoration: +1% Protector conversion rate and extra Pyramid effects.']],
+  ['First days checklist',['Before the season: stack radar missions for Desert Ruins.','Day 1: kill the highest Doom Walker you can (Level 190 gives about 207k Mithril on first kill), and zombies up to Level 3–4 for first-kill rewards.','Donate at the Week 1 trophy so the season buildings unlock.']]],
+ back:'Back to the Battle Plan'
+},
+id:{
+ title:'Panduan Season 3: Golden Kingdom',
+ lead:'Cara kerja season gurun: fase, bangunan, resource, aturan perang, dan angka-angka penting. Baca ini sekali, lalu pakai Rencana Perang untuk tugas aliansi kita setiap hari.',
+ conf:'Label: <span class="tag c">pasti</span> sudah terlihat di game. <span class="tag">awal</span> laporan pemain, bisa berubah. <span class="tag v">cek</span> belum dipastikan.',
+ stats:[['~48','hari dalam season'],['8 + 8','kota + stronghold per aliansi'],['2 + 2','deklarasi kota + capture stronghold per hari'],['30%','maksimal Spice hilang per Spice War'],['10M','Spice untuk menahan Capitol']],
+ nav:['Timeline','Resource','Peta dan kota','Capture','Bangunan','Curse Resistance','Protector','Greenification','Sandworm','Vault, Bazaar, Trade Post','Spice War','Hero dan kosmetik'],
+ tlH:'Timeline season',tlHead:['Minggu','Yang terjadi'],
+ tl:[['1','Hari 1–2 hanya dig site (stronghold). Village (kota Level 1) terbuka hari 3 dan kota Level 2 hari 6. Greenification tahap 1 mulai setelah aliansi mengambil wilayah pertama. Trade post dan Capitol masih terkunci.'],
+  ['2','Town (Level 3) di hari 3, temple (Level 4) di hari 6. Perebutan trade post pertama hari Minggu, hari 7, jam 12:00 server. Desert Vault dan Oasis Project dimulai. Return of the Dead setiap Selasa dan Jumat di Minggu 2–4.'],
+  ['3','Faction dibentuk: 2 warzone terkuat menjadi leader faction di hari 1–2, 6 lainnya memilih sisi di hari 3–4, dan pilihan terkunci di hari 5–7. Tomb (Level 5) di hari 3, square (Level 6) di hari 6. Trade post Level 2–5 terbuka di hari 1–5. Event upgrade Scarlett UR mulai hari 1, pass Exclusive Weapon Schuyler mulai hari 4.'],
+  ['4','Spice War dimulai, setiap Rabu dan Sabtu.'],
+  ['5–6','Greenification tahap 2: ekspansi lintas warzone ke arah Great Pyramid.'],
+  ['7','Faction Duel. Hari 1–6 perebutan Invasion Rights. Hari 7 (Minggu, 12:00 server) adalah Capitol War.']],
+ tlNote:'Waktu server adalah UTC−2. Waktu Jakarta (WIB) = waktu server + 9 jam.',
+ rsH:'Resource season',
+ rs:[['Spice','Skor peringkat season. Dihasilkan kota dan Alliance Center, dan bisa dicuri atau hilang di Spice War.','c'],['Mithril','Untuk upgrade bangunan season. Dari dig site, Alliance Center, Doom Walker, Desert Ruins, dan misi radar.','c'],['Sacred Water','Untuk menaikkan Curse Research Lab dan Protector\'s Field. Dari Blessing Fountain, zombie, quest, dan Desert Ruins.','c'],['Sandworm Scale','Dari tugas Sandworm Crisis. Dipakai di Desert Bazaar.','c'],['Golden Egg','Pajak untuk Governor trade post.','c']],
+ mpH:'Peta, kota, dan dig site',
+ mpP:'Peta berbentuk ring. Tepi luar berisi dig site dan village Level 1, dan setiap ring ke dalam naik satu level, sampai Great Pyramid di tengah. Kota berada di antara dig site dan menempel ke empat dig site di sekitarnya.',
+ mpCount:[['Dig site (stronghold)',168],['Village (L1)',40],['Kota Level 2',32],['Town (L3)',24],['Trade post',20],['Temple of the Sun (L4)',16],['Ancient Tombs (L5)',8],['Square of Judgement (L6)',4],['Great Pyramid',1]],
+ cityH:'Kota',cityHead:['Kota','Level','Spice/jam'],cityN:['Village','Kota Level 2','Town','Temple of the Sun','Ancient Tombs','Square of Judgement'],
+ digH:'Dig site',digHead:['Level','Curse Resistance dibutuhkan','Mithril/jam'],
+ cityNote:'Kota juga memberi buff (food, iron, coin, gathering, dan lainnya, dari +7,5% di Level 1 sampai +25% di Level 5). Great Pyramid memberi +7,5% kecepatan march.',
+ cpH:'Aturan capture',
+ cp:['Setiap aliansi bisa menahan maksimal 8 kota dan 8 dig site.','Per hari: 2 deklarasi perang kota dan 2 capture dig site.','Wilayah pertama wajib dig site Level 1. Setiap capture berikutnya harus menempel ke wilayah yang sudah dimiliki. Kota dihitung secara diagonal.','Cara capture: kalahkan Guardian, lalu reinforce dengan maksimal 10 squad dan capai progres 100% dalam 4 jam. <span class="tag">awal</span>','Guardian ada tiga tipe: Golden Defender (tank), Golden Striker (aircraft), Golden Annihilator (missile). Sesuaikan pasukan.','Perlindungan setelah capture: kota 36 jam <span class="tag">awal</span> (Season 2 adalah 6 hari); dig site terlindungi, lamanya <span class="tag v">cek</span>; trade post dibuka lagi setelah 7 hari.','Mithril dig site diklaim di Alliance, Alliance Cities, Digging Strongholds.'],
+ bdH:'Bangunan season',
+ bd:[['Blessing Fountain I–IV','Menghasilkan Sacred Water. Di-upgrade dengan Mithril. Fountain kelima didapat dari Weekly Pass. Setiap fountain harus Level 15 untuk membuka fountain berikutnya. Setelah itu setiap level menambah hasil yang kurang lebih sama, jadi selalu upgrade yang paling murah.'],
+  ['Curse Research Lab','Menaikkan Curse Resistance. Di-upgrade dengan Sacred Water. Level maksimal 30.'],
+  ['Protector\'s Field','Menampung Desert Protector. Di-upgrade dengan Sacred Water dan Mithril. Level 10 membuka skill inti; level setelahnya memakan resource yang dibutuhkan bangunan lain, jadi berhenti di 10 di awal season.'],
+  ['Altar','Butuh Curse Research Lab Level 30. Setiap level memberi Protector +0,5% HP, ATK, dan DEF.'],
+  ['Alliance Center','Markas aliansi selama season dan target utama di Spice War. Durability 200.000. Naik level sendiri dari Spice. Level 17: 2.040 Spice/jam, +10% kecepatan march, dan bonus durability di dalam ring-nya; Level 18: 2.160 Spice/jam. Empat pilarnya terbuka di Level 5 (Mithril Plant), 10 (Exploratory Well), 15 (Sacred Water Hut), dan 20 (Obelisk). Berada di dalam wilayahnya mencegah sandworm besar melempar base kita.']],
+ bdNote:'Potongan biaya upgrade Mithril dan Sacred Water: tech Master Craftsman, Engineer Level 35 Resource Saving (sampai −5%), dan tech aliansi Veteran Craftsman.',
+ crH:'Curse Resistance',
+ cr:['Pengganti Virus Resistance di Season 2. Jika Curse Resistance kita di bawah syarat monster, damage turun drastis, sampai sekitar 99,9%.','Syarat dig site dari sekitar 3.750 di Level 1 sampai sekitar 10.750 di Level 6.','Dalam rally, Curse Resistance leader rally berlaku untuk semua anggota rally. Taruh pemain dengan Curse Resistance tertinggi di depan.','Pemain melaporkan dig site Level 1 bisa diambil di sekitar 2.000 Curse Resistance dengan squad 30M+, tapi hasilnya beragam. Tes satu rally dulu.','Kurva damage pastinya belum dipublikasikan. <span class="tag">awal</span>'],
+ ptH:'Desert Protector',
+ pt:['Kira-kira 10 kali lebih kuat dari pasukan biasa, tapi tidak kembali dari rally: setiap kehilangan bersifat permanen. <span class="tag">awal</span>','Asalnya: 10% korban dari pertempuran Duel dan VS, kelebihan rumah sakit, dan Drill Ground yang jebol masuk ke pool konversi. Anggota aliansi mengonversinya dengan spy plane. Protector hasil konversi harus dimasukkan ke squad secara manual.','Terbuka berdasarkan jumlah: 500 Power of Adaptation, 750 Death Shockwave, 1.000 Blue Flame Spell, 1.250 Protector Rally.','Protector Rally: butuh 1.250 Protector, hitung mundur 1 menit, kecepatan march 3×.','Skill profesi: Protector\'s Oath (Level 50) memberi Protector seketika; Indomitable Will (Level 70) memulihkan sampai 10% Protector yang hilang.','Simpan untuk capture dig site, Giant Sandworm, Spice War, perang trade post, dan Capitol War.'],
+ grH:'Greenification',
+ gr:['Ubah petak pasir di samping petak hijau menjadi lahan hijau dengan mengirim Recon Plane (10 stamina per kirim).','Double Greenification mencakup 3×3; Nature\'s Touch mencakup 9×9.','Sebuah region selesai di 80% hijau, lalu region berikutnya terbuka.','Greenification memunculkan Desert Artifact, sampai 5 hadiah artifact per hari.','Menghijaukan petak pojok menghemat stamina dan memberi 4.000 EXP profesi per kirim.','Sphinx Oasis: sekitar 10 patung aktif setelah tanah di sekitarnya hijau; setiap pemain bisa klaim satu hadiah. <span class="tag">awal</span>','Oasis Project (mulai Minggu 2): warzone berbagi peti hadiah di 100.000 petak hijau.'],
+ swmH:'Sandworm',
+ swm:['Cacing kecil bisa dilawan sendiri. Mereka memblokir base dan pergerakan pasukan sementara.','Cacing besar perlu rally. Mereka bisa melempar base ke lokasi acak, kecuali kita berada di dalam wilayah Alliance Center.','Cacing raksasa: sekitar 47,6M power yang disarankan, 20 stamina, butuh Trap Landmine dan dibunuh bersama aliansi. Menghilang setelah sekitar 5 jam.','Semua sandworm season ini bertipe missile, jadi squad Tank paling cocok. <span class="tag">awal</span>','Pertempuran antar aliansi mengisi gauge shockwave yang bisa memanggil cacing ke seorang pemain.','Teman aliansi bisa menyerang cacing yang menjerat kita untuk membebaskan kita.'],
+ vtH:'Desert Vault, Bazaar, dan Trade Post',
+ vt:[['Desert Vault (mulai Minggu 2)','Pecahkan batu dengan Archaeologist Hammer, satu hammer per batu. Temukan 3 relik untuk membuka peti. Peti banyak berisi Mithril (dilaporkan sampai sekitar 400.000) dan bisa berisi Universal Exclusive Weapon Shard serta speedup.'],
+  ['Desert Bazaar','Tempat memakai Sandworm Scale. Item khas: Protector Horn, Desert Compass, Archaeologist Hammer, Landmine Trap Refill, plus speedup, peti, dan gear. Beli Mithril dulu, lalu Sacred Water, lalu Protector Horn.'],
+  ['Trade Post','Direbut perorangan, bukan aliansi. Base kita harus menempel ke tanah terkontaminasi milik post itu. Setiap perebutan berlangsung 1 jam dan progres dihitung per pemain: yang pertama 100% menang, jika tidak ada maka progres tertinggi menang, kecuali sudah ada Governor. Governor mengisi ulang satu Trade Caravan dan mendapat Golden Egg sebagai pajak. Post tutup setiap Rabu dan Sabtu.'],
+  ['Return of the Dead (Minggu 2–4)','Setiap Selasa dan Jumat jam 11:30 server: 30 gelombang mumi menyerang Alliance Center, jeda sekitar 1 menit. Hadiah bertambah setiap gelombang yang ditahan dan berlaku untuk seluruh aliansi. Jika durability Center habis, Center menjadi reruntuhan dan gelombang berikutnya tidak memberi hadiah.']],
+ wrH:'Spice War dan Faction Duel',
+ wr:[['Spice War (Minggu 4–7)',['8 ronde, setiap Rabu dan Sabtu.','Tahap: Declaration, Invitation, Preparation, War (20–40 menit), Settlement. 1v1, 2v2, dan 3v3 berlangsung 40 menit; 2v1 dan 3v2 30 menit; 3v1 20 menit.','Rampasan: setiap dari 4 pilar memberi 5% Spice pihak bertahan, Center 10%, maksimal 30% per perang. Hanya bangunan yang hancur yang dihitung.','Hancurkan pilar sebelum Center: Center mengakhiri perang. Spice yang dicuri tetap milik kita walaupun faction kita kalah.','Garrison: maksimal 100 reinforcement di Center dan 20 di setiap pilar (durability 30.000 per pilar). Setiap bangunan butuh garrison sendiri.','Pihak bertahan bisa mengundang aliansi partner: 2 melawan 3 penyerang, 1 melawan 2.','Menyerang Alliance Center menghapus shield kita sendiri.','Lawan berasal dari bracket peringkat tetap (1–10, 11–20, 21–30, 31–50), bukan dari jumlah Spice.']],
+  ['Skill perang',['Warlord Missile: ledakan 35×35 yang mengubah tanah menjadi tanah terkontaminasi (tidak bisa shield selama satu jam). Saat diluncurkan, base Warlord terlihat oleh seluruh server selama 3 menit; jika Warlord pindah saat preparation, peluncuran gagal dan cooldown 72 jam.','Muse: memanggil pasukan mumi di area 25×25. Shield tidak menahannya, jadi lindungi Warlord dan Muse.']],
+  ['Faction Duel (Minggu 7)',['Hari 1–6: perebutan Invasion Rights. Poin: Arena juara 1 500k, menang Desert Storm 50k, menang Alliance Duel 30k, MVP Duel 6k, Arms Race juara 1 2k, setiap truk musuh dirampok 100. Merampok truk server sendiri merugikan pihak kita.','Hari 7, Minggu 12:00 server: Capitol War. Menahan Capitol memberi 10M Spice, setiap Cannon 5M.','Empat Missile Factory di sekitar Capitol menembakkan Duel Missile setiap 5 menit. Duel Missile memberi 5.000 damage ke setiap base di area ledakan, termasuk kawan.','Pilihan faction tersembunyi sampai diumumkan. Presiden bisa membukanya lebih awal; ini tidak bisa dibatalkan dan memberi setiap pemain di warzone itu 500 diamond.']]],
+ hcH:'Hero dan kosmetik',
+ hc:[['Bonus hero melawan monster',['Marshall: +10% damage ke monster.','Schuyler: +10% damage ke monster.','Scarlett: −5% damage dari monster.','McGregor: dilaporkan punya bonus monster, nilainya belum diketahui. <span class="tag">awal</span>','Marshall, Schuyler, dan McGregor mendapat Exclusive Weapon di season ini.']],
+  ['Kosmetik',['Skin Meow-lody (permanen): +5% Hero Attack saat dipakai, +5% Hero Attack dan +5% Hero Defense saat dimiliki, +500 kapasitas Protector\'s Field, dan skill Summon Protectors. Pengunjung bisa mengirim hadiah, sekali per orang per base.','Dekorasi Eternal Pyramid: +1% rate konversi Protector dan efek Pyramid tambahan.']],
+  ['Checklist hari-hari awal',['Sebelum season: tumpuk misi radar untuk Desert Ruins.','Hari 1: bunuh Doom Walker setinggi mungkin (Level 190 memberi sekitar 207k Mithril di first kill), dan zombie sampai Level 3–4 untuk hadiah first kill.','Donasi di trofi Minggu 1 supaya bangunan season terbuka.']]],
+ back:'Kembali ke Rencana Perang'
+}};
+const SECT=['timeline','resources','map','capture','buildings','curse','protectors','green','sandworms','vault','wars','heroes'];
+const CITY=[[1,100],[2,200],[3,300],[4,400],[5,500],[6,600]];
+const DIG=[[1,3750,100],[2,6250,120],[3,8250,140],[4,9750,160],[5,10250,180],[6,10750,200]];
+const app=document.getElementById('app');
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+const fmt=(n,k)=>n.toLocaleString(k==='id'?'id-ID':'en-US');
+const tbl=(head,rows,num)=>`<div class="scroll"><table><thead><tr>${head.map((h,i)=>`<th${num.includes(i)?' class="num"':''}>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+let cur='en';
+function render(k){
+ const t=G[k];cur=k;document.documentElement.lang=k;document.title=k==='id'?'Panduan Season 3':'Season 3 Guide';
+ document.querySelectorAll('.pages a').forEach(a=>a.textContent=a.dataset[k]);
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ const maxC=168;
+ app.innerHTML=`
+<header class="band hero"><div class="in">
+<h1>${t.title}</h1><p>${t.lead}</p><p class="meta">${t.conf}</p>
+<div class="stats">${t.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+</div></header>
+<nav class="scroll" aria-label="Sections">${SECT.map((s,i)=>`<a href="#${s}">${t.nav[i]}</a>`).join('')}</nav>
+
+<section class="band" id="timeline"><div class="in"><h2>${t.tlH}</h2>
+<div class="vt">${t.tl.map((r,i)=>`<div class="vi ${i%2?'R':'L'} ${r[0]==='4'||r[0]==='7'?'war':(i%2?'open':'us')}"><div class="vdot">${r[0]}</div><div class="vc"><div class="vh"><b>${k==='id'?'Minggu':'Week'} ${r[0]}</b></div><div class="vb">${r[1]}</div></div></div>`).join('')}</div>
+<p class="small" style="margin-top:16px">${t.tlNote}</p></div></section>
+
+<section class="band alt" id="resources"><div class="in"><h2>${t.rsH}</h2>
+<div class="grid">${t.rs.map(r=>`<div class="card"><h3>${r[0]}</h3><p style="margin:0">${r[1]}</p></div>`).join('')}</div></div></section>
+
+<section class="band" id="map"><div class="in"><h2>${t.mpH}</h2><p>${t.mpP}</p>
+<div class="grid">
+<div class="card"><div class="bars">${t.mpCount.map(m=>`<div class="br"><span>${m[0]}</span><i style="--w:${Math.max(2,m[1]/maxC*100)}%"></i><b>${m[1]}</b></div>`).join('')}</div></div>
+<div class="card"><h3>${t.cityH}</h3>${tbl(t.cityHead,CITY.map((c,i)=>`<tr><td>${t.cityN[i]}</td><td class="num">${c[0]}</td><td class="num">${c[1]}</td></tr>`).join(''),[1,2])}<p class="small">${t.cityNote}</p></div>
+<div class="card"><h3>${t.digH}</h3>${tbl(t.digHead,DIG.map(d=>`<tr><td>${d[0]}</td><td class="num">${fmt(d[1],k)}</td><td class="num">${d[2]}</td></tr>`).join(''),[1,2])}</div>
+</div></div></section>
+
+<section class="band alt" id="capture"><div class="in"><h2>${t.cpH}</h2><div class="card"><ul class="tight">${li(t.cp)}</ul></div></div></section>
+
+<section class="band" id="buildings"><div class="in"><h2>${t.bdH}</h2>
+<div class="grid">${t.bd.map(b=>`<div class="card"><h3>${b[0]}</h3><p style="margin:0">${b[1]}</p></div>`).join('')}</div>
+<div class="note">${t.bdNote}</div></div></section>
+
+<section class="band alt" id="curse"><div class="in"><h2>${t.crH}</h2><div class="card"><ul class="tight">${li(t.cr)}</ul></div></div></section>
+<section class="band" id="protectors"><div class="in"><h2>${t.ptH}</h2><div class="card"><ul class="tight">${li(t.pt)}</ul></div></div></section>
+<section class="band alt" id="green"><div class="in"><h2>${t.grH}</h2><div class="card"><ul class="tight">${li(t.gr)}</ul></div></div></section>
+<section class="band" id="sandworms"><div class="in"><h2>${t.swmH}</h2><div class="card"><ul class="tight">${li(t.swm)}</ul></div></div></section>
+
+<section class="band alt" id="vault"><div class="in"><h2>${t.vtH}</h2>
+<div class="grid">${t.vt.map(b=>`<div class="card"><h3>${b[0]}</h3><p style="margin:0">${b[1]}</p></div>`).join('')}</div></div></section>
+
+<section class="band" id="wars"><div class="in"><h2>${t.wrH}</h2>
+<div class="grid">${t.wr.map(c=>`<div class="card"><h3>${c[0]}</h3><ul class="tight">${li(c[1])}</ul></div>`).join('')}</div></div></section>
+
+<section class="band alt" id="heroes"><div class="in"><h2>${t.hcH}</h2>
+<div class="grid">${t.hc.map(c=>`<div class="card"><h3>${c[0]}</h3><ul class="tight">${li(c[1])}</ul></div>`).join('')}</div>
+<p style="margin-top:24px"><a class="copy" style="display:inline-flex;align-items:center;text-decoration:none" href="./">${t.back}</a></p></div></section>`;
+}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;render(b.dataset.k);try{localStorage.setItem('s3lang',b.dataset.k)}catch(err){}});
+let start='en';try{start=localStorage.getItem('s3lang')||((navigator.language||'').startsWith('id')?'id':'en')}catch(err){}
+render(start);
+let navObs=null;
+function watchNav(){if(navObs)navObs.disconnect();const links=[...document.querySelectorAll('nav.scroll a')];
+ navObs=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on){const n=a.parentElement;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}})})},{rootMargin:'-80px 0px -70% 0px'});
+ SECT.forEach(id=>{const el=document.getElementById(id);if(el)navObs.observe(el)})}
+watchNav();new MutationObserver(watchNav).observe(app,{childList:true});
+if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}
+}
+
+</script>
+</body>
+</html>

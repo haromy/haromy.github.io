@@ -84,7 +84,11 @@ a{color:var(--tq)}
 @media(prefers-reduced-motion:no-preference){.bar{transition:transform .15s}.bar:hover{transform:translateY(-2px)}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
 
-.topbar{background:var(--sand);display:flex;justify-content:flex-end;padding:10px max(5vw,16px) 0}
+.topbar{background:var(--sand);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:10px max(5vw,16px) 0}
+.pages{display:flex;gap:4px;flex-wrap:wrap}
+.pages a{font:700 15px Archivo,sans-serif;color:#1d1712;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:99px}
+.pages a[aria-current=page]{background:#1d1712;color:#f6e7c6}
+.pages a:hover{background:#fff6}.pages a:focus-visible{outline:3px solid var(--tq)}
 .lang{display:inline-flex;border:2px solid #1d1712;border-radius:99px;overflow:hidden;background:#fff8}
 .lang button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 16px;border:0;background:transparent;color:#1d1712;cursor:pointer}
 .lang button[aria-pressed=true]{background:#1d1712;color:#f6e7c6}
@@ -158,7 +162,7 @@ table.stack{border:0;border-radius:0;background:transparent;overflow:visible}
 .ev{display:inline-block;margin-top:2px}.ev.war{color:var(--red);font-weight:600}.mute{color:var(--mute)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
-<div class="topbar"><div class="lang" role="group" aria-label="Language / Bahasa"><button data-k="en" aria-pressed="true">English</button><button data-k="id" aria-pressed="false">Bahasa Indonesia</button></div></div>
+<div class="topbar"><nav class="pages" aria-label="Pages"><a href="./" aria-current="page" data-en="Battle plan" data-id="Rencana perang">Battle plan</a><a href="guide.html" data-en="Season 3 guide" data-id="Panduan Season 3">Season 3 guide</a></nav><div class="lang" role="group" aria-label="Language / Bahasa"><button data-k="en" aria-pressed="true">English</button><button data-k="id" aria-pressed="false">Bahasa Indonesia</button></div></div>
 <div id="app"><p class="band">Season 3 battle plan loading…</p></div>
 <script>
 {
@@ -298,7 +302,7 @@ en:{
 
  asH:'Assumptions and things to verify',
  as:['Day 1 is a Monday: Week 2 day 7 (trade posts) is a Sunday and Spice Wars fall on Wednesday and Saturday, which only fits a Monday start.','Most members play on Jakarta time (WIB, UTC+7). Server time is UTC−2, so WIB is server time plus 9 hours. If many members are in other zones, move Window B.','Our start at top center comes from the president and is not confirmed. Top means the top edge as drawn in the S3 territory map tool (tile #91 at the edge).','Route days assume our Resistance Leaders reach each dig site gate a few days after the top 3 alliances did in Season 2 (SH2 day 3, SH3 day 7, SH4 day 10).','Spice War start times are set each round, so Window A on Wed and Sat may move.','City protection after capture (36 hours) and abandoning cities to free a slot are not confirmed.','Team sizes use your numbers: 3 players above 35M, 15 at 30–35M, the rest below 30M. Power means strongest squad power.','Garrison limits per player per structure are not confirmed; the plan uses the structure caps (100 on the Center, 20 per pillar).','Spice War bracket matching by rank comes from one guide.','The Curse Resistance damage curve is unpublished. Test one rally on a new dig site level before sending everyone.'],
- src:'Sources:',
+ src:'Game mechanics and numbers:',gLink:'Season 3 Guide',
  tlH:'Day by day: Day 1 to the Capitol War',tlP:'Every day of the season. Capture windows A (21:30 WIB) and B (12:00 WIB) run daily unless the day says otherwise. Enter the season start date to see real dates and today highlighted.',tlStart:'Season start (Day 1)',dayW:'Day',wd:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],rotd:'Return of the Dead 11:30 (20:30 WIB). Window A after the waves.',swR:'Spice War round',swT:'Garrison first; raid only if defense is set.',def:'Windows A and B: next targets from the route.',today:'Today',tlEnd:'Season ends'
 },
 
@@ -398,7 +402,7 @@ id:{
 
  asH:'Asumsi dan hal yang perlu dicek',
  as:['Hari 1 adalah Senin: hari ke-7 Minggu 2 (trade post) jatuh di hari Minggu dan Spice War di Rabu dan Sabtu, yang hanya cocok jika season mulai Senin.','Sebagian besar anggota bermain di waktu Jakarta (WIB, UTC+7). Waktu server UTC−2, jadi WIB = waktu server + 9 jam. Jika banyak anggota di zona lain, geser Jadwal B.','Posisi awal di tengah atas berasal dari presiden dan belum pasti. Atas berarti tepi atas seperti di S3 territory map tool (petak #91 di tepi).','Hari di rute mengasumsikan Resistance Leader kita mencapai syarat setiap dig site beberapa hari setelah top 3 aliansi di Season 2 (SH2 hari 3, SH3 hari 7, SH4 hari 10).','Jam mulai Spice War ditentukan setiap ronde, jadi Jadwal A di Rabu dan Sabtu bisa bergeser.','Perlindungan kota setelah capture (36 jam) dan melepas kota untuk membebaskan slot belum pasti.','Ukuran tim memakai data kalian: 3 pemain di atas 35M, 15 di 30–35M, sisanya di bawah 30M. Power berarti power squad terkuat.','Batas garrison per pemain per bangunan belum pasti; rencana ini memakai batas bangunan (100 di Center, 20 per pilar).','Pembagian bracket Spice War berdasarkan peringkat berasal dari satu panduan.','Kurva damage Curse Resistance belum dipublikasikan. Tes satu rally di level dig site baru sebelum semua dikerahkan.'],
- src:'Sumber:',
+ src:'Mekanik dan angka game:',gLink:'Panduan Season 3',
  tlH:'Hari demi hari: Hari 1 sampai Capitol War',tlP:'Setiap hari dalam season. Jadwal capture A (21:30 WIB) dan B (12:00 WIB) berjalan setiap hari kecuali disebut lain. Isi tanggal mulai season untuk melihat tanggal asli dan hari ini ditandai.',tlStart:'Mulai season (Hari 1)',dayW:'Hari',wd:['Sen','Sel','Rab','Kam','Jum','Sab','Min'],rotd:'Return of the Dead 11:30 (20:30 WIB). Jadwal A setelah gelombang.',swR:'Spice War ronde',swT:'Garrison dulu; raid hanya jika pertahanan siap.',def:'Jadwal A dan B: target berikutnya dari rute.',today:'Hari ini',tlEnd:'Season selesai'
 }};
 
@@ -423,7 +427,7 @@ let cur='en';
 
 function render(k){
  const t=L[k];cur=k;document.documentElement.lang=k;document.title=k==='id'?'Rencana Perang Season 3':'Season 3 Battle Plan';
- document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ document.querySelectorAll('.pages a').forEach(a=>a.textContent=a.dataset[k]);document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
  let g='<div></div>'+[1,2,3,4,5,6,7].map(w=>`<div class="wk">${t.weeks} ${w}</div>`).join('');
  t.gantt.forEach((items,ri)=>{g+=`<div class="lab">${t.rows[ri]}</div>`;let col=2;items.forEach(([w,ti,d,c,span])=>{const s=span||1;g+=`<div class="bar ${c}" data-w="${t.weeks} ${w} · ${t.rows[ri]}" style="grid-column:${col} / span ${s};--o:${parseInt(w)*10+ri}"><b>${ti}</b>${d}</div>`;col+=s})});
  const ord={};ROUTE_IDS.forEach((ids,i)=>ids.forEach(id=>ord[id]=i+1));
@@ -493,7 +497,7 @@ ${tbl(t.wkHead,t.wk.map(w=>`<tr><td class="nw"><b>${w[0]}</b></td><td>${w[1]}</t
 <div class="grid">${t.ck.map((c,i)=>`<div class="card"><h3>${c[0]}</h3><ul class="chk">${li(c[1])}</ul><button class="copy" data-i="${i}">${t.copy}</button></div>`).join('')}</div></div></section>
 
 <section class="band" id="assumptions"><div class="in"><h2>${t.asH}</h2><ul class="tight" style="max-width:80ch">${li(t.as)}</ul>
-<footer><p>${t.src} <a href="https://extremesecrecy.github.io/lastwar-research-trees/guides/s3_golden_kingdom.html">S3 Golden Kingdom guide</a>, <a href="https://extremesecrecy.github.io/lastwar-research-trees/guides/s3_territory_map.html">S3 territory map tool</a>, <a href="https://www.lastwartutorial.com/season-3-the-ultimate-strategy-guide-for-season-3-growth-captures-and-war">Last War Tutorial S3 strategy</a>, <a href="https://www.lastwartutorial.com/?p=7949">Last War Tutorial S3 Week 2</a>, <a href="https://grindnstrat.com/last-war-season-3-guide">Grind n Strat S3</a>, <a href="https://lastwar.pages.dev/faq">Last War FAQ (server reset)</a>.</p></footer>
+<footer><p>${t.src} <a href="guide.html">${t.gLink}</a></p></footer>
 </div></section>`;
 }
 
