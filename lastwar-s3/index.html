@@ -528,13 +528,13 @@ app.addEventListener('change',e=>{if(e.target.id!=='sd')return;startDate=e.targe
 let start='en';try{start=localStorage.getItem('s3lang')||((navigator.language||'').startsWith('id')?'id':'en')}catch(err){}
 
 const ACC={open:null};
-const ACCL={en:['Open all','Close all','Tap a section to open it.'],id:['Buka semua','Tutup semua','Ketuk bagian untuk membukanya.']};
+const ACCL={en:['','','Tap a section to open it. One section stays open at a time.'],id:['','','Ketuk bagian untuk membukanya. Hanya satu bagian terbuka dalam satu waktu.']};
 function acc(){
  const nv=app.querySelector('nav.scroll');if(nv)nv.remove();
  const secs=[...app.querySelectorAll('section.band')];
  if(ACC.open===null){ACC.open=new Set();const h=location.hash.slice(1);ACC.open.add(secs.some(s=>s.id===h)?h:secs[0].id)}
  const bar=document.createElement('div');bar.className='acc-bar';const w=ACCL[cur]||ACCL.en;
- bar.innerHTML=`<div class="in"><span>${w[2]}</span><span class="acc-btns"><button type="button" data-a="open">${w[0]}</button><button type="button" data-a="close">${w[1]}</button></span></div>`;
+ bar.innerHTML=`<div class="in"><span>${w[2]}</span></div>`;
  secs[0].before(bar);
  secs.forEach(s=>{const inn=s.querySelector('.in');const h=inn.querySelector('h2');const body=document.createElement('div');body.className='acc-b';body.id=s.id+'-b';
   while(h.nextSibling)body.appendChild(h.nextSibling);
@@ -544,10 +544,10 @@ function acc(){
 }
 function setOpen(s,o){s.classList.toggle('open',o);const b=s.querySelector('.acc-h'),body=s.querySelector('.acc-b');b.setAttribute('aria-expanded',o);body.hidden=!o;if(o)ACC.open.add(s.id);else ACC.open.delete(s.id)}
 app.addEventListener('click',e=>{
- const h=e.target.closest('.acc-h');if(h){const s=h.closest('section');const o=!s.classList.contains('open');setOpen(s,o);if(o)s.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+ const h=e.target.closest('.acc-h');if(h){const s=h.closest('section');const o=!s.classList.contains('open');if(o)app.querySelectorAll('section.acc.open').forEach(x=>{if(x!==s)setOpen(x,false)});setOpen(s,o);if(o)s.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
  const a=e.target.closest('.acc-bar button');if(a){app.querySelectorAll('section.acc').forEach(s=>setOpen(s,a.dataset.a==='open'))}
 });
-window.addEventListener('hashchange',()=>{const s=document.getElementById(location.hash.slice(1));if(s&&s.classList.contains('acc')){setOpen(s,true);s.scrollIntoView()}});
+window.addEventListener('hashchange',()=>{const s=document.getElementById(location.hash.slice(1));if(s&&s.classList.contains('acc')){app.querySelectorAll('section.acc.open').forEach(x=>{if(x!==s)setOpen(x,false)});setOpen(s,true);s.scrollIntoView()}});
 const _render=render;render=function(k){_render(k);acc()};
 
 render(start);
