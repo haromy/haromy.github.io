@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Season 3 Battle Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field order from the war council: direct, numbered by purpose, no fluff.
+   IDEA: a campaign map pinned in a desert command tent; the 7-week campaign is the map.
+   PICTURE: a large week-by-week campaign board (gantt of unlocks, events and our objectives).
+   COLOUR and TYPE: desert ochre band, ink brown-black, faience turquoise for our moves, crimson for threats; Big Shoulders Display + Archivo.
+   LAYOUT: ochre header band with title, board fills first screen, then section bands with tables and checklists. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf8,#15110d);--ink:light-dark(#1d1712,#f3e9d7);--mute:light-dark(#6b5c4a,#bfae95);
+--sand:light-dark(#d99a2b,#8f5d14);--sand2:light-dark(#f6e7c6,#2a2017);--line:light-dark(#e6d6b5,#3b2e21);
+--tq:light-dark(#0b7f7a,#3cc7bf);--tqbg:light-dark(#dff3f1,#123533);--red:light-dark(#b3261e,#ff7b6e);--redbg:light-dark(#fbe3e0,#3a1a17);
+--card:light-dark(#fff,#1d1813)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,56px);font-weight:800}h2{font-size:clamp(30px,4vw,40px);font-weight:800}h3{font-size:22px;font-weight:700}
+p{max-width:70ch;margin:.4em 0 .9em}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--sand);color:#1d1712;padding-bottom:28px}
+:root[data-theme=dark] .hero{color:#f3e9d7}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{color:#f3e9d7}}
+.hero p{font-size:17px}.meta{font-size:14px;opacity:.85}
+.fig{position:relative;min-height:340px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--sand2);border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--line);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+/* campaign board */
+.board{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:22px;box-shadow:0 10px 30px -18px #0006}
+.gantt{display:grid;grid-template-columns:150px repeat(7,minmax(0,1fr));gap:6px;align-items:stretch}
+.gantt .wk{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:20px;text-align:center;padding:4px 0;border-bottom:2px solid var(--sand)}
+.gantt .lab{font-size:13px;font-weight:700;color:var(--mute);align-self:center}
+.bar{border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.3;background:var(--sand2);border:1px solid var(--line)}
+.bar b{display:block;font-size:14px}
+.bar.us{background:var(--tqbg);border-color:var(--tq)}.bar.us b{color:var(--tq)}
+.bar.war{background:var(--redbg);border-color:var(--red)}.bar.war b{color:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:12px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line);background:var(--sand2)}
+.key .u{background:var(--tqbg);border-color:var(--tq)}.key .w{background:var(--redbg);border-color:var(--red)}
+@media(max-width:820px){.gantt{grid-template-columns:minmax(0,1fr)}.gantt .bar{grid-column:auto!important;order:var(--o)}.gantt .wk,.gantt .lab{display:none}
+.bar[data-w]::before{content:attr(data-w);display:block;font-size:12px;font-weight:700;color:var(--mute)}}
+/* content */
+.sect{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+@media(max-width:900px){.sect{grid-template-columns:minmax(0,1fr)}}
+.mini{position:relative;width:100%;aspect-ratio:400/550;max-height:72vh;margin:0 auto;background:var(--sand2);border-radius:10px;overflow:hidden}
+.t{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(9px,1.4vw,12px);line-height:1.1;border:1px solid var(--bg);background:light-dark(#ead7ae,#3a2c1d);color:var(--ink);text-align:center}
+.t.c{border-radius:50%;background:light-dark(#fff6e3,#2b2218);z-index:2;border:1px solid var(--line)}
+.t.r{background:var(--tqbg);border-color:var(--tq);color:var(--tq);font-weight:700}
+.t.x{background:var(--redbg);color:var(--red)}
+.t s{text-decoration:none;font-size:.85em;opacity:.75}
+.t em{font-style:normal;position:absolute;top:2px;left:3px;font-size:.95em;font-weight:800;background:var(--tq);color:var(--bg);border-radius:99px;padding:0 4px}
+.alt{background:var(--sand2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h3{margin-bottom:.3em}.card ul{margin:.3em 0;padding-left:1.1em}.card li{margin:.25em 0}
+.rule{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.rule .n{font-family:"Big Shoulders Display",sans-serif;font-size:36px;font-weight:800;color:var(--tq);line-height:1}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--line);white-space:nowrap}
+.tag.c{background:var(--tqbg);color:var(--tq)}.tag.v{background:var(--redbg);color:var(--red)}
+.note{border-left:4px solid var(--sand);padding:10px 14px;background:var(--sand2);border-radius:0 8px 8px 0;margin:14px 0;max-width:80ch}
+.chk{list-style:none;padding:0;margin:.3em 0}.chk li{padding:6px 0 6px 30px;position:relative;border-bottom:1px dashed var(--line)}
+.chk li::before{content:"";position:absolute;left:2px;top:9px;width:16px;height:16px;border:2px solid var(--tq);border-radius:4px}
+.copy{font:600 14px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--tq);background:var(--tqbg);color:var(--tq);cursor:pointer;margin-top:8px}
+.copy:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.teams .card{border-top:6px solid var(--tq)}
+.big{font-family:"Big Shoulders Display",sans-serif;font-size:clamp(34px,5vw,48px);font-weight:800;line-height:1;color:var(--tq)}
+footer{font-size:14px;color:var(--mute)}footer a{color:var(--tq)}
+a{color:var(--tq)}
+@media(prefers-reduced-motion:no-preference){.bar{transition:transform .15s}.bar:hover{transform:translateY(-2px)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+
+.topbar{background:var(--sand);display:flex;justify-content:flex-end;padding:10px max(5vw,16px) 0}
+.lang{display:inline-flex;border:2px solid #1d1712;border-radius:99px;overflow:hidden;background:#fff8}
+.lang button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 16px;border:0;background:transparent;color:#1d1712;cursor:pointer}
+.lang button[aria-pressed=true]{background:#1d1712;color:#f6e7c6}
+.lang button:focus-visible{outline:3px solid var(--tq);outline-offset:-3px}
+.small{font-size:14px;color:var(--mute)}
+.tight{padding-left:1.2em;margin:.3em 0}.tight li{margin:.35em 0}
+.wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin:16px 0}
+.win{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tq);border-radius:12px;padding:18px}
+.wl{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:56px;line-height:1;color:var(--tq)}
+.clock{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:.1em 0 .3em}
+.clock span{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:clamp(34px,5vw,46px);line-height:1;white-space:nowrap}
+.clock small{font-size:.45em}.clock .srv{font-size:18px;color:var(--mute);font-family:Archivo,sans-serif;font-weight:600}
+.start{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:700;margin:6px 0 18px}
+.start input{font:16px Archivo,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.tw h3{border-bottom:2px solid var(--sand);padding-bottom:4px}
+.days{list-style:none;margin:0;padding:0}
+.day{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dn b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:32px;line-height:1}
+.dn span{font-size:12px;color:var(--mute);white-space:nowrap}
+.dn em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;background:var(--tq);color:var(--bg);border-radius:99px;padding:0 7px;margin-top:3px}
+.day.open .dn b{color:var(--sand)}.day.us .dn b{color:var(--tq)}.day.war .dn b{color:var(--red)}
+.day.today{background:var(--tqbg);border-radius:8px;padding-inline:8px}
+.ev{display:inline-block;margin-top:2px}.ev.war{color:var(--red);font-weight:600}.mute{color:var(--mute)}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<div class="topbar"><div class="lang" role="group" aria-label="Language / Bahasa"><button data-k="en" aria-pressed="true">English</button><button data-k="id" aria-pressed="false">Bahasa Indonesia</button></div></div>
+<div id="app"><p class="band">Season 3 battle plan loading…</p></div>
+<script>
+{
+const M=[["45","SH",4,225,550,75,75,"iron +4%"],["46","SH",4,225,450,75,100,"iron +4%"],["47","SH",4,225,375,75,75,"iron +4%"],["48","SH",4,225,300,75,75,"iron +4%"],["49","SH",4,225,225,75,75,"iron +4%"],["50","SH",3,225,150,75,75,"iron +3%"],["51","SH",2,225,75,75,75,"iron +2%"],["52","SH",1,225,0,75,75,"iron +1%"],["58","SH",5,300,550,75,75,"iron +5%"],["59","SH",5,300,450,75,100,"iron +5%"],["60","SH",5,300,375,75,75,"iron +5%"],["61","SH",5,300,300,75,75,"iron +5%"],["62","SH",4,300,225,75,75,"iron +4%"],["63","SH",3,300,150,75,75,"iron +3%"],["64","SH",2,300,75,75,75,"iron +2%"],["65","SH",1,300,0,75,75,"iron +1%"],["71","SH",6,375,550,75,75,"iron +6%"],["72","SH",6,375,450,75,100,"iron +6%"],["73","SH",6,375,375,75,75,"iron +6%"],["74","SH",5,375,300,75,75,"iron +5%"],["75","SH",4,375,225,75,75,"iron +4%"],["76","SH",3,375,150,75,75,"iron +3%"],["77","SH",2,375,75,75,75,"iron +2%"],["78","SH",1,375,0,75,75,"iron +1%"],["84","SH",6,450,550,100,75,"iron +6%"],["85","GP",7,450,450,100,100,"march +7.5%"],["86","SH",6,450,375,100,75,"iron +6%"],["87","SH",5,450,300,100,75,"iron +5%"],["88","SH",4,450,225,100,75,"iron +4%"],["89","SH",3,450,150,100,75,"iron +3%"],["90","SH",2,450,75,100,75,"iron +2%"],["91","SH",1,450,0,100,75,"iron +1%"],["97","SH",6,550,550,75,75,"iron +6%"],["98","SH",6,550,450,75,100,"iron +6%"],["99","SH",6,550,375,75,75,"iron +6%"],["100","SH",5,550,300,75,75,"iron +5%"],["101","SH",4,550,225,75,75,"iron +4%"],["102","SH",3,550,150,75,75,"iron +3%"],["103","SH",2,550,75,75,75,"iron +2%"],["104","SH",1,550,0,75,75,"iron +1%"],["110","SH",5,625,550,75,75,"iron +5%"],["111","SH",5,625,450,75,100,"iron +5%"],["112","SH",5,625,375,75,75,"iron +5%"],["113","SH",5,625,300,75,75,"iron +5%"],["114","SH",4,625,225,75,75,"iron +4%"],["115","SH",3,625,150,75,75,"iron +3%"],["116","SH",2,625,75,75,75,"iron +2%"],["117","SH",1,625,0,75,75,"iron +1%"],["123","SH",4,700,550,75,75,"iron +4%"],["124","SH",4,700,450,75,100,"iron +4%"],["125","SH",4,700,375,75,75,"iron +4%"],["126","SH",4,700,300,75,75,"iron +4%"],["127","SH",4,700,225,75,75,"iron +4%"],["128","SH",3,700,150,75,75,"iron +3%"],["129","SH",2,700,75,75,75,"iron +2%"],["130","SH",1,700,0,75,75,"iron +1%"],["173","VL",1,275,50,50,50,"food +7.5%"],["174","VL",1,350,50,50,50,"iron +7.5%"],["175","VL",1,425,50,50,50,"food +7.5%"],["176","VL",1,525,50,50,50,"food +7.5%"],["177","VL",1,600,50,50,50,"iron +7.5%"],["178","VL",1,675,50,50,50,"food +7.5%"],["185","AL",2,275,125,50,50,"gathering +7.5%"],["186","AL",2,350,125,50,50,"coin +7.5%"],["187","AL",2,425,125,50,50,"gathering +7.5%"],["188","AL",2,525,125,50,50,"coin +7.5%"],["189","AL",2,600,125,50,50,"gathering +7.5%"],["190","AL",2,675,125,50,50,"coin +7.5%"],["197","TN",3,275,200,50,50,"food +15%"],["198","TN",3,350,200,50,50,"iron +15%"],["199","TN",3,425,200,50,50,"food +15%"],["200","TN",3,525,200,50,50,"food +15%"],["201","TN",3,600,200,50,50,"iron +15%"],["202","TN",3,675,200,50,50,"food +15%"],["209","TP",4,275,275,50,50,""],["210","TS",4,350,275,50,50,"coin +15%"],["211","TS",4,425,275,50,50,"gathering +15%"],["212","TS",4,525,275,50,50,"coin +15%"],["213","TS",4,600,275,50,50,"gathering +15%"],["214","TP",4,675,275,50,50,""],["221","TS",4,275,350,50,50,"gathering +15%"],["222","TP",5,350,350,50,50,""],["223","AT",5,425,350,50,50,"food +25%"],["224","AT",5,525,350,50,50,"food +25%"],["225","TP",5,600,350,50,50,""],["226","TS",4,675,350,50,50,"gathering +15%"],["233","TS",4,275,425,50,50,"coin +15%"],["234","AT",5,350,425,50,50,"iron +25%"],["235","SJ",6,425,425,50,50,"construction +20%"],["236","SJ",6,525,425,50,50,"healing +10%"],["237","AT",5,600,425,50,50,"iron +25%"],["238","TS",4,675,425,50,50,"coin +15%"],["245","TS",4,275,525,50,50,"gathering +15%"],["246","AT",5,350,525,50,50,"food +25%"],["247","SJ",6,425,525,50,50,"research +20%"],["248","SJ",6,525,525,50,50,"training +10%"],["249","AT",5,600,525,50,50,"food +25%"],["250","TS",4,675,525,50,50,"gathering +15%"]];
+const ROUTE_IDS=[['91'],['78'],['104'],['117'],['175','176'],['174','177'],['90','77','103'],['187','188'],['89'],['199','200'],['88'],['211','212'],['87','223','224']];
+const HOT=new Set(['86','85','235','236','73','99','72','98','84','97','71','247','248']);
+const CITY=[[1,100],[2,200],[3,300],[4,400],[5,500],[6,600]];
+const DIG=[[1,'3,750',100],[2,'6,250',120],[3,'8,250',140],[4,'9,750',160],[5,'10,250',180],[6,'10,750',200]];
+
+const DAYS=[
+[1,'Season opens. Donate at the Week 1 trophy. First kills: zombies L1–4, highest Doom Walker. A: SH1 #91. B: SH1 #78.','Season dibuka. Donasi di trofi Minggu 1. First kill: zombie L1–4, Doom Walker tertinggi. A: SH1 #91. B: SH1 #78.','us'],
+[2,'A: SH1 #104. B: SH1 #117 (or #65). Diplomat opens border talks with top-left and top-right neighbours.','A: SH1 #104. B: SH1 #117 (atau #65). Diplomat mulai bicara perbatasan dengan tetangga kiri atas dan kanan atas.','us'],
+[3,'Villages open. Cities: #175, #176. Strongholds: fill the last SH1 slots on the top edge.','Village terbuka. Kota: #175, #176. Stronghold: isi slot SH1 terakhir di tepi atas.','open'],
+[4,'Cities: #174, #177. Strongholds: first try at SH2 #90 if Leader 1 is near 6,250 CR.','Kota: #174, #177. Stronghold: percobaan pertama SH2 #90 jika Leader 1 mendekati 6.250 CR.','us'],
+[5,'Strongholds: SH2 #90, then #77. Fountains: every member has all 4 unlocked by today.','Stronghold: SH2 #90, lalu #77. Fountain: semua anggota sudah membuka 4 fountain hari ini.','us'],
+[6,'Level 2 cities open. Cities: #187, #188. Strongholds: SH2 #103.','Kota Level 2 terbuka. Kota: #187, #188. Stronghold: SH2 #103.','open'],
+[7,'Week review. Report CR and squad power to captains. Pick the Alliance Center spot inside our territory.','Evaluasi minggu. Laporkan CR dan power squad ke kapten. Tentukan lokasi Alliance Center di dalam wilayah kita.',''],
+[8,'Desert Vault and Oasis open. Place the Alliance Center today. Strongholds: SH3 #89 (8,250 CR).','Desert Vault dan Oasis terbuka. Pasang Alliance Center hari ini. Stronghold: SH3 #89 (8.250 CR).','open'],
+[9,'First Return of the Dead. Strongholds: SH3 #89 if not yet taken.','Return of the Dead pertama. Stronghold: SH3 #89 jika belum diambil.',''],
+[10,'Towns open. Cities: #199, #200 (need SH3 #89). Drop villages if the city cap is full.','Town terbuka. Kota: #199, #200 (butuh SH3 #89). Lepas village jika batas kota penuh.','open'],
+[11,'Strongholds: SH4 #88 (9,750 CR) or swap a SH1 for SH3 #76 / #102.','Stronghold: SH4 #88 (9.750 CR) atau tukar SH1 dengan SH3 #76 / #102.','us'],
+[12,'Strongholds: SH4 #88 if not yet taken.','Stronghold: SH4 #88 jika belum diambil.',''],
+[13,'Temples open. Cities: #211, #212 (need SH4 #88).','Temple terbuka. Kota: #211, #212 (butuh SH4 #88).','open'],
+[14,'Trade posts open at 12:00 (21:00 WIB): Builders contest them. Window A moves to 13:15 (22:15 WIB).','Trade post terbuka jam 12:00 (21:00 WIB): Builders merebutnya. Jadwal A pindah ke 13:15 (22:15 WIB).','open'],
+[15,'Factions: the 2 strongest warzones become leaders. Trade post Level 2. Scarlett UR event starts.','Faction: 2 warzone terkuat menjadi leader. Trade post Level 2. Event Scarlett UR mulai.','open'],
+[16,'Trade post Level 3. Swap low dig sites up as CR allows.','Trade post Level 3. Naikkan dig site rendah sesuai CR.',''],
+[17,'Tombs open (#223 #224 only if uncontested). Faction picks open: agree our side with the president.','Tomb terbuka (#223 #224 hanya jika tidak diperebutkan). Pilihan faction dibuka: sepakati sisi kita dengan presiden.','open'],
+[18,'Faction picks close. Schuyler Exclusive Weapon pass opens.','Pilihan faction ditutup. Pass Exclusive Weapon Schuyler dibuka.',''],
+[19,'Trade post Level 5 at 12:00 (21:00 WIB). Factions lock.','Trade post Level 5 jam 12:00 (21:00 WIB). Faction terkunci.',''],
+[20,'Squares open: contested by whales, we hold temples.','Square terbuka: diperebutkan whale, kita menahan temple.','open'],
+[21,'War Council decides: top 10 or top of 11–20. Garrison drill: every member sends troops to their assigned structure.','War Council memutuskan: top 10 atau puncak 11–20. Latihan garrison: setiap anggota kirim pasukan ke bangunan tugasnya.','us'],
+[22,'Post garrison assignments for Spice Wars. Hospitals empty, healing speedups saved.','Umumkan tugas garrison untuk Spice War. Rumah sakit kosong, speedup heal disimpan.',''],
+[23,'','',''],[24,'','',''],[25,'Review Spice War round 1: what we lost, which pillar fell.','Evaluasi Spice War ronde 1: apa yang hilang, pilar mana yang jatuh.',''],
+[26,'Last Return of the Dead.','Return of the Dead terakhir.',''],[27,'','',''],[28,'Week review. Swap dig sites up; target SH5 #87 if CR is near 10,250.','Evaluasi minggu. Naikkan dig site; target SH5 #87 jika CR mendekati 10.250.',''],
+[29,'Greenification stage 2 opens toward the Great Pyramid. Builders lead Recon Plane pushes.','Greenification tahap 2 dibuka ke arah Great Pyramid. Builders memimpin Recon Plane.','open'],
+[30,'','',''],[31,'','',''],[32,'','',''],[33,'','',''],[34,'','',''],[35,'Week review. Count Protectors: target 1,250 stationed per core player.','Evaluasi minggu. Hitung Protector: target 1.250 per pemain inti.',''],
+[36,'','',''],[37,'','',''],[38,'','',''],[39,'','',''],[40,'','',''],[41,'','',''],[42,'Faction Duel prep: everyone saves Arena, Desert Storm and Duel efforts for invasion points.','Persiapan Faction Duel: semua simpan Arena, Desert Storm, dan Duel untuk poin invasion.',''],
+[43,'Invasion Rights race starts (days 43–48). Never plunder our own server\'s trucks.','Perebutan Invasion Rights dimulai (hari 43–48). Jangan rampok truk server sendiri.','war'],
+[44,'Invasion race.','Perebutan invasion.',''],[45,'Invasion race.','Perebutan invasion.',''],[46,'Invasion race.','Perebutan invasion.',''],[47,'Invasion race.','Perebutan invasion.',''],
+[48,'Invasion race ends. Capitol War briefing: who holds which Cannon or Factory.','Perebutan invasion selesai. Briefing Capitol War: siapa menahan Cannon atau Factory mana.',''],
+[49,'Capitol War 12:00 server (21:00 WIB). All 70 online from 11:30 (20:30 WIB), Protectors in. No Window A.','Capitol War 12:00 server (21:00 WIB). 70 orang online mulai 11:30 (20:30 WIB), Protector masuk. Tidak ada Jadwal A.','war']];
+
+const L={
+en:{
+ lang:'en',title:'Season 3: Golden Kingdom battle plan',
+ lead:'We finished top 10 in Season 2 without whales, because we show up together. This season we play the same way: take 8 dig sites and 8 cities early, defend every Spice War with full garrisons, and fight only the battles we can win.',
+ meta:'Times are server time (UTC−2) with Jakarta time (WIB) beside them. Version 2, December 2026. Items marked <span class="tag v">verify</span> still need an in-game check; see the assumptions at the bottom.',
+ weeks:'Week',rows:['Unlocks','Events','Our objective'],key:['Game unlocks and events','Our objective','Combat days'],
+ gantt:[
+  [['1','Season opens','Days 1–2 dig sites only; villages day 3, Level 2 cities day 6',''],['2','Towns and temples','Towns (L3) day 3, temples (L4) day 6, trade posts Sun 12:00; Vault, Oasis',''],['3','Factions form','Tombs (L5) day 3, squares (L6) day 6; faction picks days 3–4',''],['4','Spice Wars start','Every Wed and Sat to Week 7','war'],['5','Greenification 2','Push toward the Great Pyramid',''],['6','Greenification 2','Cross-warzone expansion',''],['7','Faction Duel','Invasion race days 1–6, Capitol War Sun 12:00','war']],
+  [['1','First kills','Doom Walker, zombies L1–4, sandworms',''],['2–4','Return of the Dead','Tue and Fri 11:30, 30 waves on our Center','war',3],['5–7','Spice Wars continue','Wed and Sat, 8 rounds total','war',3]],
+  [['1','Top-edge dig sites','#91 and #78 day 1, 2 a day after; first villages day 3','us'],['2','Spine to SH3, towns','SH3 #89 then towns #199 #200; Center placed by Tuesday','us'],['3','Temples, faction, borders','SH4 #88, temples #211 #212; deals signed','us'],['4','Defend every war','5 structures garrisoned','us'],['5','Upgrade holdings','Higher dig sites, Level 5 tombs','us'],['6','Protector reserve','1,250+ for Protector Rally','us'],['7','Cannon or Factory','Hold one point Sunday','us']]],
+ nav:['Day by day','Capture windows','Our sector','Doctrine','Phase plan','Capture priorities','Teams and roles','Weekly schedule','Spice Wars','Resources and research','Diplomacy','Member checklists','Assumptions'],
+
+ winH:'Two capture windows, every day',
+ winP:'We get 2 stronghold captures and 2 city declarations per server day (reset 00:00 server = 09:00 WIB). We spend them in two fixed windows so all 70 know when to be online. Be in the alliance territory 15 minutes early, troops healed, stamina ready.',
+ win:[
+  ['A','Prime window','12:30','21:30','The main fight. 1 stronghold rally and 1 city declaration. Spears lead, everyone joins or reinforces for the first 30 minutes.'],
+  ['B','Lunch window','03:00','12:00','The second capture. 1 stronghold rally and 1 city declaration. Spears on duty that day lead; Hawks fill rallies.']],
+ winNote:'<b>Shifts:</b> Tue and Fri (Weeks 2–4) Window A starts after Return of the Dead (11:30–12:05 server, 20:30–21:05 WIB). Sunday of Week 2 Window A moves to 13:15 server (22:15 WIB), after the trade post contest. Sunday of Week 7 there is no Window A: the Capitol War starts 12:00 server (21:00 WIB). On Spice War nights, garrison first; the capture runs only if the war ends before 13:30 server (22:30 WIB).',
+ winRules:['If a rally fails, retry once in the same window with the next-highest Curse Resistance leader. No third try.','If a capture is still under 100% at the end of the window, Shields keep reinforcing until it completes (4-hour limit).','A missed window is not made up the next day. The daily limits reset.'],
+
+ secH:'Our sector: top center, the shortest road to the Pyramid',
+ secP:'If we spawn at top center, we sit on the straight line of dig sites that runs from the top edge (SH1 #91) to the Great Pyramid in six steps. Each step inward unlocks the next city ring. That is our spine: we take it in order and hang our cities off it. Numbers are tile ids from the S3 territory map tool, so the War Council can plan in the same tool.',
+ mapKey:['Our route (number = order)','Contested, whales likely','Other tiles'],
+ routeHead:['Step','Target','Earliest','Gate'],
+ route:[['SH1 #91','Day 1, A','3,750 CR'],['SH1 #78','Day 1, B','3,750 CR'],['SH1 #104','Day 2, A','3,750 CR'],['SH1 #117 or #65','Day 2, B','The side with no neighbour'],['Villages #175 #176','Day 3','Touch #91'],['Villages #174 #177','Day 4','Touch #78 and #104'],['SH2 #90, then #77 #103','Day 4–7','6,250 CR'],['Level 2 cities #187 #188','Day 6–7','Touch #90'],['SH3 #89','Day 8–10','8,250 CR'],['Towns #199 #200','Day 10','Touch #89'],['SH4 #88','Day 11–14','9,750 CR'],['Temples #211 #212','Day 13+','Touch #88'],['SH5 #87, tombs #223 #224','Day 17+','10,250 CR; only if uncontested']],
+ neighbours:'<b>Neighbours:</b> alliances from the top-left and top-right corners will grow along the same top edge toward #65 and #117. Agree a border with them by day 2. In the center ring we meet the spines of the other three sides; that is where the whales arrive, so we stop at the ring we can hold.',
+
+ docH:'Five rules that win a season without whales',
+ doc:[['Keeping our Spice is worth more than stealing it.','Each Spice War can take up to 30% of our Spice. A fully garrisoned defense over 8 war rounds protects more than any raid can win. Defense nights are mandatory.'],
+  ['The rally leader\'s Curse Resistance counts for everyone.','We funnel Sacred Water priority to our 3 strongest players (40M, 37M, 37M) so every rally hits at full damage. Below the target\'s requirement, damage falls by up to 99.9%.'],
+  ['Two windows a day, all 70 at once.','We use every capture at the two set times, 12:00 and 21:30 WIB, with the whole alliance online. A 4-hour capture window is won in the first 30 minutes.'],
+  ['Desert Protectors are ammunition, not decoration.','They do not come back. Spend them on stronghold captures, Giant Sandworms, Spice Wars and the Capitol War only. Never on zombies.'],
+  ['Make friends above us, pick fights beside us.','We agree borders with the stronger alliances early and point our attacks at alliances of our own size in our Spice bracket.']],
+
+ phH:'Phase plan, week by week',phP:'What the alliance does each week and how we know we\'re on track.',
+ phHead:['Week','What opens','Our moves','On track if'],
+ ph:[['1','Days 1–2 dig sites only. Villages (L1 cities) day 3, Level 2 cities day 6.','Donate at the Week 1 trophy right away. Take SH1 #91 and #78 on day 1, #104 and one more on day 2, villages #175 and #176 on day 3. Pick 2–3 Resistance Leaders. Everyone: first-kill zombies L1–4, highest Doom Walker, sandworms with Tanks.','5 SH1 by day 3; SH2 #90 by day 6; 4 villages; leaders at 6,250 CR by day 6'],
+  ['2','Towns (L3) day 3, temples (L4) day 6, trade posts Sunday 12:00. Desert Vault, Oasis Project, Return of the Dead (Tue, Fri 11:30).','Place the Alliance Center inside our territory before Tuesday. Take SH3 #89 so towns #199 and #200 are reachable on day 3. Defend every Return of the Dead wave. Fountains all unlocked.','SH3 #89 held; towns #199 #200 by day 10; 30/30 waves'],
+  ['3','Factions form. Tombs (L5) day 3, squares (L6) day 6. Trade posts Level 2–5. Scarlett UR event, Schuyler weapon pass (day 4).','Take SH4 #88 and temples #211 #212. Diplomat talks with our president on faction choice. Sign border deals. War Council decides top 10 versus top of 11–20. Garrison drill.','Temples held; faction chosen; every member knows their post'],
+  ['4','Spice Wars start (Wed, Sat).','Full garrison every war. Attack only after defense is set. Review each war the next day.','Lose under 10% per war; win at least 1 raid'],
+  ['5–6','Greenification stage 2 toward the Great Pyramid.','Swap low dig sites for higher ones as CR allows. Take Level 5 tombs where uncontested. Grow the Protector reserve.','Spice rank holds; 1,250 Protectors per core player'],
+  ['7','Faction Duel. Invasion race days 1–6. Capitol War Sunday 12:00.','Everyone grinds invasion points (Arena, Desert Storm, Duel). Sunday: all 70 online, Protectors in, hold one Cannon or Missile Factory with the faction.','Our faction gets invasion rights; we hold a point to the end']],
+
+ tgH:'Capture priorities: dig sites first, then the best cities we can hold',
+ tgP:'Caps are 8 cities and 8 strongholds per alliance, with 2 city declarations and 2 stronghold captures per day. Cities can be taken diagonally; each new capture must touch our territory.',
+ orderH:'Order of capture',
+ order:['<b>Days 1 and 2 (digs only):</b> Level 1 dig sites, 2 a day. The first must be a Level 1.','<b>Day 3 on:</b> villages touching our dig sites; <b>day 6:</b> Level 2 cities.','<b>As soon as CR allows:</b> push inward one dig site level at a time. Each new city level needs the dig site ring beside it.','<b>Week 2 day 3 (day 10):</b> Level 3 towns; <b>day 6 (day 13):</b> Level 4 temples. Swap low cities out once the cap is full <span class="tag v">verify abandon rules</span>.','<b>As Curse Resistance rises:</b> trade Level 1 dig sites for higher ones (Level 6 needs about 10,750 CR).','<b>Week 3 (day 17 and day 20):</b> Level 5 tombs and the 4 Level 6 squares, only if a stronger alliance isn\'t contesting them.'],
+ cityH:'Pick targets by Spice per hour',cityHead:['City','Level','Spice/hr'],cityN:['Village','Level 2 city','Town','Temple of the Sun','Ancient Tombs','Square of Judgement (4 on map)'],
+ cityNote:'8 Level 4 temples make 3,200 Spice/hr, more than our Alliance Center at Level 17 (2,040/hr). Cities are protected for 36 hours after capture <span class="tag v">verify</span>.',
+ digH:'Dig site Curse Resistance gates',digHead:['Dig site','CR needed','Mithril/hr'],lvl:'Level',
+ digNote:'Guides report Level 1 can fall to rallies at about 2,000 CR with 30M+ squads, but one alliance failed at 2,000 CR with 49M. Test with one rally before committing.',
+
+ tmH:'Teams and roles for 70 online',tmP:'Every member has one team and one job on war nights. The War Council (R5 plus 4 R4) calls targets and times and sits inside the teams, not above them.',
+ teams:[['Spears',18,'Our 3 players above 35M plus the 15 at 30–35M. The 3 are the Resistance Leaders.',['Lead every dig site and city rally in Windows A and B','Giant and large sandworm kills','Attack pillars on Spice War nights','Hold the Protector reserve for captures']],
+  ['Shields',27,'Mid power, very reliable online time.',['Garrison the Alliance Center and 4 pillars on war nights','Return of the Dead reinforcements','Reinforce new captures until 100%','4 pillar captains, each with 4 members; the rest on the Center']],
+  ['Hawks',12,'Active fighters who fill rallies and react fast.',['Join every rally to fill slots','Scout enemy garrisons during Declaration','Clear small zombies and free entangled players','Second-wave attackers on offense']],
+  ['Builders',13,'Newer or lower power players. Every point here still counts.',['Greenification with Recon Planes (corners first)','Trade post contests and Desert Vault','Join low-power participation rallies for rewards','Sphinx Oasis rewards and Bazaar runs']]],
+ members:'members',
+ rosH:'Rally leaders and core',rosHead:['Who','Power','Job'],
+ ros:[['Leader 1','40M','Leads Window A rallies (21:30 WIB). First claim on Sacred Water: their Curse Resistance sets the damage of every rally they lead.'],['Leaders 2 and 3','37M each','One leads Window B (12:00 WIB), the other backs up Window A and takes over if Leader 1 is offline. Next in line for Sacred Water.'],['Rally core (15)','30–35M','Join every capture rally, kill large sandworms, raid pillars on Spice War nights. Split into two groups of 7–8, one for each window.']],
+ rosNote:'Power here means strongest squad power. Guides report Level 1 dig sites falling to 30M+ squads at about 2,000 Curse Resistance, but one alliance failed at 2,000 with 49M. Start rallies only after Leader 1 is near 3,750 CR, and test one rally before calling everyone.',
+ tmNote:'<b>Fill this in:</b> post the names under each team in alliance mail and pin it. Each team needs a captain for Window A and a backup for Window B.',
+
+ wkH:'The weekly schedule',wkP:'Fixed events come from the game. Capture windows A and B run every day unless the table says otherwise.',
+ wkHead:['Day','Fixed events','Alliance plan'],
+ wk:[['Monday','Reset 00:00 (09:00 WIB)','War Council posts this week\'s targets and team lists. Window B 03:00 (12:00 WIB), Window A 12:30 (21:30 WIB).'],
+  ['Tuesday','Return of the Dead 11:30 (20:30 WIB), Weeks 2–4','Shields reinforce the Center from 11:15 (20:15 WIB). Window A right after the waves.'],
+  ['Wednesday','Spice War (Week 4 on)','Garrison by Preparation. Spears and Hawks raid if defense is set. Window A only if the war is over.'],
+  ['Thursday','None','Windows A and B; review Wednesday\'s war; heal and restock.'],
+  ['Friday','Return of the Dead 11:30 (20:30 WIB), Weeks 2–4','Same as Tuesday.'],
+  ['Saturday','Spice War (Week 4 on)','Same as Wednesday.'],
+  ['Sunday','Trade posts 12:00 (21:00 WIB) Week 2; Capitol War 12:00 (21:00 WIB) Week 7','Builders on trade posts, Window A at 13:15 (22:15 WIB). Week 7: everyone online from 11:30 (20:30 WIB).']],
+
+ swH:'Spice Wars and the Capitol War',
+ swP:'8 rounds, every Wednesday and Saturday from Week 4. Stages: Declaration, Invitation, Preparation, War (20 to 40 minutes), Settlement. Brackets are fixed by ranking position (1 to 10, 11 to 20, 21 to 30, 31 to 50), not by Spice total.',
+ sw:[['Defense (every war night)',['Garrison all 5 structures. The Alliance Center takes up to 100 reinforcements, each pillar (Mithril Plant, Exploratory Well, Sacred Water Hut, Obelisk) up to 20. An empty pillar is a free 5%.','Shields team splits: 4 pillar captains plus 4 members each, the rest on the Center.','Invite partner alliances: up to 2 against 3 attackers, 1 against 2.','Do not move your base during preparation if you are Warlord. Guard the Warlord and the Muse: shields don\'t block the Muse\'s mummy army.','Hospitals cleared and healing speedups ready before the war starts.']],
+  ['Offense (only when defense is set)',['Scouts check targets during Declaration. Pick an alliance in our bracket with weak pillar garrisons.','Destroy the 4 pillars first (5% each), the Center last (10%). The Center ends the war.','Attacking a Center drops your own shield: only Spears and Hawks attack.','Stolen Spice stays ours even if our faction loses.','Warlord Missile: 35×35 blast, reveals the Warlord for 3 minutes, a failed launch costs 72 hours. Fire it on a pillar cluster.']],
+  ['Week 7: Faction Duel',['Days 1 to 6: Invasion Rights race. Points: Arena 1st 500k, Desert Storm win 50k, Alliance Duel win 30k, Duel MVP 6k, Arms Race 1st 2k, enemy truck plundered 100. Never plunder our own server\'s trucks.','Day 7 (Sunday 12:00 server, 21:00 WIB): Capitol hold 10M Spice, each Cannon 5M. Four Missile Factories fire every 5 minutes.','Our realistic target: take and hold one Cannon or a Missile Factory, with our full Protector reserve. Leave the Capitol to the faction leader and support them.']]],
+
+ ecH:'Resources and research priorities',
+ ec:[['Seasonal buildings (everyone)','ol',['Blessing Fountains: raise each to Level 15 to unlock the next; once all are open, upgrade the cheapest one each time.','Curse Research Lab: steady upgrades to reach the next dig site gate. Resistance Leaders go first.','Protector\'s Field: stop at Level 10 (core skills) until fountains are all open.','Altar building: only after Lab Level 30 (+0.5% Protector HP, ATK, DEF per level).']],
+  ['Where Mithril and Sacred Water come from','ul',['Claim dig site Mithril every few hours (Alliance, Alliance Cities, Digging Strongholds).','Doom Walker first kill: highest level you can (Level 190 about 207k Mithril).','Desert Vault from Week 2: up to about 400k Mithril per chest.','Radar: stack missions before the season for Desert Ruins.','Desert Bazaar with Sandworm Scales: Mithril, then Sacred Water, then Protector Horns.']],
+  ['Research, tech and heroes','ul',['Alliance tech: Veteran Craftsman first (cuts seasonal building costs). Donate daily.','Personal: Master Craftsman; Engineer Level 35 Resource Saving (up to −5%) for builders.','Profession milestones: Protector\'s Oath at 50, Indomitable Will at 70 (recovers up to 10% of lost Protectors). Corner-tile greenification gives 4,000 Profession EXP each.','Heroes: Marshall and Schuyler (+10% damage to monsters), Scarlett (−5% monster damage taken). Push Exclusive Weapons for Marshall, Schuyler, McGregor.','Sandworms are missile type: hit them with Tank squads.']]],
+
+ dpH:'Diplomacy with stronger alliances',
+ dp:[['Before Week 1 ends',['Map the top 5 alliances near us, starting with the top-left and top-right neighbours. One diplomat (R4) opens talks with each.','Offer a border line and a no-attack deal on cities and dig sites inside it. Put it in writing in a shared chat.','Agree a shared rule for swaps: neither side hits the other\'s protected or newly taken city.']],
+  ['Week 3 faction choice',['The 2 strongest warzones lead the factions; the other 6 pick a side on days 3 and 4, and picks lock on days 5 to 7.','Our ask to our president: join the faction where our warzone has a real role, not just the bigger one. Each switch triggers a cooldown, and a forced join can displace a warzone.','Agree with the strong alliances on our server which Spice War targets each of us takes, so we never hit the same enemy and leave our own Centers empty.']],
+  ['The bracket question',['Spice War brackets are fixed by rank: 1 to 10 and 11 to 20 are separate pools.','At rank 8 to 10 we face whale alliances every war. At rank 11 to 13 we may be the strongest in our pool.','Decision for the War Council by end of Week 3: chase top 10, or hold the top of 11 to 20 and win more wars. <span class="tag v">verify bracket matching</span>']]],
+
+ ckH:'Member checklists',ckP:'Paste these into alliance chat or mail. Each one has a copy button.',copy:'Copy for chat',copied:'Copied',copyFail:'Copy blocked: select the list instead',
+ ck:[['Every day',['Be online for Window B 12:00 WIB and Window A 21:30 WIB, or reinforce if you miss the rally','Claim dig site Mithril and alliance gifts','Upgrade the cheapest Blessing Fountain','Spend stamina on Recon Planes (corner tiles first) and zombies','Donate to alliance tech (Veteran Craftsman first)','Turn Sandworm Scales into Mithril or Sacred Water at the Bazaar']],
+  ['Spice War night',['Online 15 minutes before Preparation','Heal all troops and clear the hospital','Send reinforcements to your assigned structure (Center or pillar)','Shield up unless you are on the attack team','Do not move your base if you are the Warlord','Report enemy attackers in alliance chat']],
+  ['Week 1 start',['Donate at the Week 1 trophy','First-kill zombies Level 1–4 and the highest Doom Walker you can','Fountains to Level 15 one by one','Protector\'s Field to Level 10, then stop','Tell your captain your Curse Resistance and squad power']],
+  ['Protector rules',['Add converted Protectors to squads by hand','Use them only on strongholds, Giant Sandworms, Spice Wars, Capitol War','Spy-plane conversions from the pool every day','Target 1,250 stationed for a Protector Rally']]],
+
+ asH:'Assumptions and things to verify',
+ as:['Day 1 is a Monday: Week 2 day 7 (trade posts) is a Sunday and Spice Wars fall on Wednesday and Saturday, which only fits a Monday start.','Most members play on Jakarta time (WIB, UTC+7). Server time is UTC−2, so WIB is server time plus 9 hours. If many members are in other zones, move Window B.','Our start at top center comes from the president and is not confirmed. Top means the top edge as drawn in the S3 territory map tool (tile #91 at the edge).','Route days assume our Resistance Leaders reach each dig site gate a few days after the top 3 alliances did in Season 2 (SH2 day 3, SH3 day 7, SH4 day 10).','Spice War start times are set each round, so Window A on Wed and Sat may move.','City protection after capture (36 hours) and abandoning cities to free a slot are not confirmed.','Team sizes use your numbers: 3 players above 35M, 15 at 30–35M, the rest below 30M. Power means strongest squad power.','Garrison limits per player per structure are not confirmed; the plan uses the structure caps (100 on the Center, 20 per pillar).','Spice War bracket matching by rank comes from one guide.','The Curse Resistance damage curve is unpublished. Test one rally on a new dig site level before sending everyone.'],
+ src:'Sources:',
+ tlH:'Day by day: Day 1 to the Capitol War',tlP:'Every day of the season. Capture windows A (21:30 WIB) and B (12:00 WIB) run daily unless the day says otherwise. Enter the season start date to see real dates and today highlighted.',tlStart:'Season start (Day 1)',dayW:'Day',wd:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],rotd:'Return of the Dead 11:30 (20:30 WIB). Window A after the waves.',swR:'Spice War round',swT:'Garrison first; raid only if defense is set.',def:'Windows A and B: next targets from the route.',today:'Today'
+},
+
+id:{
+ lang:'id',title:'Season 3: Rencana Perang Golden Kingdom',
+ lead:'Kita finis top 10 di Season 2 tanpa whale, karena kita selalu hadir bersama. Season ini kita main dengan cara yang sama: ambil 8 dig site dan 8 kota sejak awal, pertahankan setiap Spice War dengan garrison penuh, dan hanya bertarung di pertempuran yang bisa kita menangkan.',
+ meta:'Waktu ditulis dalam waktu server (UTC−2) dengan waktu Jakarta (WIB) di sebelahnya. Versi 2, Desember 2026. Yang bertanda <span class="tag v">cek</span> masih perlu dicek di dalam game; lihat daftar asumsi di bagian bawah.',
+ weeks:'Minggu',rows:['Yang terbuka','Event','Target kita'],key:['Unlock dan event game','Target kita','Hari perang'],
+ gantt:[
+  [['1','Season dimulai','Hari 1–2 hanya dig site; village hari 3, kota Level 2 hari 6',''],['2','Town dan temple','Town (L3) hari 3, temple (L4) hari 6, trade post Minggu 12:00; Vault, Oasis',''],['3','Faction dibentuk','Tomb (L5) hari 3, square (L6) hari 6; pilih faction hari 3–4',''],['4','Spice War mulai','Setiap Rabu dan Sabtu sampai Minggu ke-7','war'],['5','Greenification 2','Maju ke arah Great Pyramid',''],['6','Greenification 2','Ekspansi lintas warzone',''],['7','Faction Duel','Perebutan invasion hari 1–6, Capitol War Minggu 12:00','war']],
+  [['1','First kill','Doom Walker, zombie L1–4, sandworm',''],['2–4','Return of the Dead','Selasa dan Jumat 11:30, 30 gelombang ke Center kita','war',3],['5–7','Spice War berlanjut','Rabu dan Sabtu, total 8 ronde','war',3]],
+  [['1','Dig site tepi atas','#91 dan #78 hari 1, lalu 2 per hari; village pertama hari 3','us'],['2','Jalur ke SH3, town','SH3 #89 lalu town #199 #200; Center dipasang sebelum Selasa','us'],['3','Temple, faction, perbatasan','SH4 #88, temple #211 #212; kesepakatan ditandatangani','us'],['4','Bertahan di setiap perang','5 bangunan di-garrison','us'],['5','Naikkan wilayah','Dig site lebih tinggi, tomb Level 5','us'],['6','Cadangan Protector','1.250+ untuk Protector Rally','us'],['7','Cannon atau Factory','Tahan satu titik hari Minggu','us']]],
+ nav:['Hari demi hari','Jadwal capture','Sektor kita','Doktrin','Rencana per fase','Prioritas capture','Tim dan peran','Jadwal mingguan','Spice War','Resource dan riset','Diplomasi','Checklist anggota','Asumsi'],
+
+ winH:'Dua jadwal capture, setiap hari',
+ winP:'Kita dapat 2 capture stronghold dan 2 deklarasi kota per hari server (reset 00:00 server = 09:00 WIB). Semuanya kita pakai di dua jadwal tetap supaya 70 anggota tahu kapan harus online. Sudah ada di wilayah aliansi 15 menit sebelumnya, pasukan sudah di-heal, stamina siap.',
+ win:[
+  ['A','Jadwal utama','12:30','21:30','Pertempuran utama. 1 rally stronghold dan 1 deklarasi kota. Spears memimpin, semua join atau reinforce selama 30 menit pertama.'],
+  ['B','Jadwal siang','03:00','12:00','Capture kedua. 1 rally stronghold dan 1 deklarasi kota. Spears yang bertugas hari itu memimpin; Hawks mengisi rally.']],
+ winNote:'<b>Perubahan:</b> Selasa dan Jumat (Minggu 2–4) Jadwal A mulai setelah Return of the Dead (11:30–12:05 server, 20:30–21:05 WIB). Hari Minggu di Minggu ke-2 Jadwal A pindah ke 13:15 server (22:15 WIB), setelah perebutan trade post. Hari Minggu di Minggu ke-7 tidak ada Jadwal A: Capitol War mulai 12:00 server (21:00 WIB). Di malam Spice War, garrison dulu; capture hanya jalan kalau perang selesai sebelum 13:30 server (22:30 WIB).',
+ winRules:['Kalau rally gagal, coba sekali lagi di jadwal yang sama dengan leader Curse Resistance tertinggi berikutnya. Tidak ada percobaan ketiga.','Kalau capture belum 100% saat jadwal selesai, Shields terus reinforce sampai selesai (batas 4 jam).','Jadwal yang terlewat tidak diganti besok. Batas harian akan reset.'],
+
+ secH:'Sektor kita: tengah atas, jalan terpendek ke Pyramid',
+ secP:'Kalau kita spawn di tengah atas, kita berada di garis lurus dig site dari tepi atas (SH1 #91) sampai Great Pyramid dalam enam langkah. Setiap langkah ke dalam membuka ring kota berikutnya. Itulah jalur utama kita: diambil berurutan, dan kota-kota kita menempel di jalur itu. Nomor adalah id petak dari S3 territory map tool, jadi War Council bisa merencanakan di tool yang sama.',
+ mapKey:['Rute kita (angka = urutan)','Diperebutkan, kemungkinan ada whale','Petak lain'],
+ routeHead:['Langkah','Target','Paling cepat','Syarat'],
+ route:[['SH1 #91','Hari 1, A','3.750 CR'],['SH1 #78','Hari 1, B','3.750 CR'],['SH1 #104','Hari 2, A','3.750 CR'],['SH1 #117 atau #65','Hari 2, B','Sisi yang tidak ada tetangga'],['Village #175 #176','Hari 3','Menempel #91'],['Village #174 #177','Hari 4','Menempel #78 dan #104'],['SH2 #90, lalu #77 #103','Hari 4–7','6.250 CR'],['Kota Level 2 #187 #188','Hari 6–7','Menempel #90'],['SH3 #89','Hari 8–10','8.250 CR'],['Town #199 #200','Hari 10','Menempel #89'],['SH4 #88','Hari 11–14','9.750 CR'],['Temple #211 #212','Hari 13+','Menempel #88'],['SH5 #87, tomb #223 #224','Hari 17+','10.250 CR; hanya jika tidak diperebutkan']],
+ neighbours:'<b>Tetangga:</b> aliansi dari pojok kiri atas dan kanan atas akan berkembang di tepi atas yang sama ke arah #65 dan #117. Sepakati perbatasan dengan mereka paling lambat hari 2. Di ring tengah kita bertemu jalur dari tiga sisi lain; di situlah whale datang, jadi kita berhenti di ring yang bisa kita pertahankan.',
+
+ docH:'Lima aturan untuk menang tanpa whale',
+ doc:[['Menjaga Spice kita lebih berharga daripada mencuri.','Setiap Spice War bisa mengambil sampai 30% Spice kita. Pertahanan dengan garrison penuh selama 8 ronde melindungi lebih banyak daripada hasil raid mana pun. Malam pertahanan itu wajib.'],
+  ['Curse Resistance leader rally berlaku untuk semua.','Prioritas Sacred Water kita salurkan ke 3 pemain terkuat kita (40M, 37M, 37M) supaya setiap rally memberi damage penuh. Di bawah syarat target, damage bisa turun sampai 99,9%.'],
+  ['Dua jadwal sehari, 70 orang sekaligus.','Setiap capture dipakai di dua jam tetap, 12:00 dan 21:30 WIB, dengan seluruh aliansi online. Jendela capture 4 jam dimenangkan di 30 menit pertama.'],
+  ['Desert Protector itu amunisi, bukan hiasan.','Mereka tidak kembali. Pakai hanya untuk capture stronghold, Giant Sandworm, Spice War, dan Capitol War. Jangan untuk zombie.'],
+  ['Berteman dengan yang di atas, bertarung dengan yang setara.','Kita sepakati perbatasan dengan aliansi yang lebih kuat sejak awal, dan serangan kita arahkan ke aliansi seukuran kita di bracket Spice kita.']],
+
+ phH:'Rencana per fase, minggu demi minggu',phP:'Apa yang dilakukan aliansi setiap minggu dan bagaimana kita tahu kita sesuai rencana.',
+ phHead:['Minggu','Yang terbuka','Langkah kita','Sesuai rencana jika'],
+ ph:[['1','Hari 1–2 hanya dig site. Village (kota L1) hari 3, kota Level 2 hari 6.','Donasi di trofi Minggu 1 secepatnya. Ambil SH1 #91 dan #78 di hari 1, #104 dan satu lagi di hari 2, village #175 dan #176 di hari 3. Tunjuk 2–3 Resistance Leader. Semua: first kill zombie L1–4, Doom Walker setinggi mungkin, sandworm dengan Tank.','5 SH1 di hari 3; SH2 #90 di hari 6; 4 village; leader 6.250 CR di hari 6'],
+  ['2','Town (L3) hari 3, temple (L4) hari 6, trade post Minggu 12:00. Desert Vault, Oasis Project, Return of the Dead (Selasa, Jumat 11:30).','Pasang Alliance Center di dalam wilayah kita sebelum Selasa. Ambil SH3 #89 supaya town #199 dan #200 bisa diambil di hari 3. Tahan setiap gelombang Return of the Dead. Semua Fountain terbuka.','SH3 #89 dikuasai; town #199 #200 di hari 10; 30/30 gelombang'],
+  ['3','Faction dibentuk. Tomb (L5) hari 3, square (L6) hari 6. Trade post Level 2–5. Event Scarlett UR, pass senjata Schuyler (hari 4).','Ambil SH4 #88 dan temple #211 #212. Diplomat bicara dengan presiden soal pilihan faction. Tanda tangani kesepakatan perbatasan. War Council memutuskan top 10 atau puncak 11–20. Latihan garrison.','Temple dikuasai; faction dipilih; setiap anggota tahu posnya'],
+  ['4','Spice War mulai (Rabu, Sabtu).','Garrison penuh di setiap perang. Menyerang hanya setelah pertahanan siap. Evaluasi setiap perang keesokan harinya.','Kehilangan di bawah 10% per perang; menang minimal 1 raid'],
+  ['5–6','Greenification tahap 2 ke arah Great Pyramid.','Tukar dig site rendah dengan yang lebih tinggi sesuai CR. Ambil tomb Level 5 yang tidak diperebutkan. Tambah cadangan Protector.','Peringkat Spice bertahan; 1.250 Protector per pemain inti'],
+  ['7','Faction Duel. Perebutan invasion hari 1–6. Capitol War Minggu 12:00.','Semua mengejar poin invasion (Arena, Desert Storm, Duel). Minggu: 70 orang online, Protector masuk, tahan satu Cannon atau Missile Factory bersama faction.','Faction kita dapat hak invasion; kita menahan satu titik sampai akhir']],
+
+ tgH:'Prioritas capture: dig site dulu, lalu kota terbaik yang bisa kita tahan',
+ tgP:'Batasnya 8 kota dan 8 stronghold per aliansi, dengan 2 deklarasi kota dan 2 capture stronghold per hari. Kota bisa diambil secara diagonal; setiap capture baru harus menempel ke wilayah kita.',
+ orderH:'Urutan capture',
+ order:['<b>Hari 1 dan 2 (hanya dig site):</b> dig site Level 1, 2 per hari. Yang pertama wajib Level 1.','<b>Hari 3 dan seterusnya:</b> village yang menempel ke dig site kita; <b>hari 6:</b> kota Level 2.','<b>Begitu CR cukup:</b> maju ke dalam satu level dig site per langkah. Setiap level kota baru butuh ring dig site di sebelahnya.','<b>Minggu 2 hari 3 (hari 10):</b> town Level 3; <b>hari 6 (hari 13):</b> temple Level 4. Lepas kota rendah begitu batas penuh <span class="tag v">cek aturan lepas kota</span>.','<b>Saat Curse Resistance naik:</b> tukar dig site Level 1 dengan yang lebih tinggi (Level 6 butuh sekitar 10.750 CR).','<b>Minggu 3 (hari 17 dan hari 20):</b> tomb Level 5 dan 4 square Level 6, hanya jika tidak diperebutkan aliansi yang lebih kuat.'],
+ cityH:'Pilih target berdasarkan Spice per jam',cityHead:['Kota','Level','Spice/jam'],cityN:['Village','Kota Level 2','Town','Temple of the Sun','Ancient Tombs','Square of Judgement (4 di peta)'],
+ cityNote:'8 temple Level 4 menghasilkan 3.200 Spice/jam, lebih dari Alliance Center kita di Level 17 (2.040/jam). Kota terlindungi 36 jam setelah capture <span class="tag v">cek</span>.',
+ digH:'Syarat Curse Resistance dig site',digHead:['Dig site','CR dibutuhkan','Mithril/jam'],lvl:'Level',
+ digNote:'Beberapa panduan menyebut Level 1 bisa diambil dengan rally di sekitar 2.000 CR dan squad 30M+, tapi ada aliansi yang gagal di 2.000 CR dengan 49M. Tes dengan satu rally dulu sebelum semua dikerahkan.',
+
+ tmH:'Tim dan peran untuk 70 orang online',tmP:'Setiap anggota punya satu tim dan satu tugas di malam perang. War Council (R5 dan 4 R4) menentukan target dan waktu, dan ikut di dalam tim, bukan di atasnya.',
+ teams:[['Spears',18,'3 pemain kita di atas 35M plus 15 pemain di 30–35M. Ketiganya adalah Resistance Leader.',['Memimpin setiap rally dig site dan kota di Jadwal A dan B','Membunuh sandworm besar dan raksasa','Menyerang pilar di malam Spice War','Menyimpan cadangan Protector untuk capture']],
+  ['Shields',27,'Power menengah, waktu online sangat bisa diandalkan.',['Garrison Alliance Center dan 4 pilar di malam perang','Reinforce saat Return of the Dead','Reinforce capture baru sampai 100%','4 kapten pilar, masing-masing dengan 4 anggota; sisanya di Center']],
+  ['Hawks',12,'Petarung aktif yang mengisi rally dan cepat bereaksi.',['Join setiap rally untuk mengisi slot','Scout garrison musuh saat Declaration','Bersihkan zombie kecil dan bebaskan pemain yang terjerat','Penyerang gelombang kedua']],
+  ['Builders',13,'Pemain baru atau power lebih rendah. Setiap poin di sini tetap berarti.',['Greenification dengan Recon Plane (pojok dulu)','Perebutan trade post dan Desert Vault','Ikut rally partisipasi low-power untuk hadiah','Hadiah Sphinx Oasis dan belanja Bazaar']]],
+ members:'anggota',
+ rosH:'Leader rally dan inti',rosHead:['Siapa','Power','Tugas'],
+ ros:[['Leader 1','40M','Memimpin rally Jadwal A (21:30 WIB). Prioritas pertama Sacred Water: Curse Resistance-nya menentukan damage setiap rally yang dipimpinnya.'],['Leader 2 dan 3','masing-masing 37M','Satu memimpin Jadwal B (12:00 WIB), satu lagi cadangan Jadwal A dan mengambil alih jika Leader 1 offline. Prioritas berikutnya untuk Sacred Water.'],['Inti rally (15)','30–35M','Join setiap rally capture, bunuh sandworm besar, serang pilar di malam Spice War. Dibagi dua grup 7–8 orang, satu per jadwal.']],
+ rosNote:'Power di sini adalah power squad terkuat. Beberapa panduan menyebut dig site Level 1 bisa diambil squad 30M+ di sekitar 2.000 Curse Resistance, tapi ada aliansi yang gagal di 2.000 dengan 49M. Mulai rally setelah Leader 1 mendekati 3.750 CR, dan tes satu rally sebelum memanggil semua.',
+ tmNote:'<b>Isi bagian ini:</b> tulis nama di setiap tim lewat alliance mail dan pin. Setiap tim butuh kapten untuk Jadwal A dan cadangan untuk Jadwal B.',
+
+ wkH:'Jadwal mingguan',wkP:'Event tetap berasal dari game. Jadwal capture A dan B berjalan setiap hari kecuali tabel menyebut lain.',
+ wkHead:['Hari','Event tetap','Rencana aliansi'],
+ wk:[['Senin','Reset 00:00 (09:00 WIB)','War Council mengumumkan target dan daftar tim minggu ini. Jadwal B 03:00 (12:00 WIB), Jadwal A 12:30 (21:30 WIB).'],
+  ['Selasa','Return of the Dead 11:30 (20:30 WIB), Minggu 2–4','Shields reinforce Center mulai 11:15 (20:15 WIB). Jadwal A langsung setelah gelombang selesai.'],
+  ['Rabu','Spice War (mulai Minggu 4)','Garrison sebelum Preparation. Spears dan Hawks raid jika pertahanan siap. Jadwal A hanya jika perang sudah selesai.'],
+  ['Kamis','Tidak ada','Jadwal A dan B; evaluasi perang Rabu; heal dan isi ulang.'],
+  ['Jumat','Return of the Dead 11:30 (20:30 WIB), Minggu 2–4','Sama seperti Selasa.'],
+  ['Sabtu','Spice War (mulai Minggu 4)','Sama seperti Rabu.'],
+  ['Minggu','Trade post 12:00 (21:00 WIB) Minggu 2; Capitol War 12:00 (21:00 WIB) Minggu 7','Builders di trade post, Jadwal A jam 13:15 (22:15 WIB). Minggu 7: semua online mulai 11:30 (20:30 WIB).']],
+
+ swH:'Spice War dan Capitol War',
+ swP:'8 ronde, setiap Rabu dan Sabtu mulai Minggu 4. Tahap: Declaration, Invitation, Preparation, War (20 sampai 40 menit), Settlement. Bracket ditentukan oleh posisi peringkat (1–10, 11–20, 21–30, 31–50), bukan jumlah Spice.',
+ sw:[['Pertahanan (setiap malam perang)',['Garrison kelima bangunan. Alliance Center menampung sampai 100 reinforcement, setiap pilar (Mithril Plant, Exploratory Well, Sacred Water Hut, Obelisk) sampai 20. Pilar kosong = 5% gratis untuk musuh.','Tim Shields dibagi: 4 kapten pilar masing-masing dengan 4 anggota, sisanya di Center.','Undang aliansi partner: sampai 2 jika melawan 3 penyerang, 1 jika melawan 2.','Jangan pindah base saat preparation jika kamu Warlord. Jaga Warlord dan Muse: shield tidak menahan pasukan mumi Muse.','Rumah sakit kosong dan speedup heal siap sebelum perang mulai.']],
+  ['Serangan (hanya jika pertahanan siap)',['Scout memeriksa target saat Declaration. Pilih aliansi di bracket kita dengan garrison pilar yang lemah.','Hancurkan 4 pilar dulu (5% masing-masing), Center terakhir (10%). Center mengakhiri perang.','Menyerang Center menghapus shield kita sendiri: hanya Spears dan Hawks yang menyerang.','Spice curian tetap milik kita walaupun faction kita kalah.','Warlord Missile: ledakan 35×35, posisi Warlord terlihat 3 menit, gagal luncur = cooldown 72 jam. Tembakkan ke kumpulan pilar.']],
+  ['Minggu 7: Faction Duel',['Hari 1–6: perebutan Invasion Rights. Poin: Arena juara 1 500k, menang Desert Storm 50k, menang Alliance Duel 30k, MVP Duel 6k, Arms Race juara 1 2k, truk musuh dirampok 100. Jangan rampok truk server sendiri.','Hari 7 (Minggu 12:00 server, 21:00 WIB): menahan Capitol 10M Spice, setiap Cannon 5M. Empat Missile Factory menembak setiap 5 menit.','Target realistis kita: rebut dan tahan satu Cannon atau Missile Factory dengan seluruh cadangan Protector. Capitol serahkan ke leader faction dan bantu mereka.']]],
+
+ ecH:'Prioritas resource dan riset',
+ ec:[['Bangunan season (semua anggota)','ol',['Blessing Fountain: naikkan masing-masing ke Level 15 untuk membuka berikutnya; setelah semua terbuka, selalu upgrade yang paling murah.','Curse Research Lab: upgrade rutin untuk mencapai syarat dig site berikutnya. Resistance Leader didahulukan.','Protector\'s Field: berhenti di Level 10 (skill inti) sampai semua fountain terbuka.','Bangunan Altar: hanya setelah Lab Level 30 (+0,5% HP, ATK, DEF Protector per level).']],
+  ['Sumber Mithril dan Sacred Water','ul',['Klaim Mithril dig site setiap beberapa jam (Alliance, Alliance Cities, Digging Strongholds).','First kill Doom Walker: level setinggi mungkin (Level 190 sekitar 207k Mithril).','Desert Vault mulai Minggu 2: sampai sekitar 400k Mithril per peti.','Radar: tumpuk misi sebelum season untuk Desert Ruins.','Desert Bazaar dengan Sandworm Scale: Mithril, lalu Sacred Water, lalu Protector Horn.']],
+  ['Riset, tech, dan hero','ul',['Tech aliansi: Veteran Craftsman dulu (memotong biaya bangunan season). Donasi setiap hari.','Pribadi: Master Craftsman; Engineer Level 35 Resource Saving (sampai −5%) untuk builder.','Milestone profesi: Protector\'s Oath di 50, Indomitable Will di 70 (memulihkan sampai 10% Protector yang hilang). Greenification petak pojok memberi 4.000 EXP profesi.','Hero: Marshall dan Schuyler (+10% damage ke monster), Scarlett (−5% damage dari monster). Kejar Exclusive Weapon untuk Marshall, Schuyler, McGregor.','Sandworm bertipe missile: lawan dengan squad Tank.']]],
+
+ dpH:'Diplomasi dengan aliansi yang lebih kuat',
+ dp:[['Sebelum Minggu 1 berakhir',['Petakan 5 aliansi teratas di sekitar kita, mulai dari tetangga kiri atas dan kanan atas. Satu diplomat (R4) membuka pembicaraan dengan masing-masing.','Tawarkan garis perbatasan dan kesepakatan tidak saling serang untuk kota dan dig site di dalamnya. Tulis di chat bersama.','Sepakati aturan tukar wilayah: tidak ada pihak yang menyerang kota yang sedang terlindungi atau baru direbut pihak lain.']],
+  ['Pilihan faction Minggu 3',['2 warzone terkuat memimpin faction; 6 lainnya memilih sisi di hari 3 dan 4, dan pilihan terkunci di hari 5–7.','Permintaan kita ke presiden: masuk faction di mana warzone kita punya peran nyata, bukan sekadar yang lebih besar. Setiap pindah memicu cooldown, dan force join bisa menggeser sebuah warzone.','Sepakati dengan aliansi kuat di server kita target Spice War masing-masing, supaya kita tidak menyerang musuh yang sama dan Center sendiri kosong.']],
+  ['Soal bracket',['Bracket Spice War ditentukan oleh peringkat: 1–10 dan 11–20 adalah grup terpisah.','Di peringkat 8–10 kita selalu melawan aliansi whale. Di peringkat 11–13 kita mungkin yang terkuat di grup.','Keputusan War Council paling lambat akhir Minggu 3: kejar top 10, atau bertahan di puncak 11–20 dan menang lebih banyak perang. <span class="tag v">cek sistem bracket</span>']]],
+
+ ckH:'Checklist anggota',ckP:'Tempel ke chat atau mail aliansi. Setiap checklist punya tombol salin.',copy:'Salin untuk chat',copied:'Tersalin',copyFail:'Gagal menyalin: blok teksnya manual',
+ ck:[['Setiap hari',['Online di Jadwal B 12:00 WIB dan Jadwal A 21:30 WIB, atau reinforce jika ketinggalan rally','Klaim Mithril dig site dan hadiah aliansi','Upgrade Blessing Fountain yang paling murah','Habiskan stamina untuk Recon Plane (petak pojok dulu) dan zombie','Donasi ke tech aliansi (Veteran Craftsman dulu)','Tukar Sandworm Scale dengan Mithril atau Sacred Water di Bazaar']],
+  ['Malam Spice War',['Online 15 menit sebelum Preparation','Heal semua pasukan dan kosongkan rumah sakit','Kirim reinforcement ke bangunan tugasmu (Center atau pilar)','Pasang shield kecuali kamu di tim penyerang','Jangan pindah base jika kamu Warlord','Laporkan penyerang musuh di chat aliansi']],
+  ['Awal Minggu 1',['Donasi di trofi Minggu 1','First kill zombie Level 1–4 dan Doom Walker setinggi mungkin','Fountain ke Level 15 satu per satu','Protector\'s Field ke Level 10, lalu berhenti','Laporkan Curse Resistance dan power squad ke kaptenmu']],
+  ['Aturan Protector',['Masukkan Protector hasil konversi ke squad secara manual','Pakai hanya untuk stronghold, Giant Sandworm, Spice War, Capitol War','Konversi dari pool dengan spy plane setiap hari','Target 1.250 Protector untuk Protector Rally']]],
+
+ asH:'Asumsi dan hal yang perlu dicek',
+ as:['Hari 1 adalah Senin: hari ke-7 Minggu 2 (trade post) jatuh di hari Minggu dan Spice War di Rabu dan Sabtu, yang hanya cocok jika season mulai Senin.','Sebagian besar anggota bermain di waktu Jakarta (WIB, UTC+7). Waktu server UTC−2, jadi WIB = waktu server + 9 jam. Jika banyak anggota di zona lain, geser Jadwal B.','Posisi awal di tengah atas berasal dari presiden dan belum pasti. Atas berarti tepi atas seperti di S3 territory map tool (petak #91 di tepi).','Hari di rute mengasumsikan Resistance Leader kita mencapai syarat setiap dig site beberapa hari setelah top 3 aliansi di Season 2 (SH2 hari 3, SH3 hari 7, SH4 hari 10).','Jam mulai Spice War ditentukan setiap ronde, jadi Jadwal A di Rabu dan Sabtu bisa bergeser.','Perlindungan kota setelah capture (36 jam) dan melepas kota untuk membebaskan slot belum pasti.','Ukuran tim memakai data kalian: 3 pemain di atas 35M, 15 di 30–35M, sisanya di bawah 30M. Power berarti power squad terkuat.','Batas garrison per pemain per bangunan belum pasti; rencana ini memakai batas bangunan (100 di Center, 20 per pilar).','Pembagian bracket Spice War berdasarkan peringkat berasal dari satu panduan.','Kurva damage Curse Resistance belum dipublikasikan. Tes satu rally di level dig site baru sebelum semua dikerahkan.'],
+ src:'Sumber:',
+ tlH:'Hari demi hari: Hari 1 sampai Capitol War',tlP:'Setiap hari dalam season. Jadwal capture A (21:30 WIB) dan B (12:00 WIB) berjalan setiap hari kecuali disebut lain. Isi tanggal mulai season untuk melihat tanggal asli dan hari ini ditandai.',tlStart:'Mulai season (Hari 1)',dayW:'Hari',wd:['Sen','Sel','Rab','Kam','Jum','Sab','Min'],rotd:'Return of the Dead 11:30 (20:30 WIB). Jadwal A setelah gelombang.',swR:'Spice War ronde',swT:'Garrison dulu; raid hanya jika pertahanan siap.',def:'Jadwal A dan B: target berikutnya dari rute.',today:'Hari ini'
+}};
+
+
+let startDate='';try{startDate=localStorage.getItem('s3start')||''}catch(err){}
+const SWD={24:1,27:2,31:3,34:4,38:5,41:6,45:7,48:8};
+function dayDate(n){if(!startDate)return null;const [y,m,d]=startDate.split('-').map(Number);return new Date(y,m-1,d+n-1)}
+function dayRow(d,t,k){const n=d[0],wd=(n-1)%7;const items=[];
+ if(d[k==='id'?2:1])items.push(d[k==='id'?2:1]);
+ if(n>=9&&n<=26&&(wd===1||wd===4))items.push(`<span class="ev war">${t.rotd}</span>`);
+ if(SWD[n])items.push(`<span class="ev war">${t.swR} ${SWD[n]}. ${t.swT}</span>`);
+ if(!items.length)items.push(`<span class="mute">${t.def}</span>`);
+ const dt=dayDate(n),now=new Date();const isT=dt&&dt.toDateString()===now.toDateString();
+ const ds=dt?dt.toLocaleDateString(k==='id'?'id-ID':'en-GB',{day:'numeric',month:'short'}):'';
+ return `<li class="day ${d[3]||''}${isT?' today':''}"><div class="dn"><b>${n}</b><span>${t.wd[wd]}${ds?' · '+ds:''}</span>${isT?`<em>${t.today}</em>`:''}</div><div class="dx">${items.join('<br>')}</div></li>`}
+
+const SECT=['timeline','windows','sector','doctrine','phases','targets','teams','rhythm','wars','economy','diplomacy','checklists','assumptions'];
+const app=document.getElementById('app');
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+let cur='en';
+
+function render(k){
+ const t=L[k];cur=k;document.documentElement.lang=k;document.title=k==='id'?'Rencana Perang Season 3':'Season 3 Battle Plan';
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ let g='<div></div>'+[1,2,3,4,5,6,7].map(w=>`<div class="wk">${t.weeks} ${w}</div>`).join('');
+ t.gantt.forEach((items,ri)=>{g+=`<div class="lab">${t.rows[ri]}</div>`;let col=2;items.forEach(([w,ti,d,c,span])=>{const s=span||1;g+=`<div class="bar ${c}" data-w="${t.weeks} ${w} · ${t.rows[ri]}" style="grid-column:${col} / span ${s};--o:${parseInt(w)*10+ri}"><b>${ti}</b>${d}</div>`;col+=s})});
+ const ord={};ROUTE_IDS.forEach((ids,i)=>ids.forEach(id=>ord[id]=i+1));
+ const X0=300,X1=700,Y1=550;
+ const mini=M.filter(a=>{const cx=a[3]+a[5]/2,cy=a[4]+a[6]/2;return cx>X0&&cx<X1&&cy<Y1}).map(a=>{const city=a[1]!=='SH'&&a[1]!=='GP';const cls='t'+(city?' c':'')+(ord[a[0]]?' r':(HOT.has(a[0])?' x':''));const l=Math.max(a[3],X0),r=Math.min(a[3]+a[5],X1),b=Math.min(a[4]+a[6],Y1);return `<div class="${cls}" style="left:${(l-X0)/4}%;top:${a[4]/5.5}%;width:${(r-l)/4}%;height:${(b-a[4])/5.5}%" title="${a[1]}${a[2]} #${a[0]} ${a[7]}">${ord[a[0]]?`<em>${ord[a[0]]}</em>`:''}${a[1]}${a[2]}<s>#${a[0]}</s></div>`}).join('');
+ const tbl=(head,rows,cls)=>`<div class="scroll"><table class="${cls||''}"><thead><tr>${head.map((h,i)=>`<th${i&&/Level|Spice|CR|Mithril/.test(h)?' class="num"':''}>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+ app.innerHTML=`
+<header class="band hero"><div class="in">
+<h1>${t.title}</h1><p>${t.lead}</p><p class="meta">${t.meta}</p>
+<div class="board"><div class="gantt">${g}</div><div class="key"><span><i></i>${t.key[0]}</span><span><i class="u"></i>${t.key[1]}</span><span><i class="w"></i>${t.key[2]}</span></div></div>
+</div></header>
+<nav class="scroll" aria-label="Sections">${SECT.map((s,i)=>`<a href="#${s}">${t.nav[i]}</a>`).join('')}</nav>
+
+
+<section class="band" id="timeline"><div class="in">
+<h2>${t.tlH}</h2><p>${t.tlP}</p>
+<label class="start">${t.tlStart} <input type="date" id="sd" value="${startDate||''}"></label>
+<div class="tl">${[1,2,3,4,5,6,7].map(w=>`<div class="tw"><h3>${t.weeks} ${w}</h3><ol class="days">${DAYS.slice((w-1)*7,w*7).map(d=>dayRow(d,t,k)).join('')}</ol></div>`).join('')}</div>
+</div></section>
+
+<section class="band alt" id="windows"><div class="in">
+<h2>${t.winH}</h2><p>${t.winP}</p>
+<div class="wins">${t.win.map(w=>`<div class="win"><div class="wl">${w[0]}</div><div><h3>${w[1]}</h3><div class="clock"><span>${w[3]} <small>WIB</small></span><span class="srv">${w[2]} server</span></div><p>${w[4]}</p></div></div>`).join('')}</div>
+<div class="note">${t.winNote}</div><ul class="tight">${li(t.winRules)}</ul>
+</div></section>
+
+<section class="band" id="sector"><div class="in">
+<h2>${t.secH}</h2><p>${t.secP}</p>
+<div class="sect"><div class="card"><div class="mini" role="img" aria-label="${t.mapKey[0]}">${mini}</div>
+<div class="key"><span><i class="u"></i>${t.mapKey[0]}</span><span><i class="w"></i>${t.mapKey[1]}</span><span><i></i>${t.mapKey[2]}</span></div></div>
+<div>${tbl(t.routeHead,t.route.map((r,i)=>`<tr><td class="num"><b>${i+1}</b></td><td>${r[0]}</td><td class="nw">${r[1]}</td><td>${r[2]}</td></tr>`).join(''),'stack')}<div class="note">${t.neighbours}</div></div></div>
+</div></section>
+
+<section class="band alt" id="doctrine"><div class="in"><h2>${t.docH}</h2>
+${t.doc.map((d,i)=>`<div class="rule"><span class="n">${i+1}</span><div><b>${d[0]}</b> ${d[1]}</div></div>`).join('')}
+</div></section>
+
+<section class="band" id="phases"><div class="in"><h2>${t.phH}</h2><p>${t.phP}</p>
+${tbl(t.phHead,t.ph.map(r=>`<tr><td class="nw"><b>${t.weeks} ${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join(''),'stack')}
+</div></section>
+
+<section class="band alt" id="targets"><div class="in"><h2>${t.tgH}</h2><p>${t.tgP}</p>
+<div class="grid"><div class="card"><h3>${t.orderH}</h3><ol class="tight">${li(t.order)}</ol></div>
+<div class="card"><h3>${t.cityH}</h3>${tbl(t.cityHead,CITY.map((c,i)=>`<tr><td>${t.cityN[i]}</td><td class="num">${c[0]}</td><td class="num">${c[1]}</td></tr>`).join(''))}<p class="small">${t.cityNote}</p></div>
+<div class="card"><h3>${t.digH}</h3>${tbl(t.digHead,DIG.map(d=>`<tr><td>${t.lvl} ${d[0]}</td><td class="num">${k==='id'?d[1].replace(',','.'):d[1]}</td><td class="num">${d[2]}</td></tr>`).join(''))}<p class="small">${t.digNote}</p></div></div>
+</div></section>
+
+<section class="band teams" id="teams"><div class="in"><h2>${t.tmH}</h2><p>${t.tmP}</p>
+<div class="grid">${t.teams.map(m=>`<div class="card"><div class="big">${m[1]}</div><h3>${m[0]}</h3><p class="small">${m[2]}</p><ul>${li(m[3])}</ul></div>`).join('')}</div>
+<div class="card" style="margin-top:18px"><h3>${t.rosH}</h3>${tbl(t.rosHead,t.ros.map(r=>`<tr><td class="nw"><b>${r[0]}</b></td><td class="nw">${r[1]}</td><td>${r[2]}</td></tr>`).join(''),'stack')}<p class="small">${t.rosNote}</p></div>
+<div class="note">${t.tmNote}</div></div></section>
+
+<section class="band alt" id="rhythm"><div class="in"><h2>${t.wkH}</h2><p>${t.wkP}</p>
+${tbl(t.wkHead,t.wk.map(w=>`<tr><td class="nw"><b>${w[0]}</b></td><td>${w[1]}</td><td>${w[2]}</td></tr>`).join(''),'stack')}
+</div></section>
+
+<section class="band" id="wars"><div class="in"><h2>${t.swH}</h2><p>${t.swP}</p>
+<div class="grid">${t.sw.map(c=>`<div class="card"><h3>${c[0]}</h3><ul>${li(c[1])}</ul></div>`).join('')}</div></div></section>
+
+<section class="band alt" id="economy"><div class="in"><h2>${t.ecH}</h2>
+<div class="grid">${t.ec.map(c=>`<div class="card"><h3>${c[0]}</h3><${c[1]} class="tight">${li(c[2])}</${c[1]}></div>`).join('')}</div></div></section>
+
+<section class="band" id="diplomacy"><div class="in"><h2>${t.dpH}</h2>
+<div class="grid">${t.dp.map(c=>`<div class="card"><h3>${c[0]}</h3><ul>${li(c[1])}</ul></div>`).join('')}</div></div></section>
+
+<section class="band alt" id="checklists"><div class="in"><h2>${t.ckH}</h2><p>${t.ckP}</p>
+<div class="grid">${t.ck.map((c,i)=>`<div class="card"><h3>${c[0]}</h3><ul class="chk">${li(c[1])}</ul><button class="copy" data-i="${i}">${t.copy}</button></div>`).join('')}</div></div></section>
+
+<section class="band" id="assumptions"><div class="in"><h2>${t.asH}</h2><ul class="tight" style="max-width:80ch">${li(t.as)}</ul>
+<footer><p>${t.src} <a href="https://extremesecrecy.github.io/lastwar-research-trees/guides/s3_golden_kingdom.html">S3 Golden Kingdom guide</a>, <a href="https://extremesecrecy.github.io/lastwar-research-trees/guides/s3_territory_map.html">S3 territory map tool</a>, <a href="https://www.lastwartutorial.com/season-3-the-ultimate-strategy-guide-for-season-3-growth-captures-and-war">Last War Tutorial S3 strategy</a>, <a href="https://www.lastwartutorial.com/?p=7949">Last War Tutorial S3 Week 2</a>, <a href="https://grindnstrat.com/last-war-season-3-guide">Grind n Strat S3</a>, <a href="https://lastwar.pages.dev/faq">Last War FAQ (server reset)</a>.</p></footer>
+</div></section>`;
+}
+
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;render(b.dataset.k);try{localStorage.setItem('s3lang',b.dataset.k)}catch(err){}});
+app.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=L[cur],c=t.ck[b.dataset.i];const txt=c[0].toUpperCase()+'\n'+c[1].map(x=>'- '+x).join('\n');try{await navigator.clipboard.writeText(txt);b.textContent=t.copied}catch(err){b.textContent=t.copyFail}setTimeout(()=>b.textContent=t.copy,2000)});
+app.addEventListener('change',e=>{if(e.target.id!=='sd')return;startDate=e.target.value;try{localStorage.setItem('s3start',startDate)}catch(err){}render(cur);const el=document.getElementById('timeline');if(el)el.scrollIntoView()});
+let start='en';try{start=localStorage.getItem('s3lang')||((navigator.language||'').startsWith('id')?'id':'en')}catch(err){}
+render(start);
+if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}
+}
+
+</script>
+</body>
+</html>
